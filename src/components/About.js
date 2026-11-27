@@ -117,31 +117,6 @@ export function renderAboutSection() {
     )
     .join('');
 
-  const highlightsHtml = about.highlights
-    .map(
-      (h) => `
-      <div class="p-3.5 rounded bg-sanctum/70 border border-amethyst/20 flex flex-col justify-between">
-        <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst">${h.label}</span>
-        <span class="mt-1 font-sans text-xs sm:text-sm font-medium text-amethyst-bright">${h.value}</span>
-      </div>
-    `
-    )
-    .join('');
-
-  const statsHtml = about.stats
-    .map(
-      (st) => `
-      <div class="gothic-card p-5 text-center">
-        <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">${st.value}</b>
-        <span class="mt-1 block font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-bright">
-          ${st.label}
-        </span>
-        <span class="mt-1 block font-sans text-xs text-amethyst-muted">${st.detail}</span>
-      </div>
-    `
-    )
-    .join('');
-
   return `
     <section id="about" class="pt-28 pb-24 px-5 sm:px-8 max-w-6xl mx-auto min-h-[calc(100vh-140px)] flex flex-col justify-center">
       <!-- Bölüm Başlığı -->
@@ -185,18 +160,26 @@ export function renderAboutSection() {
           </div>
         </div>
 
-        <!-- Hikaye ve Öne Çıkanlar -->
-        <div class="lg:col-span-8 space-y-6">
-          <div class="gothic-card p-6 sm:p-8 space-y-4">
+        <!-- Hikaye ve Tekil "6+ Yetenekler" Vurgu Kartı -->
+        <div class="lg:col-span-8 flex flex-col items-center lg:items-stretch space-y-6">
+          <div class="gothic-card w-full p-7 sm:p-9 space-y-4">
             ${paragraphsHtml}
-            <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-amethyst/15">
-              ${highlightsHtml}
-            </div>
           </div>
 
-          <!-- İstatistik Kartları -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            ${statsHtml}
+          <!-- Tekil Ortalı "6+ Yetenekler" Vurgu Kartı -->
+          <div class="w-full flex justify-center">
+            <div
+              data-nav-link="skills"
+              role="button"
+              tabindex="0"
+              class="gothic-card cursor-pointer px-12 py-6 sm:px-16 sm:py-7 text-center flex flex-col items-center justify-center min-w-[240px] sm:min-w-[280px]"
+              style="border: 1px solid rgba(120, 63, 151, 0.55); box-shadow: 0 0 28px rgba(120, 63, 151, 0.18), inset 0 0 16px rgba(120, 63, 151, 0.08);"
+            >
+              <b class="block font-display text-3xl sm:text-4xl text-amethyst-light tracking-wider">6+</b>
+              <span class="mt-2 block font-display text-xs sm:text-sm tracking-[0.24em] uppercase text-amethyst-bright">
+                Yetenekler
+              </span>
+            </div>
           </div>
         </div>
       </div>

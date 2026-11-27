@@ -21,16 +21,9 @@ export const PORTFOLIO_DATA = {
     paragraphs: [
       'Ben İrem Naz Aytar. Çocukluğumdan beri bilgisayar ve kodlamayla ilgileniyorum. Kablolarla ve civatalarla oynamaktan Arduino kurslarına, oradan da bilgisayar mühendisliği bölümüne... Henüz gelişimin ve kariyerimdeki ilerlemenin çok başlarındayım, ama ilerlemeye ve öğrenmeye hevesliyim. Mutlu yarınlara!'
     ],
-    highlights: [
-      { label: 'Akademik Odak', value: 'Bilgisayar Mühendisliği @ Selçuk Üniversitesi' },
-      { label: 'Topluluk Rolü', value: 'Huawei Student Developers — Core Team' },
-      { label: 'Tasarım Yaklaşımı', value: 'Gotik Estetik & Modern UI/UX Dengesi' }
-    ],
+    highlights: [],
     stats: [
-      { value: '01+', label: 'Ödüllü Proje', detail: 'National Quality Label' },
-      { value: '04+', label: 'Temel Yetkinlik', detail: 'Analitik & Sosyal Beceriler' },
-      { value: '06+', label: 'Yetkinlik & Odak', detail: 'Mühendislik & İletişim' },
-      { value: '2026', label: 'Aktif Yolculuk', detail: 'Mühendislik & Topluluk' }
+      { value: '6+', label: 'Yetenekler' }
     ]
   },
 
