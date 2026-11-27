@@ -190,30 +190,10 @@ export function renderAboutSection() {
   `;
 }
 
-export function renderSkillsView(state) {
+export function renderSkillsView() {
   const { skills } = PORTFOLIO_DATA;
 
-  const filteredSkills =
-    state.skillCategory === 'all'
-      ? skills.items
-      : skills.items.filter((item) => item.category === state.skillCategory);
-
-  const filterButtonsHtml = skills.categories
-    .map((cat) => {
-      const active = state.skillCategory === cat.id;
-      return `
-        <button
-          type="button"
-          data-skill-filter="${cat.id}"
-          class="filter-pill ${active ? 'filter-pill-active' : 'filter-pill-idle'}"
-        >
-          ${cat.label}
-        </button>
-      `;
-    })
-    .join('');
-
-  const skillsGridHtml = filteredSkills
+  const skillsGridHtml = skills.items
     .map(
       (sk) => `
       <div class="gothic-card p-5 flex items-center justify-between gap-3">
@@ -231,25 +211,19 @@ export function renderSkillsView(state) {
 
   return `
     <section id="skills" class="pt-28 pb-24 px-5 sm:px-8 max-w-6xl mx-auto min-h-[calc(100vh-140px)] flex flex-col justify-center">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div class="flex-1">
-          <div class="flex items-center gap-4">
-            <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-              II
-            </span>
-            <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
-              Yetkinlik & Teknoloji Matrisi
-            </h2>
-            <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
-          </div>
-          <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
-            Sosyal liderlik becerileri ile mühendislik odağının dengeli birleşimi.
-          </p>
+      <div class="mb-12">
+        <div class="flex items-center gap-4">
+          <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
+            II
+          </span>
+          <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
+            Yetkinlikler
+          </h2>
+          <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
         </div>
-
-        <div class="flex flex-wrap gap-2">
-          ${filterButtonsHtml}
-        </div>
+        <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
+          Sosyal liderlik becerileri ile mühendislik odağının dengeli birleşimi.
+        </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
