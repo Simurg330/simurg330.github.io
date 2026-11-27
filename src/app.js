@@ -71,13 +71,13 @@ export class SimurgApp {
         display: flex;
         align-items: center;
         justify-content: center;
-        color: rgba(216, 180, 254, 0.55);
+        color: rgba(196, 155, 216, 0.6);
         transition: color 0.28s ease, transform 0.28s ease, filter 0.28s ease, opacity 0.28s ease;
         cursor: pointer;
       }
       .side-nav-crescent:hover {
-        color: #e9d5ff;
-        filter: drop-shadow(0 0 6px rgba(192, 132, 252, 0.6));
+        color: #f5eef8;
+        filter: drop-shadow(0 0 7px rgba(120, 63, 151, 0.85));
       }
       .side-nav-crescent[data-step-dir="prev"]:hover {
         transform: translateY(-2px);
@@ -105,19 +105,19 @@ export class SimurgApp {
         display: flex;
         align-items: center;
         justify-content: center;
-        color: rgba(192, 132, 252, 0.3);
+        color: rgba(120, 63, 151, 0.5);
         transform: scale(0.85);
         transition: color 0.28s ease, transform 0.28s ease, filter 0.28s ease;
         cursor: pointer;
       }
       .side-nav-star:hover {
-        color: rgba(233, 213, 255, 0.8);
+        color: #c49bd8;
         transform: scale(1.1);
       }
       .side-nav-star-active {
-        color: #f3e8ff !important;
+        color: #f5eef8 !important;
         transform: scale(1.25) !important;
-        filter: drop-shadow(0 0 5px rgba(216, 180, 254, 0.85));
+        filter: drop-shadow(0 0 6px rgba(120, 63, 151, 0.95));
       }
     `;
     document.head.appendChild(styleEl);

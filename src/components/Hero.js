@@ -31,7 +31,7 @@ export function renderHero() {
         <!-- Ana Gotik Başlık -->
         <h1
           class="font-gothic text-7xl sm:text-8xl md:text-9xl text-amethyst-bright leading-none my-2 select-none"
-          style="text-shadow: 0 3px 0 #4a3a68, 0 0 45px rgba(157, 134, 194, 0.35);"
+          style="text-shadow: 0 3px 0 #4a255f, 0 0 45px rgba(120, 63, 151, 0.45);"
         >
           ${hero.title}
         </h1>

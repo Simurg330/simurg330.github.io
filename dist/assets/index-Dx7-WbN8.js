@@ -1,38 +1,44 @@
-(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const i of document.querySelectorAll('link[rel="modulepreload"]'))s(i);new MutationObserver(i=>{for(const a of i)if(a.type==="childList")for(const r of a.addedNodes)r.tagName==="LINK"&&r.rel==="modulepreload"&&s(r)}).observe(document,{childList:!0,subtree:!0});function n(i){const a={};return i.integrity&&(a.integrity=i.integrity),i.referrerPolicy&&(a.referrerPolicy=i.referrerPolicy),i.crossOrigin==="use-credentials"?a.credentials="include":i.crossOrigin==="anonymous"?a.credentials="omit":a.credentials="same-origin",a}function s(i){if(i.ep)return;i.ep=!0;const a=n(i);fetch(i.href,a)}})();const w="simurg_ux_",$={get(e,t=null){try{const n=window.localStorage.getItem(w+e);return n!==null?JSON.parse(n):t}catch{return t}},set(e,t){try{window.localStorage.setItem(w+e,JSON.stringify(t))}catch{}}},h={brand:{name:"Simurg"},navigation:[{id:"home",label:"Başlangıç",numeral:"0"},{id:"about",label:"Hakkımda",numeral:"I"},{id:"skills",label:"Yetkinlikler",numeral:"II"},{id:"projects",label:"Projeler",numeral:"III"},{id:"writing",label:"Yazılar",numeral:"IV"},{id:"journey",label:"Deneyim & Eğitim",numeral:"V"},{id:"contact",label:"İletişim",numeral:"VI"}],atmosphere:{defaultEnabled:!0,fogPuffCount:8,parallaxFactor:.22},architectureLayers:[{id:"presentation",name:"Sunum & UI Katmanı",tech:"Tailwind CSS + Modüler Bileşenler",path:"src/components/*"},{id:"state",name:"Durum (State) Katmanı",tech:"Reactive Pub/Sub Store",path:"src/state/store.js"},{id:"service",name:"Servis & İş Mantığı Katmanı",tech:"API, Storage & Canvas Atmosfer Motoru",path:"src/services/*"},{id:"data",name:"Veri & Konfigürasyon Katmanı",tech:"Yapılandırılmış Veri Modeli",path:"src/data/* & src/config/*"},{id:"server",name:"Sunucu & API Katmanı",tech:"Node.js HTTP / Vite Middleware",path:"server/api.js & server/index.js"}]};class M{constructor(){this.state={activeSection:"home",scrollProgress:0,projectCategory:"all",skillCategory:"all",selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1,atmosphereEnabled:$.get("atmosphere_enabled",h.atmosphere.defaultEnabled),serverStatus:{online:!1,checking:!0,label:"Node.js Katmanı Kontrol Ediliyor..."},contactForm:{submitting:!1,status:null,message:""},toast:null},this.listeners=new Set}getState(){return this.state}setState(t){const n=typeof t=="function"?t(this.state):t;this.state={...this.state,...n},"atmosphereEnabled"in n&&$.set("atmosphere_enabled",this.state.atmosphereEnabled),this.notify()}subscribe(t){return this.listeners.add(t),()=>this.listeners.delete(t)}notify(){for(const t of this.listeners)t(this.state)}showToast(t,n="info"){this.setState({toast:{id:Date.now(),message:t,type:n}}),this._toastTimer&&clearTimeout(this._toastTimer),this._toastTimer=setTimeout(()=>{this.setState({toast:null})},3600)}}const d=new M,y=[{top:"10%",width:78,duration:10.2,delay:.1,waveDuration:3.4,flap:.48,flapDelay:0,endY:"-24px",waveUp:"-28px",waveDown:"22px",rotUp:"-7deg",rotDown:"5deg",color:"#9b84c7",opacity:.78},{top:"18%",width:94,duration:9.6,delay:.65,waveDuration:3.1,flap:.45,flapDelay:.16,endY:"-32px",waveUp:"-34px",waveDown:"24px",rotUp:"-8deg",rotDown:"5deg",color:"#b09be0",opacity:.85},{top:"26%",width:56,duration:12.9,delay:.35,waveDuration:4.2,flap:.56,flapDelay:.09,endY:"-14px",waveUp:"22px",waveDown:"-24px",rotUp:"5deg",rotDown:"-6deg",color:"#6e5799",opacity:.52},{top:"33%",width:72,duration:11.1,delay:1.25,waveDuration:3.6,flap:.5,flapDelay:.24,endY:"12px",waveUp:"-26px",waveDown:"24px",rotUp:"-6deg",rotDown:"6deg",color:"#8871b5",opacity:.7},{top:"14%",width:62,duration:12.3,delay:1.85,waveDuration:3.9,flap:.53,flapDelay:.07,endY:"-18px",waveUp:"-22px",waveDown:"20px",rotUp:"-6deg",rotDown:"4deg",color:"#7a63a6",opacity:.62},{top:"42%",width:88,duration:10,delay:1.55,waveDuration:3.2,flap:.46,flapDelay:.2,endY:"-22px",waveUp:"-32px",waveDown:"22px",rotUp:"-8deg",rotDown:"5deg",color:"#a38cd1",opacity:.82},{top:"50%",width:54,duration:14.1,delay:.9,waveDuration:4.5,flap:.58,flapDelay:.3,endY:"10px",waveUp:"24px",waveDown:"-20px",rotUp:"5deg",rotDown:"-5deg",color:"#5f4987",opacity:.46},{top:"38%",width:68,duration:11.7,delay:2.3,waveDuration:3.7,flap:.51,flapDelay:.13,endY:"-12px",waveUp:"-26px",waveDown:"22px",rotUp:"-7deg",rotDown:"5deg",color:"#836cb0",opacity:.66},{top:"58%",width:82,duration:10.6,delay:2,waveDuration:3.4,flap:.47,flapDelay:.05,endY:"-24px",waveUp:"-30px",waveDown:"20px",rotUp:"-7deg",rotDown:"4deg",color:"#967fc4",opacity:.76},{top:"66%",width:60,duration:13.4,delay:1.35,waveDuration:4.1,flap:.55,flapDelay:.26,endY:"14px",waveUp:"-20px",waveDown:"24px",rotUp:"-5deg",rotDown:"6deg",color:"#725b9d",opacity:.56},{top:"22%",width:76,duration:11,delay:2.75,waveDuration:3.5,flap:.49,flapDelay:.17,endY:"-20px",waveUp:"-32px",waveDown:"18px",rotUp:"-8deg",rotDown:"4deg",color:"#917ab8",opacity:.73},{top:"74%",width:52,duration:14.6,delay:2.15,waveDuration:4.6,flap:.6,flapDelay:.11,endY:"-10px",waveUp:"20px",waveDown:"-22px",rotUp:"4deg",rotDown:"-6deg",color:"#634d8c",opacity:.45},{top:"46%",width:96,duration:9.8,delay:3.1,waveDuration:3.2,flap:.45,flapDelay:.22,endY:"-28px",waveUp:"-36px",waveDown:"22px",rotUp:"-8deg",rotDown:"5deg",color:"#b5a0e6",opacity:.84},{top:"63%",width:66,duration:12.2,delay:3.5,waveDuration:3.8,flap:.52,flapDelay:.14,endY:"-8px",waveUp:"-24px",waveDown:"22px",rotUp:"-6deg",rotDown:"5deg",color:"#7e67ab",opacity:.64}];class C{constructor(){this.fogCanvas=null,this.batContainer=null,this.starContainer=null,this.fx=null,this.width=0,this.height=0,this.running=!1,this.rafId=null,this.puffs=[],this.hasLaunchedBats=!1,this.hasInitializedStars=!1,this.handleResize=this.resize.bind(this)}injectBatStyles(){if(typeof document>"u")return;let t=document.getElementById("simurg-bat-flight-styles");t||(t=document.createElement("style"),t.id="simurg-bat-flight-styles",document.head.appendChild(t)),t.textContent=`
-      @keyframes simurgStarTwinkle {
+(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const i of document.querySelectorAll('link[rel="modulepreload"]'))s(i);new MutationObserver(i=>{for(const a of i)if(a.type==="childList")for(const r of a.addedNodes)r.tagName==="LINK"&&r.rel==="modulepreload"&&s(r)}).observe(document,{childList:!0,subtree:!0});function n(i){const a={};return i.integrity&&(a.integrity=i.integrity),i.referrerPolicy&&(a.referrerPolicy=i.referrerPolicy),i.crossOrigin==="use-credentials"?a.credentials="include":i.crossOrigin==="anonymous"?a.credentials="omit":a.credentials="same-origin",a}function s(i){if(i.ep)return;i.ep=!0;const a=n(i);fetch(i.href,a)}})();const v="simurg_ux_",k={get(e,t=null){try{const n=window.localStorage.getItem(v+e);return n!==null?JSON.parse(n):t}catch{return t}},set(e,t){try{window.localStorage.setItem(v+e,JSON.stringify(t))}catch{}}},h={brand:{name:"Simurg"},navigation:[{id:"home",label:"Başlangıç",numeral:"0"},{id:"about",label:"Hakkımda",numeral:"I"},{id:"skills",label:"Yetkinlikler",numeral:"II"},{id:"projects",label:"Projeler",numeral:"III"},{id:"writing",label:"Yazılar",numeral:"IV"},{id:"journey",label:"Deneyim & Eğitim",numeral:"V"},{id:"contact",label:"İletişim",numeral:"VI"}],atmosphere:{defaultEnabled:!0,fogPuffCount:8,parallaxFactor:.22},architectureLayers:[{id:"presentation",name:"Sunum & UI Katmanı",tech:"Tailwind CSS + Modüler Bileşenler",path:"src/components/*"},{id:"state",name:"Durum (State) Katmanı",tech:"Reactive Pub/Sub Store",path:"src/state/store.js"},{id:"service",name:"Servis & İş Mantığı Katmanı",tech:"API, Storage & Canvas Atmosfer Motoru",path:"src/services/*"},{id:"data",name:"Veri & Konfigürasyon Katmanı",tech:"Yapılandırılmış Veri Modeli",path:"src/data/* & src/config/*"},{id:"server",name:"Sunucu & API Katmanı",tech:"Node.js HTTP / Vite Middleware",path:"server/api.js & server/index.js"}]};class C{constructor(){this.state={activeSection:"home",scrollProgress:0,projectCategory:"all",skillCategory:"all",selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1,atmosphereEnabled:k.get("atmosphere_enabled",h.atmosphere.defaultEnabled),serverStatus:{online:!1,checking:!0,label:"Node.js Katmanı Kontrol Ediliyor..."},contactForm:{submitting:!1,status:null,message:""},toast:null},this.listeners=new Set}getState(){return this.state}setState(t){const n=typeof t=="function"?t(this.state):t;this.state={...this.state,...n},"atmosphereEnabled"in n&&k.set("atmosphere_enabled",this.state.atmosphereEnabled),this.notify()}subscribe(t){return this.listeners.add(t),()=>this.listeners.delete(t)}notify(){for(const t of this.listeners)t(this.state)}showToast(t,n="info"){this.setState({toast:{id:Date.now(),message:t,type:n}}),this._toastTimer&&clearTimeout(this._toastTimer),this._toastTimer=setTimeout(()=>{this.setState({toast:null})},3600)}}const c=new C,y=[{top:"10%",width:78,duration:10.2,delay:.1,waveDuration:3.4,flap:.48,flapDelay:0,endY:"-24px",waveUp:"-28px",waveDown:"22px",rotUp:"-7deg",rotDown:"5deg",color:"#783F97",opacity:.8},{top:"18%",width:94,duration:9.6,delay:.65,waveDuration:3.1,flap:.45,flapDelay:.16,endY:"-32px",waveUp:"-34px",waveDown:"24px",rotUp:"-8deg",rotDown:"5deg",color:"#9e66bd",opacity:.85},{top:"26%",width:56,duration:12.9,delay:.35,waveDuration:4.2,flap:.56,flapDelay:.09,endY:"-14px",waveUp:"22px",waveDown:"-24px",rotUp:"5deg",rotDown:"-6deg",color:"#5c2e75",opacity:.54},{top:"33%",width:72,duration:11.1,delay:1.25,waveDuration:3.6,flap:.5,flapDelay:.24,endY:"12px",waveUp:"-26px",waveDown:"24px",rotUp:"-6deg",rotDown:"6deg",color:"#783F97",opacity:.72},{top:"14%",width:62,duration:12.3,delay:1.85,waveDuration:3.9,flap:.53,flapDelay:.07,endY:"-18px",waveUp:"-22px",waveDown:"20px",rotUp:"-6deg",rotDown:"4deg",color:"#6b3687",opacity:.64},{top:"42%",width:88,duration:10,delay:1.55,waveDuration:3.2,flap:.46,flapDelay:.2,endY:"-22px",waveUp:"-32px",waveDown:"22px",rotUp:"-8deg",rotDown:"5deg",color:"#8d52ad",opacity:.82},{top:"50%",width:54,duration:14.1,delay:.9,waveDuration:4.5,flap:.58,flapDelay:.3,endY:"10px",waveUp:"24px",waveDown:"-20px",rotUp:"5deg",rotDown:"-5deg",color:"#522769",opacity:.48},{top:"38%",width:68,duration:11.7,delay:2.3,waveDuration:3.7,flap:.51,flapDelay:.13,endY:"-12px",waveUp:"-26px",waveDown:"22px",rotUp:"-7deg",rotDown:"5deg",color:"#783F97",opacity:.68},{top:"58%",width:82,duration:10.6,delay:2,waveDuration:3.4,flap:.47,flapDelay:.05,endY:"-24px",waveUp:"-30px",waveDown:"20px",rotUp:"-7deg",rotDown:"4deg",color:"#864ba6",opacity:.76},{top:"66%",width:60,duration:13.4,delay:1.35,waveDuration:4.1,flap:.55,flapDelay:.26,endY:"14px",waveUp:"-20px",waveDown:"24px",rotUp:"-5deg",rotDown:"6deg",color:"#63317d",opacity:.58},{top:"22%",width:76,duration:11,delay:2.75,waveDuration:3.5,flap:.49,flapDelay:.17,endY:"-20px",waveUp:"-32px",waveDown:"18px",rotUp:"-8deg",rotDown:"4deg",color:"#783F97",opacity:.74},{top:"74%",width:52,duration:14.6,delay:2.15,waveDuration:4.6,flap:.6,flapDelay:.11,endY:"-10px",waveUp:"20px",waveDown:"-22px",rotUp:"4deg",rotDown:"-6deg",color:"#572a6e",opacity:.46},{top:"46%",width:96,duration:9.8,delay:3.1,waveDuration:3.2,flap:.45,flapDelay:.22,endY:"-28px",waveUp:"-36px",waveDown:"22px",rotUp:"-8deg",rotDown:"5deg",color:"#a874c7",opacity:.85},{top:"63%",width:66,duration:12.2,delay:3.5,waveDuration:3.8,flap:.52,flapDelay:.14,endY:"-8px",waveUp:"-24px",waveDown:"22px",rotUp:"-6deg",rotDown:"5deg",color:"#783F97",opacity:.66}];class z{constructor(){this.fogCanvas=null,this.batContainer=null,this.starContainer=null,this.fx=null,this.width=0,this.height=0,this.running=!1,this.rafId=null,this.puffs=[],this.hasLaunchedBats=!1,this.hasInitializedStars=!1,this.handleResize=this.resize.bind(this)}injectBatStyles(){if(typeof document>"u")return;let t=document.getElementById("simurg-bat-flight-styles");t||(t=document.createElement("style"),t.id="simurg-bat-flight-styles",document.head.appendChild(t)),t.textContent=`
+      @keyframes simurgStarLifecycle {
         0% {
-          opacity: var(--star-min-op, 0.15);
-          transform: scale(0.85);
+          opacity: 0;
+          transform: scale(0.6);
+        }
+        50% {
+          opacity: var(--star-max-op, 0.82);
+          transform: scale(1.1);
         }
         100% {
-          opacity: var(--star-max-op, 0.85);
-          transform: scale(1.15);
+          opacity: 0;
+          transform: scale(0.6);
         }
       }
 
       .starfield-speck {
         position: absolute;
         border-radius: 9999px;
+        opacity: 0;
         pointer-events: none;
         will-change: opacity, transform;
-        animation-name: simurgStarTwinkle;
-        animation-duration: var(--star-dur, 4s);
+        animation-name: simurgStarLifecycle;
+        animation-duration: var(--star-dur, 5.5s);
         animation-delay: var(--star-delay, -2s);
         animation-timing-function: ease-in-out;
         animation-iteration-count: infinite;
-        animation-direction: alternate;
+        animation-direction: normal;
       }
 
       .starfield-sparkle {
         position: absolute;
+        opacity: 0;
         pointer-events: none;
         will-change: opacity, transform;
-        animation-name: simurgStarTwinkle;
-        animation-duration: var(--star-dur, 4.5s);
+        animation-name: simurgStarLifecycle;
+        animation-duration: var(--star-dur, 6s);
         animation-delay: var(--star-delay, -1.5s);
         animation-timing-function: ease-in-out;
         animation-iteration-count: infinite;
-        animation-direction: alternate;
+        animation-direction: normal;
       }
 
       @keyframes batFlyAcross {
@@ -119,7 +125,7 @@
         width: 100%;
         height: auto;
         overflow: visible;
-        filter: drop-shadow(0 0 12px rgba(157, 134, 194, 0.26));
+        filter: drop-shadow(0 0 12px rgba(120, 63, 151, 0.38));
         animation: batBodyBob var(--bat-flap, 0.5s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
       }
 
@@ -132,7 +138,7 @@
         transform-origin: 64px 28px;
         animation: batWingFlapRight var(--bat-flap, 0.5s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
       }
-    `}init(t,n,s=!0){if(this.fogCanvas=t,this.batContainer=this.ensureBatContainer(n),this.injectBatStyles(),this.initStarfield(),this.fogCanvas){this.fx=this.fogCanvas.getContext("2d"),this.resize(),window.addEventListener("resize",this.handleResize,{passive:!0});const{fogPuffCount:i}=h.atmosphere;this.puffs=Array.from({length:i},()=>({x:Math.random(),y:.55+Math.random()*.45,r:220+Math.random()*260,s:7e-5+Math.random()*14e-5}))}s&&!this.hasLaunchedBats&&this.launchOneTimeBats(),this.setEnabled(s)}initStarfield(){if(typeof document>"u"||this.hasInitializedStars)return;this.hasInitializedStars=!0;let t=document.getElementById("starfield");if(!t){t=document.createElement("div"),t.id="starfield",t.className="fixed inset-0 z-0 pointer-events-none overflow-hidden",t.setAttribute("aria-hidden","true");const r=document.querySelector(".ambient-backdrop");r&&r.parentNode?r.insertAdjacentElement("afterend",t):document.body.prepend(t)}if(this.starContainer=t,t.dataset.starsReady==="true"&&t.children.length>0)return;t.dataset.starsReady="true",t.innerHTML="";const n=[{color:"#f3e8ff",glow:"rgba(243, 232, 255, 0.75)"},{color:"#d8b4fe",glow:"rgba(216, 180, 254, 0.7)"},{color:"#a855f7",glow:"rgba(168, 85, 247, 0.65)"}],s=76,i=11,a=document.createDocumentFragment();for(let r=0;r<s;r++){const m=r<i,o=n[r%n.length],l=(r*37.8+r%7*5.3+Math.random()*4)%97+1.5,u=(r*23.4+r%5*7.1+Math.random()*4)%94+2,g=(2.5+r*.47%3.5).toFixed(2),f=(-.15-r*.63%5.8).toFixed(2),v=(.14+r%4*.04).toFixed(2),k=(.68+r%5*.045).toFixed(2);if(m){const b=5+r%3,c=document.createElement("span");c.className="starfield-sparkle",c.style.left=`${l.toFixed(2)}%`,c.style.top=`${u.toFixed(2)}%`,c.style.width=`${b}px`,c.style.height=`${b}px`,c.style.color=o.color,c.style.filter=`drop-shadow(0 0 4px ${o.glow})`,c.style.setProperty("--star-dur",`${g}s`),c.style.setProperty("--star-delay",`${f}s`),c.style.setProperty("--star-min-op",v),c.style.setProperty("--star-max-op",k),c.innerHTML=`<svg width="${b}" height="${b}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M12 1.5 C13.1 8.4, 15.6 10.9, 22.5 12 C15.6 13.1, 13.1 15.6, 12 22.5 C10.9 15.6, 8.4 13.1, 1.5 12 C8.4 10.9, 10.9 8.4, 12 1.5 Z"/></svg>`,a.appendChild(c)}else{const b=[1,1.4,1.8,2.2,2.5],c=b[r%b.length],x=document.createElement("span");x.className="starfield-speck",x.style.left=`${l.toFixed(2)}%`,x.style.top=`${u.toFixed(2)}%`,x.style.width=`${c}px`,x.style.height=`${c}px`,x.style.backgroundColor=o.color,x.style.boxShadow=`0 0 ${Math.round(c*3)}px ${o.glow}`,x.style.setProperty("--star-dur",`${g}s`),x.style.setProperty("--star-delay",`${f}s`),x.style.setProperty("--star-min-op",v),x.style.setProperty("--star-max-op",k),a.appendChild(x)}}t.appendChild(a)}ensureBatContainer(t){if(typeof document>"u")return null;const n=t||document.getElementById("bats");if(!n)return null;if(n.tagName&&n.tagName.toLowerCase()==="canvas"){const s=document.createElement("div");return s.id="bats",s.className="fixed inset-0 z-[2] pointer-events-none overflow-hidden",s.setAttribute("aria-hidden","true"),n.replaceWith(s),s}return n}createBatSvgMarkup(){return`
+    `}init(t,n,s=!0){if(this.fogCanvas=t,this.batContainer=this.ensureBatContainer(n),this.injectBatStyles(),this.initStarfield(),this.fogCanvas){this.fx=this.fogCanvas.getContext("2d"),this.resize(),window.addEventListener("resize",this.handleResize,{passive:!0});const{fogPuffCount:i}=h.atmosphere;this.puffs=Array.from({length:i},()=>({x:Math.random(),y:.55+Math.random()*.45,r:220+Math.random()*260,s:7e-5+Math.random()*14e-5}))}s&&!this.hasLaunchedBats&&this.launchOneTimeBats(),this.setEnabled(s)}initStarfield(){if(typeof document>"u"||this.hasInitializedStars)return;this.hasInitializedStars=!0;let t=document.getElementById("starfield");if(!t){t=document.createElement("div"),t.id="starfield",t.className="fixed inset-0 z-0 pointer-events-none overflow-hidden",t.setAttribute("aria-hidden","true");const o=document.querySelector(".ambient-backdrop");o&&o.parentNode?o.insertAdjacentElement("afterend",t):document.body.prepend(t)}if(this.starContainer=t,t.dataset.starsReady==="true"&&t.children.length>0)return;t.dataset.starsReady="true",t.innerHTML="";const n=[{color:"#f3e8ff",glow:"rgba(243, 232, 255, 0.78)"},{color:"#c49bd8",glow:"rgba(196, 155, 216, 0.72)"},{color:"#783F97",glow:"rgba(120, 63, 151, 0.85)"}],s=76,i=11,a=document.createDocumentFragment(),r=o=>{const d=(1.5+Math.random()*97).toFixed(2),l=(2+Math.random()*95).toFixed(2);o.style.left=`${d}%`,o.style.top=`${l}%`};for(let o=0;o<s;o++){const d=o<i,l=n[o%n.length],x=(1.5+Math.random()*97).toFixed(2),g=(2+Math.random()*95).toFixed(2),b=4+(o*.53+Math.random()*.8)%4,j=b.toFixed(2),S=(-.1-Math.random()*b).toFixed(2),M=(.75+o%4*.05).toFixed(2);let m;if(d){const u=5+o%3;m=document.createElement("span"),m.className="starfield-sparkle",m.style.width=`${u}px`,m.style.height=`${u}px`,m.style.color=l.color,m.style.filter=`drop-shadow(0 0 4px ${l.glow})`,m.innerHTML=`<svg width="${u}" height="${u}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M12 1.5 C13.1 8.4, 15.6 10.9, 22.5 12 C15.6 13.1, 13.1 15.6, 12 22.5 C10.9 15.6, 8.4 13.1, 1.5 12 C8.4 10.9, 10.9 8.4, 12 1.5 Z"/></svg>`}else{const u=[1.5,1.8,2,2.2,2.5],f=u[o%u.length];m=document.createElement("span"),m.className="starfield-speck",m.style.width=`${f}px`,m.style.height=`${f}px`,m.style.backgroundColor=l.color,m.style.boxShadow=`0 0 ${Math.round(f*3.2)}px ${l.glow}`}m.style.left=`${x}%`,m.style.top=`${g}%`,m.style.setProperty("--star-dur",`${j}s`),m.style.setProperty("--star-delay",`${S}s`),m.style.setProperty("--star-max-op",M),m.addEventListener("animationiteration",()=>{r(m)}),a.appendChild(m)}t.appendChild(a)}ensureBatContainer(t){if(typeof document>"u")return null;const n=t||document.getElementById("bats");if(!n)return null;if(n.tagName&&n.tagName.toLowerCase()==="canvas"){const s=document.createElement("div");return s.id="bats",s.className="fixed inset-0 z-[2] pointer-events-none overflow-hidden",s.setAttribute("aria-hidden","true"),n.replaceWith(s),s}return n}createBatSvgMarkup(){return`
       <div class="bat-glide-arc">
         <svg class="bat-svg" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path
@@ -155,16 +161,16 @@
           />
         </svg>
       </div>
-    `}launchOneTimeBats(){if(this.hasLaunchedBats||!this.batContainer||(this.hasLaunchedBats=!0,this.batContainer.dataset.batsLaunched==="true"))return;this.batContainer.dataset.batsLaunched="true",this.batContainer.innerHTML="";let t=y.length;const n=()=>{this.batContainer&&this.batContainer.parentNode&&(this.batContainer.style.display="none",this.batContainer.innerHTML="",this.batContainer.remove(),this.batContainer=null)};y.forEach(i=>{const a=document.createElement("div");a.className="bat-flyer",a.style.top=i.top,a.style.width=`${i.width}px`,a.style.color=i.color,a.style.setProperty("--bat-duration",`${i.duration}s`),a.style.setProperty("--bat-delay",`${i.delay}s`),a.style.setProperty("--bat-wave-duration",`${i.waveDuration}s`),a.style.setProperty("--bat-flap",`${i.flap}s`),a.style.setProperty("--bat-flap-delay",`${i.flapDelay}s`),a.style.setProperty("--bat-end-y",i.endY),a.style.setProperty("--bat-wave-up",i.waveUp),a.style.setProperty("--bat-wave-down",i.waveDown),a.style.setProperty("--bat-rot-up",i.rotUp),a.style.setProperty("--bat-rot-down",i.rotDown),a.style.setProperty("--bat-opacity",String(i.opacity)),a.innerHTML=this.createBatSvgMarkup(),a.addEventListener("animationend",r=>{r.animationName==="batFlyAcross"&&(a.remove(),t-=1,t<=0&&n())}),this.batContainer.appendChild(a)});const s=Math.max(...y.map(i=>(i.duration+i.delay)*1e3))+600;setTimeout(n,s)}resize(){this.fogCanvas&&(this.width=window.innerWidth,this.height=window.innerHeight,this.fogCanvas.width=this.width,this.fogCanvas.height=this.height)}setEnabled(t){t&&!this.running?(this.running=!0,this.rafId=requestAnimationFrame(()=>this.loop())):!t&&this.running?(this.running=!1,this.rafId&&cancelAnimationFrame(this.rafId),this.clear(),this.batContainer&&(this.batContainer.style.display="none")):t||(this.clear(),this.batContainer&&(this.batContainer.style.display="none"))}clear(){this.fx&&this.fx.clearRect(0,0,this.width,this.height)}loop(){if(this.running){if(this.clear(),this.fx)for(const t of this.puffs){t.x=(t.x+t.s)%1.3;const n=(t.x-.15)*this.width,s=t.y*this.height,i=this.fx.createRadialGradient(n,s,0,n,s,t.r);i.addColorStop(0,"rgba(120, 96, 168, 0.13)"),i.addColorStop(1,"transparent"),this.fx.fillStyle=i,this.fx.fillRect(n-t.r,s-t.r,t.r*2,t.r*2)}this.rafId=requestAnimationFrame(()=>this.loop())}}}const j=new C;function S(){return typeof window>"u"?!1:(window.location.hostname||"").endsWith("github.io")||window.location.protocol==="file:"}const z={async checkHealth(){if(S())return{online:!1,checking:!1,label:"Statik Mod (Yerel Veri Katmanı)"};try{const e=await fetch("./api/health",{headers:{Accept:"application/json"}});if(!e.ok)throw new Error("API yanıt vermedi");return{online:!0,checking:!1,label:"Node.js API Aktif",details:await e.json()}}catch{return{online:!1,checking:!1,label:"Statik Mod (Yerel Veri Katmanı)"}}},async sendContactMessage(e){if(S()){const s=`Gönderen: ${e.name} (${e.email})
+    `}launchOneTimeBats(){if(this.hasLaunchedBats||!this.batContainer||(this.hasLaunchedBats=!0,this.batContainer.dataset.batsLaunched==="true"))return;this.batContainer.dataset.batsLaunched="true",this.batContainer.innerHTML="";let t=y.length;const n=()=>{this.batContainer&&this.batContainer.parentNode&&(this.batContainer.style.display="none",this.batContainer.innerHTML="",this.batContainer.remove(),this.batContainer=null)};y.forEach(i=>{const a=document.createElement("div");a.className="bat-flyer",a.style.top=i.top,a.style.width=`${i.width}px`,a.style.color=i.color,a.style.setProperty("--bat-duration",`${i.duration}s`),a.style.setProperty("--bat-delay",`${i.delay}s`),a.style.setProperty("--bat-wave-duration",`${i.waveDuration}s`),a.style.setProperty("--bat-flap",`${i.flap}s`),a.style.setProperty("--bat-flap-delay",`${i.flapDelay}s`),a.style.setProperty("--bat-end-y",i.endY),a.style.setProperty("--bat-wave-up",i.waveUp),a.style.setProperty("--bat-wave-down",i.waveDown),a.style.setProperty("--bat-rot-up",i.rotUp),a.style.setProperty("--bat-rot-down",i.rotDown),a.style.setProperty("--bat-opacity",String(i.opacity)),a.innerHTML=this.createBatSvgMarkup(),a.addEventListener("animationend",r=>{r.animationName==="batFlyAcross"&&(a.remove(),t-=1,t<=0&&n())}),this.batContainer.appendChild(a)});const s=Math.max(...y.map(i=>(i.duration+i.delay)*1e3))+600;setTimeout(n,s)}resize(){this.fogCanvas&&(this.width=window.innerWidth,this.height=window.innerHeight,this.fogCanvas.width=this.width,this.fogCanvas.height=this.height)}setEnabled(t){t&&!this.running?(this.running=!0,this.rafId=requestAnimationFrame(()=>this.loop())):!t&&this.running?(this.running=!1,this.rafId&&cancelAnimationFrame(this.rafId),this.clear(),this.batContainer&&(this.batContainer.style.display="none")):t||(this.clear(),this.batContainer&&(this.batContainer.style.display="none"))}clear(){this.fx&&this.fx.clearRect(0,0,this.width,this.height)}loop(){if(this.running){if(this.clear(),this.fx)for(const t of this.puffs){t.x=(t.x+t.s)%1.3;const n=(t.x-.15)*this.width,s=t.y*this.height,i=this.fx.createRadialGradient(n,s,0,n,s,t.r);i.addColorStop(0,"rgba(120, 63, 151, 0.14)"),i.addColorStop(1,"transparent"),this.fx.fillStyle=i,this.fx.fillRect(n-t.r,s-t.r,t.r*2,t.r*2)}this.rafId=requestAnimationFrame(()=>this.loop())}}}const w=new z;function $(){return typeof window>"u"?!1:(window.location.hostname||"").endsWith("github.io")||window.location.protocol==="file:"}const A={async checkHealth(){if($())return{online:!1,checking:!1,label:"Statik Mod (Yerel Veri Katmanı)"};try{const e=await fetch("./api/health",{headers:{Accept:"application/json"}});if(!e.ok)throw new Error("API yanıt vermedi");return{online:!0,checking:!1,label:"Node.js API Aktif",details:await e.json()}}catch{return{online:!1,checking:!1,label:"Statik Mod (Yerel Veri Katmanı)"}}},async sendContactMessage(e){if($()){const s=`Gönderen: ${e.name} (${e.email})
 
 Mesaj:
-${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subject=${encodeURIComponent((e.subject||"Portfolyo İletişim")+" — "+e.name)}&body=${encodeURIComponent(s)}`,{success:!0,message:"Mesajınız e-posta istemcinize aktarıldı."}}const t=await fetch("./api/contact",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(e)}),n=await t.json();if(!t.ok||!n.success)throw new Error(n.error||"Mesaj gönderilirken bir hata oluştu.");return n}},p={hero:{badge:"Selçuk Üniversitesi · Bilgisayar Mühendisliği | HSD Core Team",subtitle:"YAZILIM GELİŞTİRİCİ",title:"Simurg",tagline:"Karanlığın içinden temiz, hızlı ve zarif dijital deneyimler çıkarıyorum.",primaryCta:{label:"Projelerimi İncele",href:"#projects"},secondaryCta:{label:"İletişime Geç",href:"#contact"}},about:{numeral:"I",title:"Hakkımda",subtitle:"Merakla başlayan, mühendislik disipliniyle büyüyen bir yolculuk.",avatar:"./profil.jpg",avatarAlt:"Simurg - İrem Naz Aytar",paragraphs:["Ben Simurg (İrem Naz Aytar). Çocukluğumdan beri bilgisayar ve kodlamayla ilgileniyorum. Kablolarla ve cıvatalarla oynamaktan Arduino kurslarına, oradan da Bilgisayar Mühendisliği bölümüne uzanan heyecan verici bir serüvenin içindeyim.","Henüz gelişimimin ve kariyerimdeki ilerlemenin başlarındayım; ancak yeni teknolojiler keşfetmeye, topluluklarda sorumluluk almaya ve her gün üzerine koyarak ilerlemeye tutkuyla bağlıyım. Mutlu yarınlara!"],highlights:[{label:"Akademik Odak",value:"Bilgisayar Mühendisliği @ Selçuk Üniversitesi"},{label:"Topluluk Rolü",value:"Huawei Student Developers — Core Team"},{label:"Tasarım Yaklaşımı",value:"Gotik Estetik & Modern UI/UX Dengesi"}],stats:[{value:"01+",label:"Ödüllü Proje",detail:"National Quality Label"},{value:"04+",label:"Temel Yetkinlik",detail:"Analitik & Sosyal Beceriler"},{value:"06+",label:"Yetkinlik & Odak",detail:"Mühendislik & İletişim"},{value:"2026",label:"Aktif Yolculuk",detail:"Mühendislik & Topluluk"}]},skills:{categories:[{id:"all",label:"Tümü"},{id:"core",label:"Temel Yetkinlikler"},{id:"tech",label:"Teknik Odak & Araçlar"}],items:[{id:"problem-solving",name:"Problem Çözme",category:"core",tag:"Analitik Düşünce"},{id:"leadership",name:"Liderlik & Organizasyon",category:"core",tag:"HSD Core Team"},{id:"creative-thinking",name:"Yaratıcı Düşünme",category:"core",tag:"UI / UX & Konsept"},{id:"teamwork",name:"Takım Çalışması",category:"core",tag:"Uluslararası İşbirliği"},{id:"arduino-hardware",name:"Arduino & Donanım Temelleri",category:"tech",tag:"Gömülü Sistem Merakı"},{id:"technical-writing",name:"Teknik Yazarlık & İletişim",category:"tech",tag:"Medium & İngilizce"}]},projects:{numeral:"III",title:"Projeler",subtitle:"Seçilmiş çalışmalar ve ödüllü topluluk projeleri.",categories:[],items:[{id:"online-speaking-cafe",numeral:"I",title:"Online Speaking Cafe",category:"community",categoryLabel:"eTwinning · Uluslararası Proje",badge:"National Quality Label Ödüllü",featured:!0,summary:"Öğrencilerin İngilizce konuşma yeteneklerini arttırmayı, dijital araçları öğrenmeyi ve okullar arası işbirliği yapmayı amaçlayan ödüllü bir eTwinning projesi.",description:"Online Speaking Cafe projesi kapsamında öğrencilerin belirlediği güncel konular üzerine İngilizce münazaralar ve etkileşimli konuşma oturumları düzenlendi. Dijital web araçlarının etkin kullanımı ve projeye sağladığım aktif katkılarla okuluma Avrupa standartlarında National Quality Label (Ulusal Kalite Etiketi) kazandırdım.",achievements:["Farklı okullardan öğrencilerle İngilizce münazara ve konuşma oturumları","Modern dijital web araçlarıyla interaktif içerik ve işbirliği üretimi","Aktif katılım ve liderlik ile kazanılan National Quality Label başarısı"],tags:["eTwinning","İngilizce","Web Araçları","Münazara","National Quality Label"],link:"https://school-education.ec.europa.eu/en/etwinning/projects/online-speaking-cafe?prefLang=tr",linkLabel:"eTwinning Sayfasını Aç"},{id:"upcoming-placeholder",numeral:"II",isPlaceholder:!0,title:"Gelecek Projeler",summary:"Şimdilik burada görülecek daha fazla bir şey yok, ama gelecekte niceleri eklenecek. Mutlu yarınlara!"}]},writing:{numeral:"IV",title:"Yazılar & Düşünceler",subtitle:"Teknoloji, yazılım yolculuğum ve öğrendiklerim üzerine Medium notlarım.",profileUrl:"https://medium.com/@iremnaytar5115",handle:"@iremnaytar5115",featuredCard:{badge:"Medium Yayınlarım",title:"Simurg’un Kaleminden Teknoloji & Gelişim Notları",description:"Bilgisayar mühendisliği serüvenimde karşılaştığım kavramları, yazılım dünyasına dair gözlemlerimi ve öğrenme sürecimi Medium profilimde paylaşıyorum.",topics:["Yazılım Geliştirme","Bilgisayar Mühendisliği","Teknoloji Notları","Kişisel Gelişim"],ctaLabel:"Medium Profilimde Yazıları Oku"}},journey:{numeral:"V",title:"Deneyim & Eğitim",subtitle:"Akademik temel ve teknoloji topluluklarındaki aktif sorumluluklarım.",experience:[{id:"hsd-core-team",role:"Teknik Etkinlik Komite Üyesi",organization:"Huawei Student Developers (HSD)",period:"2026 – Günümüz",badge:"Core Team Member",description:"Geliştirici ekosistemine yönelik teknik etkinliklerin, atölyelerin ve seminerlerin kurgulanması, konuşmacı ve içerik koordinasyonunun sağlanması süreçlerinde aktif Core Team üyesi olarak görev alıyorum.",skills:["Etkinlik Yönetimi","Teknik Topluluk","Takım Çalışması","Liderlik"]}],education:[{id:"selcuk-ce",degree:"Bilgisayar Mühendisliği (Lisans)",institution:"Selçuk Üniversitesi",period:"2026 – Günümüz",badge:"Mühendislik Fakültesi",description:"Algoritma ve programlama, bilgisayar bilimleri, yazılım tasarımı ve donanım temelleri üzerine kapsamlı mühendislik eğitimi.",skills:["Algoritmalar","Yazılım Mühendisliği","Bilgisayar Mimarisi","Problem Çözme"]}]},contact:{numeral:"VI",title:"İletişim",subtitle:"Birlikte üretmek, projeler üzerine konuşmak veya tanışmak için bana ulaşabilirsiniz.",email:"iremnaytar5115@gmail.com",availability:"Projeler, topluluk işbirlikleri ve staj/öğrenci programları için iletişime açık.",channels:[{id:"email",label:"E-posta",value:"iremnaytar5115@gmail.com",href:"mailto:iremnaytar5115@gmail.com",actionLabel:"E-posta Gönder",icon:"mail"},{id:"github",label:"GitHub",value:"github.com/Simurg330",href:"https://github.com/Simurg330",actionLabel:"Repoları Gör",icon:"github"},{id:"linkedin",label:"LinkedIn",value:"İrem Naz Aytar",href:"https://www.linkedin.com/in/irem-naz-aytar-099982439",actionLabel:"Bağlantı Kur",icon:"linkedin"},{id:"medium",label:"Medium",value:"@iremnaytar5115",href:"https://medium.com/@iremnaytar5115",actionLabel:"Yazıları Oku",icon:"book"}]}};function A(e){const t=h.navigation,n=Math.max(0,t.findIndex(r=>r.id===e.activeSection)),s=n>0?t[n-1]:null,i=n<t.length-1?t[n+1]:null,a=t.map((r,m)=>{const o=m===n;return`
+${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subject=${encodeURIComponent((e.subject||"Portfolyo İletişim")+" — "+e.name)}&body=${encodeURIComponent(s)}`,{success:!0,message:"Mesajınız e-posta istemcinize aktarıldı."}}const t=await fetch("./api/contact",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(e)}),n=await t.json();if(!t.ok||!n.success)throw new Error(n.error||"Mesaj gönderilirken bir hata oluştu.");return n}},p={hero:{badge:"Selçuk Üniversitesi · Bilgisayar Mühendisliği | HSD Core Team",subtitle:"YAZILIM GELİŞTİRİCİ",title:"Simurg",tagline:"Karanlığın içinden temiz, hızlı ve zarif dijital deneyimler çıkarıyorum.",primaryCta:{label:"Projelerimi İncele",href:"#projects"},secondaryCta:{label:"İletişime Geç",href:"#contact"}},about:{numeral:"I",title:"Hakkımda",subtitle:"Merakla başlayan, mühendislik disipliniyle büyüyen bir yolculuk.",avatar:"./profil.jpg",avatarAlt:"Simurg - İrem Naz Aytar",paragraphs:["Ben Simurg (İrem Naz Aytar). Çocukluğumdan beri bilgisayar ve kodlamayla ilgileniyorum. Kablolarla ve cıvatalarla oynamaktan Arduino kurslarına, oradan da Bilgisayar Mühendisliği bölümüne uzanan heyecan verici bir serüvenin içindeyim.","Henüz gelişimimin ve kariyerimdeki ilerlemenin başlarındayım; ancak yeni teknolojiler keşfetmeye, topluluklarda sorumluluk almaya ve her gün üzerine koyarak ilerlemeye tutkuyla bağlıyım. Mutlu yarınlara!"],highlights:[{label:"Akademik Odak",value:"Bilgisayar Mühendisliği @ Selçuk Üniversitesi"},{label:"Topluluk Rolü",value:"Huawei Student Developers — Core Team"},{label:"Tasarım Yaklaşımı",value:"Gotik Estetik & Modern UI/UX Dengesi"}],stats:[{value:"01+",label:"Ödüllü Proje",detail:"National Quality Label"},{value:"04+",label:"Temel Yetkinlik",detail:"Analitik & Sosyal Beceriler"},{value:"06+",label:"Yetkinlik & Odak",detail:"Mühendislik & İletişim"},{value:"2026",label:"Aktif Yolculuk",detail:"Mühendislik & Topluluk"}]},skills:{categories:[{id:"all",label:"Tümü"},{id:"core",label:"Temel Yetkinlikler"},{id:"tech",label:"Teknik Odak & Araçlar"}],items:[{id:"problem-solving",name:"Problem Çözme",category:"core",tag:"Analitik Düşünce"},{id:"leadership",name:"Liderlik & Organizasyon",category:"core",tag:"HSD Core Team"},{id:"creative-thinking",name:"Yaratıcı Düşünme",category:"core",tag:"UI / UX & Konsept"},{id:"teamwork",name:"Takım Çalışması",category:"core",tag:"Uluslararası İşbirliği"},{id:"arduino-hardware",name:"Arduino & Donanım Temelleri",category:"tech",tag:"Gömülü Sistem Merakı"},{id:"technical-writing",name:"Teknik Yazarlık & İletişim",category:"tech",tag:"Medium & İngilizce"}]},projects:{numeral:"III",title:"Projeler",subtitle:"Seçilmiş çalışmalar ve ödüllü topluluk projeleri.",categories:[],items:[{id:"online-speaking-cafe",numeral:"I",title:"Online Speaking Cafe",category:"community",categoryLabel:"eTwinning · Uluslararası Proje",badge:"National Quality Label Ödüllü",featured:!0,summary:"Öğrencilerin İngilizce konuşma yeteneklerini arttırmayı, dijital araçları öğrenmeyi ve okullar arası işbirliği yapmayı amaçlayan ödüllü bir eTwinning projesi.",description:"Online Speaking Cafe projesi kapsamında öğrencilerin belirlediği güncel konular üzerine İngilizce münazaralar ve etkileşimli konuşma oturumları düzenlendi. Dijital web araçlarının etkin kullanımı ve projeye sağladığım aktif katkılarla okuluma Avrupa standartlarında National Quality Label (Ulusal Kalite Etiketi) kazandırdım.",achievements:["Farklı okullardan öğrencilerle İngilizce münazara ve konuşma oturumları","Modern dijital web araçlarıyla interaktif içerik ve işbirliği üretimi","Aktif katılım ve liderlik ile kazanılan National Quality Label başarısı"],tags:["eTwinning","İngilizce","Web Araçları","Münazara","National Quality Label"],link:"https://school-education.ec.europa.eu/en/etwinning/projects/online-speaking-cafe?prefLang=tr",linkLabel:"eTwinning Sayfasını Aç"},{id:"upcoming-placeholder",numeral:"II",isPlaceholder:!0,title:"Gelecek Projeler",summary:"Şimdilik burada görülecek daha fazla bir şey yok, ama gelecekte niceleri eklenecek. Mutlu yarınlara!"}]},writing:{numeral:"IV",title:"Yazılar & Düşünceler",subtitle:"Teknoloji, yazılım yolculuğum ve öğrendiklerim üzerine Medium notlarım.",profileUrl:"https://medium.com/@iremnaytar5115",handle:"@iremnaytar5115",featuredCard:{badge:"Medium Yayınlarım",title:"Simurg’un Kaleminden Teknoloji & Gelişim Notları",description:"Bilgisayar mühendisliği serüvenimde karşılaştığım kavramları, yazılım dünyasına dair gözlemlerimi ve öğrenme sürecimi Medium profilimde paylaşıyorum.",topics:["Yazılım Geliştirme","Bilgisayar Mühendisliği","Teknoloji Notları","Kişisel Gelişim"],ctaLabel:"Medium Profilimde Yazıları Oku"}},journey:{numeral:"V",title:"Deneyim & Eğitim",subtitle:"Akademik temel ve teknoloji topluluklarındaki aktif sorumluluklarım.",experience:[{id:"hsd-core-team",role:"Teknik Etkinlik Komite Üyesi",organization:"Huawei Student Developers (HSD)",period:"2026 – Günümüz",badge:"Core Team Member",description:"Geliştirici ekosistemine yönelik teknik etkinliklerin, atölyelerin ve seminerlerin kurgulanması, konuşmacı ve içerik koordinasyonunun sağlanması süreçlerinde aktif Core Team üyesi olarak görev alıyorum.",skills:["Etkinlik Yönetimi","Teknik Topluluk","Takım Çalışması","Liderlik"]}],education:[{id:"selcuk-ce",degree:"Bilgisayar Mühendisliği (Lisans)",institution:"Selçuk Üniversitesi",period:"2026 – Günümüz",badge:"Mühendislik Fakültesi",description:"Algoritma ve programlama, bilgisayar bilimleri, yazılım tasarımı ve donanım temelleri üzerine kapsamlı mühendislik eğitimi.",skills:["Algoritmalar","Yazılım Mühendisliği","Bilgisayar Mimarisi","Problem Çözme"]}]},contact:{numeral:"VI",title:"İletişim",subtitle:"Birlikte üretmek, projeler üzerine konuşmak veya tanışmak için bana ulaşabilirsiniz.",email:"iremnaytar5115@gmail.com",availability:"Projeler, topluluk işbirlikleri ve staj/öğrenci programları için iletişime açık.",channels:[{id:"email",label:"E-posta",value:"iremnaytar5115@gmail.com",href:"mailto:iremnaytar5115@gmail.com",actionLabel:"E-posta Gönder",icon:"mail"},{id:"github",label:"GitHub",value:"github.com/Simurg330",href:"https://github.com/Simurg330",actionLabel:"Repoları Gör",icon:"github"},{id:"linkedin",label:"LinkedIn",value:"İrem Naz Aytar",href:"https://www.linkedin.com/in/irem-naz-aytar-099982439",actionLabel:"Bağlantı Kur",icon:"linkedin"},{id:"medium",label:"Medium",value:"@iremnaytar5115",href:"https://medium.com/@iremnaytar5115",actionLabel:"Yazıları Oku",icon:"book"}]}};function D(e){const t=h.navigation,n=Math.max(0,t.findIndex(r=>r.id===e.activeSection)),s=n>0?t[n-1]:null,i=n<t.length-1?t[n+1]:null,a=t.map((r,o)=>{const d=o===n;return`
         <button
           type="button"
           data-nav-link="${r.id}"
           data-side-dot="${r.id}"
           aria-label="${r.label}"
-          class="side-nav-star ${o?"side-nav-star-active":""}"
+          class="side-nav-star ${d?"side-nav-star-active":""}"
         >
           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
@@ -219,7 +225,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </svg>
       </button>
     </aside>
-  `}function D(e){const t=h.navigation.map(s=>{const i=e.activeSection===s.id;return`
+  `}function E(e){const t=h.navigation.map(s=>{const i=e.activeSection===s.id;return`
         <a
           href="#${s.id}"
           data-nav-link="${s.id}"
@@ -324,8 +330,8 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       `:""}
     </header>
-    ${A(e)}
-  `}function E(){const{hero:e}=p;return`
+    ${D(e)}
+  `}function B(){const{hero:e}=p;return`
     <section
       id="home"
       class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 overflow-hidden"
@@ -350,7 +356,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         <!-- Ana Gotik Başlık -->
         <h1
           class="font-gothic text-7xl sm:text-8xl md:text-9xl text-amethyst-bright leading-none my-2 select-none"
-          style="text-shadow: 0 3px 0 #4a3a68, 0 0 45px rgba(157, 134, 194, 0.35);"
+          style="text-shadow: 0 3px 0 #4a255f, 0 0 45px rgba(120, 63, 151, 0.45);"
         >
           ${e.title}
         </h1>
@@ -408,7 +414,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </section>
-  `}function B(){const{about:e}=p,t=e.paragraphs.map(i=>`
+  `}function L(){const{about:e}=p,t=e.paragraphs.map(i=>`
       <p class="text-parchment/90 font-sans text-base sm:text-[17px] leading-relaxed">
         ${i}
       </p>
@@ -526,7 +532,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         ${i}
       </div>
     </section>
-  `}function L(e){const{projects:t}=p,n=!e.projectCategory||e.projectCategory==="all"?t.items:t.items.filter(a=>a.category===e.projectCategory),s=(t.categories||[]).map(a=>{const r=e.projectCategory===a.id;return`
+  `}function I(e){const{projects:t}=p,n=!e.projectCategory||e.projectCategory==="all"?t.items:t.items.filter(a=>a.category===e.projectCategory),s=(t.categories||[]).map(a=>{const r=e.projectCategory===a.id;return`
         <button
           type="button"
           data-project-filter="${a.id}"
@@ -561,14 +567,14 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
               </div>
             </div>
           </article>
-        `;const r=(a.tags||[]).map(o=>`
+        `;const r=(a.tags||[]).map(d=>`
           <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">
-            ${o}
+            ${d}
           </span>
-        `).join(""),m=(a.achievements||[]).map(o=>`
+        `).join(""),o=(a.achievements||[]).map(d=>`
           <li class="flex items-start gap-2 text-xs sm:text-sm text-parchment/80 font-sans">
             <span class="text-amethyst mt-0.5">✦</span>
-            <span>${o}</span>
+            <span>${d}</span>
           </li>
         `).join("");return`
         <article class="gothic-card h-full p-7 flex flex-col justify-between group">
@@ -602,7 +608,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
 
             <!-- Kazanımlar Listesi -->
             <ul class="space-y-1.5 mb-6 border-l-2 border-amethyst/30 pl-3.5">
-              ${m}
+              ${o}
             </ul>
           </div>
 
@@ -667,7 +673,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         ${i}
       </div>
     </section>
-  `}function T(){const{writing:e}=p,t=e.featuredCard.topics.map(n=>`
+  `}function K(){const{writing:e}=p,t=e.featuredCard.topics.map(n=>`
       <span class="px-3 py-1 text-xs font-display tracking-wider border border-amethyst/30 bg-obsidian/60 text-amethyst-light">
         ◆ ${n}
       </span>
@@ -730,7 +736,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </section>
-  `}function I(){const{journey:e}=p,t=e.experience.map(s=>`
+  `}function T(){const{journey:e}=p,t=e.experience.map(s=>`
       <div class="relative pl-8 pb-4">
         <span class="absolute left-0 top-6 w-3.5 h-3.5 rotate-45 bg-obsidian border-2 border-amethyst shadow-glow"></span>
         <div class="gothic-card p-6 sm:p-7">
@@ -828,7 +834,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </section>
-  `}function K(e){switch(e){case"mail":return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';case"github":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>';case"linkedin":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>';default:return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'}}function H(e){const{contact:t}=p,n=t.channels.map(s=>`
+  `}function H(e){switch(e){case"mail":return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';case"github":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>';case"linkedin":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>';default:return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'}}function Y(e){const{contact:t}=p,n=t.channels.map(s=>`
       <a
         href="${s.href}"
         ${s.href.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
@@ -836,7 +842,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
       >
         <div class="flex items-center gap-3.5 min-w-0">
           <div class="w-10 h-10 rounded bg-sanctum border border-amethyst/30 flex items-center justify-center text-amethyst-light group-hover:text-amethyst-bright group-hover:border-amethyst transition-colors shrink-0">
-            ${K(s.icon)}
+            ${H(s.icon)}
           </div>
           <div class="min-w-0">
             <span class="block font-display text-xs tracking-[0.16em] uppercase text-amethyst-muted">
@@ -891,7 +897,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </section>
-  `}function Y(e){const t=e.selectedProject,n=t?`
+  `}function N(e){const t=e.selectedProject,n=t?`
     <div
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md"
       data-action="backdrop-close"
@@ -1052,7 +1058,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </footer>
-  `}function N(e){const t=h.navigation.map(s=>{const i=e.activeSection===s.id;return`
+  `}function O(e){const t=h.navigation.map(s=>{const i=e.activeSection===s.id;return`
         <a
           href="#${s.id}"
           data-nav-link="${s.id}"
@@ -1157,7 +1163,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       `:""}
     </header>
-  `}function O(){const{hero:e}=p;return`
+  `}function G(){const{hero:e}=p;return`
     <section
       id="home"
       class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 overflow-hidden"
@@ -1235,7 +1241,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         Keşfet ▾
       </a>
     </section>
-  `}function G(e){const{about:t,skills:n}=p,s=e.skillCategory==="all"?n.items:n.items.filter(l=>l.category===e.skillCategory),i=t.paragraphs.map(l=>`
+  `}function F(e){const{about:t,skills:n}=p,s=e.skillCategory==="all"?n.items:n.items.filter(l=>l.category===e.skillCategory),i=t.paragraphs.map(l=>`
       <p class="text-parchment/90 font-sans text-base sm:text-[17px] leading-relaxed">
         ${l}
       </p>
@@ -1252,15 +1258,15 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </span>
         <span class="mt-1 block font-sans text-xs text-amethyst-muted">${l.detail}</span>
       </div>
-    `).join(""),m=n.categories.map(l=>{const u=e.skillCategory===l.id;return`
+    `).join(""),o=n.categories.map(l=>{const x=e.skillCategory===l.id;return`
         <button
           type="button"
           data-skill-filter="${l.id}"
-          class="filter-pill ${u?"filter-pill-active":"filter-pill-idle"}"
+          class="filter-pill ${x?"filter-pill-active":"filter-pill-idle"}"
         >
           ${l.label}
         </button>
-      `}).join(""),o=s.map(l=>`
+      `}).join(""),d=s.map(l=>`
       <div class="gothic-card p-5 flex items-center justify-between gap-3">
         <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
           <span class="text-amethyst text-xs">◆</span>
@@ -1338,12 +1344,12 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
-            ${m}
+            ${o}
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          ${o}
+          ${d}
         </div>
       </div>
     </section>
@@ -1382,14 +1388,14 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
               </div>
             </div>
           </article>
-        `;const r=(a.tags||[]).map(o=>`
+        `;const r=(a.tags||[]).map(d=>`
           <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">
-            ${o}
+            ${d}
           </span>
-        `).join(""),m=(a.achievements||[]).map(o=>`
+        `).join(""),o=(a.achievements||[]).map(d=>`
           <li class="flex items-start gap-2 text-xs sm:text-sm text-parchment/80 font-sans">
             <span class="text-amethyst mt-0.5">✦</span>
-            <span>${o}</span>
+            <span>${d}</span>
           </li>
         `).join("");return`
         <article class="gothic-card h-full p-7 flex flex-col justify-between group">
@@ -1423,7 +1429,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
 
             <!-- Kazanımlar Listesi -->
             <ul class="space-y-1.5 mb-6 border-l-2 border-amethyst/30 pl-3.5">
-              ${m}
+              ${o}
             </ul>
           </div>
 
@@ -1649,7 +1655,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </section>
-  `}function R(e){switch(e){case"mail":return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';case"github":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>';case"linkedin":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>';default:return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'}}function F(e){const{contact:t}=p,n=t.channels.map(s=>`
+  `}function R(e){switch(e){case"mail":return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';case"github":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>';case"linkedin":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>';default:return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'}}function _(e){const{contact:t}=p,n=t.channels.map(s=>`
       <a
         href="${s.href}"
         ${s.href.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
@@ -1712,7 +1718,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </section>
-  `}function _(e){const t=e.selectedProject,n=t?`
+  `}function W(e){const t=e.selectedProject,n=t?`
     <div
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md"
       data-action="backdrop-close"
@@ -1873,17 +1879,17 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </footer>
-  `}function W(e){return`
-    ${N(e)}
+  `}function Z(e){return`
+    ${O(e)}
     <main class="relative z-10" data-viewport="mobile">
-      ${O()}
-      ${G(e)}
+      ${G()}
+      ${F(e)}
       ${V(e)}
       ${U()}
-      ${F()}
+      ${_()}
     </main>
-    ${_(e)}
-  `}class Z{constructor(t){this.mountEl=t,this.lastRenderSignature="",this.lastRenderedView="",this.isMobileViewport=typeof window<"u"&&window.innerWidth<768}injectTransitionStyles(){if(typeof document>"u"||document.getElementById("simurg-view-transitions"))return;const t=document.createElement("style");t.id="simurg-view-transitions",t.textContent=`
+    ${W(e)}
+  `}class Q{constructor(t){this.mountEl=t,this.lastRenderSignature="",this.lastRenderedView="",this.isMobileViewport=typeof window<"u"&&window.innerWidth<768}injectTransitionStyles(){if(typeof document>"u"||document.getElementById("simurg-view-transitions"))return;const t=document.createElement("style");t.id="simurg-view-transitions",t.textContent=`
       @keyframes simurgViewFadeIn {
         0% {
           opacity: 0;
@@ -1924,13 +1930,13 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         display: flex;
         align-items: center;
         justify-content: center;
-        color: rgba(216, 180, 254, 0.55);
+        color: rgba(196, 155, 216, 0.6);
         transition: color 0.28s ease, transform 0.28s ease, filter 0.28s ease, opacity 0.28s ease;
         cursor: pointer;
       }
       .side-nav-crescent:hover {
-        color: #e9d5ff;
-        filter: drop-shadow(0 0 6px rgba(192, 132, 252, 0.6));
+        color: #f5eef8;
+        filter: drop-shadow(0 0 7px rgba(120, 63, 151, 0.85));
       }
       .side-nav-crescent[data-step-dir="prev"]:hover {
         transform: translateY(-2px);
@@ -1958,22 +1964,22 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         display: flex;
         align-items: center;
         justify-content: center;
-        color: rgba(192, 132, 252, 0.3);
+        color: rgba(120, 63, 151, 0.5);
         transform: scale(0.85);
         transition: color 0.28s ease, transform 0.28s ease, filter 0.28s ease;
         cursor: pointer;
       }
       .side-nav-star:hover {
-        color: rgba(233, 213, 255, 0.8);
+        color: #c49bd8;
         transform: scale(1.1);
       }
       .side-nav-star-active {
-        color: #f3e8ff !important;
+        color: #f5eef8 !important;
         transform: scale(1.25) !important;
-        filter: drop-shadow(0 0 5px rgba(216, 180, 254, 0.85));
+        filter: drop-shadow(0 0 6px rgba(120, 63, 151, 0.95));
       }
-    `,document.head.appendChild(t)}async init(){this.injectTransitionStyles();const t=document.getElementById("fog"),n=document.getElementById("bats");j.init(t,n,d.getState().atmosphereEnabled),window.addEventListener("resize",()=>{const i=window.innerWidth<768;i!==this.isMobileViewport&&(this.isMobileViewport=i,this.render(d.getState()))},{passive:!0}),d.subscribe(i=>{j.setEnabled(i.atmosphereEnabled),this.render(i)}),this.render(d.getState()),this.bindEvents(),this.bindScrollTelemetry();const s=await z.checkHealth();d.setState({serverStatus:s})}getRenderSignature(t){var n,s;return JSON.stringify({viewport:this.isMobileViewport?"mobile":"desktop",activeSection:t.activeSection,projectCategory:t.projectCategory,skillCategory:t.skillCategory,selectedProject:((n=t.selectedProject)==null?void 0:n.id)||null,architectureModalOpen:t.architectureModalOpen,mobileMenuOpen:t.mobileMenuOpen,atmosphereEnabled:t.atmosphereEnabled,serverOnline:t.serverStatus.online,serverLabel:t.serverStatus.label,contactForm:t.contactForm,toastId:((s=t.toast)==null?void 0:s.id)||null})}renderActiveDesktopView(t){switch(t.activeSection){case"about":return B();case"skills":return P(t);case"projects":return L(t);case"writing":return T();case"journey":return I();case"contact":return H();case"home":default:return E()}}render(t){const n=document.getElementById("scroll-progress-bar");n&&(n.style.width=`${t.scrollProgress}%`);const s=this.getRenderSignature(t);if(s===this.lastRenderSignature)return;if(this.lastRenderSignature=s,this.isMobileViewport){this.mountEl.innerHTML=W(t);return}const i=this.lastRenderedView!==t.activeSection;this.lastRenderedView=t.activeSection,this.mountEl.innerHTML=`
-      ${D(t)}
+    `,document.head.appendChild(t)}async init(){this.injectTransitionStyles();const t=document.getElementById("fog"),n=document.getElementById("bats");w.init(t,n,c.getState().atmosphereEnabled),window.addEventListener("resize",()=>{const i=window.innerWidth<768;i!==this.isMobileViewport&&(this.isMobileViewport=i,this.render(c.getState()))},{passive:!0}),c.subscribe(i=>{w.setEnabled(i.atmosphereEnabled),this.render(i)}),this.render(c.getState()),this.bindEvents(),this.bindScrollTelemetry();const s=await A.checkHealth();c.setState({serverStatus:s})}getRenderSignature(t){var n,s;return JSON.stringify({viewport:this.isMobileViewport?"mobile":"desktop",activeSection:t.activeSection,projectCategory:t.projectCategory,skillCategory:t.skillCategory,selectedProject:((n=t.selectedProject)==null?void 0:n.id)||null,architectureModalOpen:t.architectureModalOpen,mobileMenuOpen:t.mobileMenuOpen,atmosphereEnabled:t.atmosphereEnabled,serverOnline:t.serverStatus.online,serverLabel:t.serverStatus.label,contactForm:t.contactForm,toastId:((s=t.toast)==null?void 0:s.id)||null})}renderActiveDesktopView(t){switch(t.activeSection){case"about":return L();case"skills":return P(t);case"projects":return I(t);case"writing":return K();case"journey":return T();case"contact":return Y();case"home":default:return B()}}render(t){const n=document.getElementById("scroll-progress-bar");n&&(n.style.width=`${t.scrollProgress}%`);const s=this.getRenderSignature(t);if(s===this.lastRenderSignature)return;if(this.lastRenderSignature=s,this.isMobileViewport){this.mountEl.innerHTML=Z(t);return}const i=this.lastRenderedView!==t.activeSection;this.lastRenderedView=t.activeSection,this.mountEl.innerHTML=`
+      ${E(t)}
       <main class="relative z-10 min-h-[calc(100vh-80px)]" data-viewport="desktop">
         <div
           id="desktop-view-stage"
@@ -1984,5 +1990,5 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
           ${this.renderActiveDesktopView(t)}
         </div>
       </main>
-      ${Y(t)}
-    `}switchView(t){const s=new Set(h.navigation.map(i=>i.id)).has(t)?t:"home";this.lastRenderedView="",this.lastRenderSignature="",d.setState({activeSection:s,mobileMenuOpen:!1,scrollProgress:0}),window.scrollTo({top:0,behavior:"instant"})}bindEvents(){this.mountEl.addEventListener("click",async t=>{const n=t.target.closest("[data-nav-link]");if(n&&!this.isMobileViewport){t.preventDefault();const l=n.dataset.navLink;this.switchView(l);return}const s=t.target.closest("[data-mobile-nav]");if(s){if(this.isMobileViewport)d.setState({mobileMenuOpen:!1});else{t.preventDefault();const l=s.dataset.mobileNav;this.switchView(l)}return}const i=t.target.closest("[data-skill-filter]");if(i){d.setState({skillCategory:i.dataset.skillFilter});return}const a=t.target.closest("[data-project-filter]");if(a){d.setState({projectCategory:a.dataset.projectFilter});return}const r=t.target.closest("[data-open-project]");if(r){const l=r.dataset.openProject,u=p.projects.items.find(g=>g.id===l);u&&!u.isPlaceholder&&d.setState({selectedProject:u});return}const m=t.target.closest("[data-action]");if(!m)return;const o=m.dataset.action;if(o==="toggle-atmosphere"){const l=!d.getState().atmosphereEnabled;d.setState({atmosphereEnabled:l}),d.showToast(l?"Gotik atmosfer efektleri (sis ve yarasalar) etkinleştirildi.":"Sakin okuma modu: Atmosfer animasyonları duraklatıldı.")}else if(o==="toggle-mobile-menu")d.setState(l=>({mobileMenuOpen:!l.mobileMenuOpen}));else if(o==="open-architecture")d.setState({architectureModalOpen:!0,mobileMenuOpen:!1});else if(o==="close-modal"||o==="backdrop-close")d.setState({selectedProject:null,architectureModalOpen:!1});else if(o==="copy-email")try{await navigator.clipboard.writeText(p.contact.email),d.showToast(`E-posta kopyalandı: ${p.contact.email}`)}catch{d.showToast(`E-posta: ${p.contact.email}`)}}),window.addEventListener("keydown",t=>{if(t.key==="Escape"){const{selectedProject:n,architectureModalOpen:s,mobileMenuOpen:i}=d.getState();(n||s||i)&&d.setState({selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1})}})}bindScrollTelemetry(){const t=h.navigation.map(s=>s.id),n=()=>{const s=document.documentElement,i=Math.max(1,s.scrollHeight-window.innerHeight),a=Math.min(100,Math.max(0,window.scrollY/i*100)),r=document.getElementById("moon");r&&(r.style.transform=`translateY(${window.scrollY*h.atmosphere.parallaxFactor}px)`);const m=document.getElementById("scroll-progress-bar");if(m&&(m.style.width=`${a}%`),!this.isMobileViewport){d.state.scrollProgress=a;return}let o=d.getState().activeSection;const l=window.innerHeight*.38;for(const u of t){const g=document.getElementById(u);if(!g)continue;const f=g.getBoundingClientRect();if(f.top<=l&&f.bottom>=l){o=u;break}}o!==d.getState().activeSection?d.setState({activeSection:o,scrollProgress:a}):d.state.scrollProgress=a};window.addEventListener("scroll",n,{passive:!0})}}document.addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("app");e&&new Z(e).init()});
+      ${N(t)}
+    `}switchView(t){const s=new Set(h.navigation.map(i=>i.id)).has(t)?t:"home";this.lastRenderedView="",this.lastRenderSignature="",c.setState({activeSection:s,mobileMenuOpen:!1,scrollProgress:0}),window.scrollTo({top:0,behavior:"instant"})}bindEvents(){this.mountEl.addEventListener("click",async t=>{const n=t.target.closest("[data-nav-link]");if(n&&!this.isMobileViewport){t.preventDefault();const l=n.dataset.navLink;this.switchView(l);return}const s=t.target.closest("[data-mobile-nav]");if(s){if(this.isMobileViewport)c.setState({mobileMenuOpen:!1});else{t.preventDefault();const l=s.dataset.mobileNav;this.switchView(l)}return}const i=t.target.closest("[data-skill-filter]");if(i){c.setState({skillCategory:i.dataset.skillFilter});return}const a=t.target.closest("[data-project-filter]");if(a){c.setState({projectCategory:a.dataset.projectFilter});return}const r=t.target.closest("[data-open-project]");if(r){const l=r.dataset.openProject,x=p.projects.items.find(g=>g.id===l);x&&!x.isPlaceholder&&c.setState({selectedProject:x});return}const o=t.target.closest("[data-action]");if(!o)return;const d=o.dataset.action;if(d==="toggle-atmosphere"){const l=!c.getState().atmosphereEnabled;c.setState({atmosphereEnabled:l}),c.showToast(l?"Gotik atmosfer efektleri (sis ve yarasalar) etkinleştirildi.":"Sakin okuma modu: Atmosfer animasyonları duraklatıldı.")}else if(d==="toggle-mobile-menu")c.setState(l=>({mobileMenuOpen:!l.mobileMenuOpen}));else if(d==="open-architecture")c.setState({architectureModalOpen:!0,mobileMenuOpen:!1});else if(d==="close-modal"||d==="backdrop-close")c.setState({selectedProject:null,architectureModalOpen:!1});else if(d==="copy-email")try{await navigator.clipboard.writeText(p.contact.email),c.showToast(`E-posta kopyalandı: ${p.contact.email}`)}catch{c.showToast(`E-posta: ${p.contact.email}`)}}),window.addEventListener("keydown",t=>{if(t.key==="Escape"){const{selectedProject:n,architectureModalOpen:s,mobileMenuOpen:i}=c.getState();(n||s||i)&&c.setState({selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1})}})}bindScrollTelemetry(){const t=h.navigation.map(s=>s.id),n=()=>{const s=document.documentElement,i=Math.max(1,s.scrollHeight-window.innerHeight),a=Math.min(100,Math.max(0,window.scrollY/i*100)),r=document.getElementById("moon");r&&(r.style.transform=`translateY(${window.scrollY*h.atmosphere.parallaxFactor}px)`);const o=document.getElementById("scroll-progress-bar");if(o&&(o.style.width=`${a}%`),!this.isMobileViewport){c.state.scrollProgress=a;return}let d=c.getState().activeSection;const l=window.innerHeight*.38;for(const x of t){const g=document.getElementById(x);if(!g)continue;const b=g.getBoundingClientRect();if(b.top<=l&&b.bottom>=l){d=x;break}}d!==c.getState().activeSection?c.setState({activeSection:d,scrollProgress:a}):c.state.scrollProgress=a};window.addEventListener("scroll",n,{passive:!0})}}document.addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("app");e&&new Q(e).init()});

@@ -10,14 +10,14 @@ export default {
         obsidian: '#07060a',
         nocturne: '#0e0c13',
         sanctum: '#15111e',
-        parchment: '#cfc8dc',
+        parchment: '#e9d8f2',
         amethyst: {
-          DEFAULT: '#9d86c2',
-          light: '#c4b3e0',
-          bright: '#efe9f7',
-          dark: '#4a3a68',
-          muted: '#8d84a0',
-          deep: '#2a1f3d'
+          DEFAULT: '#783F97',
+          light: '#c49bd8',
+          bright: '#f5eef8',
+          dark: '#4a255f',
+          muted: '#9b84aa',
+          deep: '#241130'
         }
       },
       fontFamily: {
@@ -27,8 +27,8 @@ export default {
         sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
       },
       boxShadow: {
-        'glow': '0 0 25px rgba(157, 134, 194, 0.2)',
-        'glow-lg': '0 0 45px rgba(157, 134, 194, 0.35)',
+        'glow': '0 0 25px rgba(120, 63, 151, 0.35)',
+        'glow-lg': '0 0 45px rgba(120, 63, 151, 0.55)',
         'inner-gothic': 'inset 0 0 140px rgba(0, 0, 0, 0.92)'
       },
       animation: {

@@ -1,12 +1,10 @@
 import { THEME_CONFIG } from '../config/theme.config.js';
 
 /**
- * @layer Service Layer - Atmosphere Engine (Atmosferik Sis & Kesintisiz Tek Seferlik Yarasa Sürüsü Servisi)
- * - Sis (fog) efektini arka plan canvas katmanında yönetir.
- * - Yarasaları (14 adet, 1.4x–1.8x büyütülmüş derinlikli ölçek) sayfa ilk yüklendiğinde yalnızca 1 kez
- *   soldan sağa hiçbir ara duraksama olmadan (linear yatay momentum + kesintisiz sinüs dalgası dikey süzülüş),
- *   1.5x uzatılmış uçuş süreleriyle (9.6s–14.6s) ve 0.45s–0.60s akıcı kanat çırpma döngüsüyle uçurur;
- *   ekranın sağından çıktıklarında DOM'dan tamamen kaldırır.
+ * @layer Service Layer - Atmosphere Engine (Atmosferik Sis, Yer Değiştiren Yıldız Alanı & Tek Seferlik Yarasa Sürüsü)
+ * - Yıldızları (#starfield) 4s–8s yumuşak döngüyle (opacity: 0 -> peak 0.75-0.9 -> opacity: 0) çalıştırır;
+ *   her yıldız sönüm döngüsünü tamamladığında (animationiteration) yeni rastgele koordinatlara taşınır.
+ * - Yarasaları (#bats) #783F97 mor paletiyle sayfa açılışında 1 kez soldan sağa kesintisiz uçurur.
  */
 const BAT_FLIGHT_CONFIG = [
   {
@@ -22,8 +20,8 @@ const BAT_FLIGHT_CONFIG = [
     waveDown: '22px',
     rotUp: '-7deg',
     rotDown: '5deg',
-    color: '#9b84c7',
-    opacity: 0.78
+    color: '#783F97',
+    opacity: 0.8
   },
   {
     top: '18%',
@@ -38,7 +36,7 @@ const BAT_FLIGHT_CONFIG = [
     waveDown: '24px',
     rotUp: '-8deg',
     rotDown: '5deg',
-    color: '#b09be0',
+    color: '#9e66bd',
     opacity: 0.85
   },
   {
@@ -54,8 +52,8 @@ const BAT_FLIGHT_CONFIG = [
     waveDown: '-24px',
     rotUp: '5deg',
     rotDown: '-6deg',
-    color: '#6e5799',
-    opacity: 0.52
+    color: '#5c2e75',
+    opacity: 0.54
   },
   {
     top: '33%',
@@ -63,15 +61,15 @@ const BAT_FLIGHT_CONFIG = [
     duration: 11.1,
     delay: 1.25,
     waveDuration: 3.6,
-    flap: 0.50,
+    flap: 0.5,
     flapDelay: 0.24,
     endY: '12px',
     waveUp: '-26px',
     waveDown: '24px',
     rotUp: '-6deg',
     rotDown: '6deg',
-    color: '#8871b5',
-    opacity: 0.70
+    color: '#783F97',
+    opacity: 0.72
   },
   {
     top: '14%',
@@ -86,8 +84,8 @@ const BAT_FLIGHT_CONFIG = [
     waveDown: '20px',
     rotUp: '-6deg',
     rotDown: '4deg',
-    color: '#7a63a6',
-    opacity: 0.62
+    color: '#6b3687',
+    opacity: 0.64
   },
   {
     top: '42%',
@@ -96,36 +94,36 @@ const BAT_FLIGHT_CONFIG = [
     delay: 1.55,
     waveDuration: 3.2,
     flap: 0.46,
-    flapDelay: 0.20,
+    flapDelay: 0.2,
     endY: '-22px',
     waveUp: '-32px',
     waveDown: '22px',
     rotUp: '-8deg',
     rotDown: '5deg',
-    color: '#a38cd1',
+    color: '#8d52ad',
     opacity: 0.82
   },
   {
     top: '50%',
     width: 54,
     duration: 14.1,
-    delay: 0.90,
+    delay: 0.9,
     waveDuration: 4.5,
     flap: 0.58,
-    flapDelay: 0.30,
+    flapDelay: 0.3,
     endY: '10px',
     waveUp: '24px',
     waveDown: '-20px',
     rotUp: '5deg',
     rotDown: '-5deg',
-    color: '#5f4987',
-    opacity: 0.46
+    color: '#522769',
+    opacity: 0.48
   },
   {
     top: '38%',
     width: 68,
     duration: 11.7,
-    delay: 2.30,
+    delay: 2.3,
     waveDuration: 3.7,
     flap: 0.51,
     flapDelay: 0.13,
@@ -134,14 +132,14 @@ const BAT_FLIGHT_CONFIG = [
     waveDown: '22px',
     rotUp: '-7deg',
     rotDown: '5deg',
-    color: '#836cb0',
-    opacity: 0.66
+    color: '#783F97',
+    opacity: 0.68
   },
   {
     top: '58%',
     width: 82,
     duration: 10.6,
-    delay: 2.00,
+    delay: 2.0,
     waveDuration: 3.4,
     flap: 0.47,
     flapDelay: 0.05,
@@ -150,7 +148,7 @@ const BAT_FLIGHT_CONFIG = [
     waveDown: '20px',
     rotUp: '-7deg',
     rotDown: '4deg',
-    color: '#967fc4',
+    color: '#864ba6',
     opacity: 0.76
   },
   {
@@ -166,8 +164,8 @@ const BAT_FLIGHT_CONFIG = [
     waveDown: '24px',
     rotUp: '-5deg',
     rotDown: '6deg',
-    color: '#725b9d',
-    opacity: 0.56
+    color: '#63317d',
+    opacity: 0.58
   },
   {
     top: '22%',
@@ -182,8 +180,8 @@ const BAT_FLIGHT_CONFIG = [
     waveDown: '18px',
     rotUp: '-8deg',
     rotDown: '4deg',
-    color: '#917ab8',
-    opacity: 0.73
+    color: '#783F97',
+    opacity: 0.74
   },
   {
     top: '74%',
@@ -191,21 +189,21 @@ const BAT_FLIGHT_CONFIG = [
     duration: 14.6,
     delay: 2.15,
     waveDuration: 4.6,
-    flap: 0.60,
+    flap: 0.6,
     flapDelay: 0.11,
     endY: '-10px',
     waveUp: '20px',
     waveDown: '-22px',
     rotUp: '4deg',
     rotDown: '-6deg',
-    color: '#634d8c',
-    opacity: 0.45
+    color: '#572a6e',
+    opacity: 0.46
   },
   {
     top: '46%',
     width: 96,
     duration: 9.8,
-    delay: 3.10,
+    delay: 3.1,
     waveDuration: 3.2,
     flap: 0.45,
     flapDelay: 0.22,
@@ -214,14 +212,14 @@ const BAT_FLIGHT_CONFIG = [
     waveDown: '22px',
     rotUp: '-8deg',
     rotDown: '5deg',
-    color: '#b5a0e6',
-    opacity: 0.84
+    color: '#a874c7',
+    opacity: 0.85
   },
   {
     top: '63%',
     width: 66,
     duration: 12.2,
-    delay: 3.50,
+    delay: 3.5,
     waveDuration: 3.8,
     flap: 0.52,
     flapDelay: 0.14,
@@ -230,8 +228,8 @@ const BAT_FLIGHT_CONFIG = [
     waveDown: '22px',
     rotUp: '-6deg',
     rotDown: '5deg',
-    color: '#7e67ab',
-    opacity: 0.64
+    color: '#783F97',
+    opacity: 0.66
   }
 ];
 
@@ -261,40 +259,46 @@ class AtmosphereService {
     }
 
     styleEl.textContent = `
-      @keyframes simurgStarTwinkle {
+      @keyframes simurgStarLifecycle {
         0% {
-          opacity: var(--star-min-op, 0.15);
-          transform: scale(0.85);
+          opacity: 0;
+          transform: scale(0.6);
+        }
+        50% {
+          opacity: var(--star-max-op, 0.82);
+          transform: scale(1.1);
         }
         100% {
-          opacity: var(--star-max-op, 0.85);
-          transform: scale(1.15);
+          opacity: 0;
+          transform: scale(0.6);
         }
       }
 
       .starfield-speck {
         position: absolute;
         border-radius: 9999px;
+        opacity: 0;
         pointer-events: none;
         will-change: opacity, transform;
-        animation-name: simurgStarTwinkle;
-        animation-duration: var(--star-dur, 4s);
+        animation-name: simurgStarLifecycle;
+        animation-duration: var(--star-dur, 5.5s);
         animation-delay: var(--star-delay, -2s);
         animation-timing-function: ease-in-out;
         animation-iteration-count: infinite;
-        animation-direction: alternate;
+        animation-direction: normal;
       }
 
       .starfield-sparkle {
         position: absolute;
+        opacity: 0;
         pointer-events: none;
         will-change: opacity, transform;
-        animation-name: simurgStarTwinkle;
-        animation-duration: var(--star-dur, 4.5s);
+        animation-name: simurgStarLifecycle;
+        animation-duration: var(--star-dur, 6s);
         animation-delay: var(--star-delay, -1.5s);
         animation-timing-function: ease-in-out;
         animation-iteration-count: infinite;
-        animation-direction: alternate;
+        animation-direction: normal;
       }
 
       @keyframes batFlyAcross {
@@ -381,7 +385,7 @@ class AtmosphereService {
         width: 100%;
         height: auto;
         overflow: visible;
-        filter: drop-shadow(0 0 12px rgba(157, 134, 194, 0.26));
+        filter: drop-shadow(0 0 12px rgba(120, 63, 151, 0.38));
         animation: batBodyBob var(--bat-flap, 0.5s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
       }
 
@@ -451,59 +455,67 @@ class AtmosphereService {
     container.innerHTML = '';
 
     const palette = [
-      { color: '#f3e8ff', glow: 'rgba(243, 232, 255, 0.75)' },
-      { color: '#d8b4fe', glow: 'rgba(216, 180, 254, 0.7)' },
-      { color: '#a855f7', glow: 'rgba(168, 85, 247, 0.65)' }
+      { color: '#f3e8ff', glow: 'rgba(243, 232, 255, 0.78)' },
+      { color: '#c49bd8', glow: 'rgba(196, 155, 216, 0.72)' },
+      { color: '#783F97', glow: 'rgba(120, 63, 151, 0.85)' }
     ];
 
     const totalStars = 76;
     const sparkleCount = 11;
     const frag = document.createDocumentFragment();
 
-    // Doğal dağılım için deterministik altın oran + hafif rastgelelik
+    const relocateStar = (starEl) => {
+      const nextLeft = (1.5 + Math.random() * 97).toFixed(2);
+      const nextTop = (2 + Math.random() * 95).toFixed(2);
+      starEl.style.left = `${nextLeft}%`;
+      starEl.style.top = `${nextTop}%`;
+    };
+
     for (let i = 0; i < totalStars; i++) {
       const isSparkle = i < sparkleCount;
       const tone = palette[i % palette.length];
-      const leftPct = ((i * 37.8 + (i % 7) * 5.3 + Math.random() * 4) % 97) + 1.5;
-      const topPct = ((i * 23.4 + (i % 5) * 7.1 + Math.random() * 4) % 94) + 2;
-      const duration = (2.5 + ((i * 0.47) % 3.5)).toFixed(2);
-      const negDelay = (-0.15 - ((i * 0.63) % 5.8)).toFixed(2);
-      const minOp = (0.14 + ((i % 4) * 0.04)).toFixed(2);
-      const maxOp = (0.68 + ((i % 5) * 0.045)).toFixed(2);
+      const leftPct = (1.5 + Math.random() * 97).toFixed(2);
+      const topPct = (2 + Math.random() * 95).toFixed(2);
+      // 4s ile 8s arası yavaş ve yumuşak yaşam döngüsü
+      const durationNum = 4.0 + ((i * 0.53 + Math.random() * 0.8) % 4.0);
+      const duration = durationNum.toFixed(2);
+      // İlk milisaniyeden itibaren farklı evrelerde başlaması için negatif gecikme
+      const negDelay = (-0.1 - Math.random() * durationNum).toFixed(2);
+      const maxOp = (0.75 + ((i % 4) * 0.05)).toFixed(2);
 
+      let el;
       if (isSparkle) {
         const size = 5 + (i % 3); // 5px - 7px 4-point sparkle star
-        const el = document.createElement('span');
+        el = document.createElement('span');
         el.className = 'starfield-sparkle';
-        el.style.left = `${leftPct.toFixed(2)}%`;
-        el.style.top = `${topPct.toFixed(2)}%`;
         el.style.width = `${size}px`;
         el.style.height = `${size}px`;
         el.style.color = tone.color;
         el.style.filter = `drop-shadow(0 0 4px ${tone.glow})`;
-        el.style.setProperty('--star-dur', `${duration}s`);
-        el.style.setProperty('--star-delay', `${negDelay}s`);
-        el.style.setProperty('--star-min-op', minOp);
-        el.style.setProperty('--star-max-op', maxOp);
         el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M12 1.5 C13.1 8.4, 15.6 10.9, 22.5 12 C15.6 13.1, 13.1 15.6, 12 22.5 C10.9 15.6, 8.4 13.1, 1.5 12 C8.4 10.9, 10.9 8.4, 12 1.5 Z"/></svg>`;
-        frag.appendChild(el);
       } else {
-        const sizeChoices = [1, 1.4, 1.8, 2.2, 2.5];
+        const sizeChoices = [1.5, 1.8, 2.0, 2.2, 2.5];
         const size = sizeChoices[i % sizeChoices.length];
-        const el = document.createElement('span');
+        el = document.createElement('span');
         el.className = 'starfield-speck';
-        el.style.left = `${leftPct.toFixed(2)}%`;
-        el.style.top = `${topPct.toFixed(2)}%`;
         el.style.width = `${size}px`;
         el.style.height = `${size}px`;
         el.style.backgroundColor = tone.color;
-        el.style.boxShadow = `0 0 ${Math.round(size * 3)}px ${tone.glow}`;
-        el.style.setProperty('--star-dur', `${duration}s`);
-        el.style.setProperty('--star-delay', `${negDelay}s`);
-        el.style.setProperty('--star-min-op', minOp);
-        el.style.setProperty('--star-max-op', maxOp);
-        frag.appendChild(el);
+        el.style.boxShadow = `0 0 ${Math.round(size * 3.2)}px ${tone.glow}`;
       }
+
+      el.style.left = `${leftPct}%`;
+      el.style.top = `${topPct}%`;
+      el.style.setProperty('--star-dur', `${duration}s`);
+      el.style.setProperty('--star-delay', `${negDelay}s`);
+      el.style.setProperty('--star-max-op', maxOp);
+
+      // Her sönüm döngüsü (100% -> opacity: 0) tamamlandığında yeni rastgele konuma taşı
+      el.addEventListener('animationiteration', () => {
+        relocateStar(el);
+      });
+
+      frag.appendChild(el);
     }
 
     container.appendChild(frag);
@@ -653,7 +665,7 @@ class AtmosphereService {
         const px = (p.x - 0.15) * this.width;
         const py = p.y * this.height;
         const g = this.fx.createRadialGradient(px, py, 0, px, py, p.r);
-        g.addColorStop(0, 'rgba(120, 96, 168, 0.13)');
+        g.addColorStop(0, 'rgba(120, 63, 151, 0.14)');
         g.addColorStop(1, 'transparent');
         this.fx.fillStyle = g;
         this.fx.fillRect(px - p.r, py - p.r, p.r * 2, p.r * 2);
