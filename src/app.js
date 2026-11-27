@@ -119,6 +119,61 @@ export class SimurgApp {
         transform: scale(1.25) !important;
         filter: drop-shadow(0 0 6px rgba(120, 63, 151, 0.95));
       }
+      .hero-gothic-frame {
+        position: relative;
+        width: min(92vw, 1000px);
+        max-width: 1000px;
+        padding: 50px 58px;
+        background: linear-gradient(165deg, rgba(19, 13, 28, 0.72) 0%, rgba(10, 8, 15, 0.62) 100%);
+        border: 1px solid rgba(120, 63, 151, 0.55);
+        border-radius: 4px;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        box-shadow: 0 0 32px rgba(120, 63, 151, 0.16), inset 0 0 22px rgba(120, 63, 151, 0.09);
+      }
+      .hero-gothic-frame::before {
+        content: "";
+        position: absolute;
+        inset: 9px;
+        border: 1px solid rgba(196, 155, 216, 0.18);
+        border-radius: 2px;
+        pointer-events: none;
+      }
+      @media (max-width: 768px) {
+        .hero-gothic-frame {
+          width: min(94vw, 680px);
+          padding: 34px 22px;
+        }
+      }
+      .hero-corner-ornament {
+        position: absolute;
+        width: 68px;
+        height: 68px;
+        pointer-events: none;
+        z-index: 2;
+        filter: drop-shadow(0 0 6px rgba(120, 63, 151, 0.45));
+      }
+      @media (max-width: 640px) {
+        .hero-corner-ornament {
+          width: 46px;
+          height: 46px;
+        }
+      }
+      .hero-corner-tl { top: -3px; left: -3px; }
+      .hero-corner-tr { top: -3px; right: -3px; transform: scaleX(-1); }
+      .hero-corner-bl { bottom: -3px; left: -3px; transform: scaleY(-1); }
+      .hero-corner-br { bottom: -3px; right: -3px; transform: scale(-1, -1); }
+      .hero-edge-crest {
+        position: absolute;
+        left: 50%;
+        width: 190px;
+        height: 24px;
+        pointer-events: none;
+        z-index: 2;
+        filter: drop-shadow(0 0 6px rgba(120, 63, 151, 0.5));
+      }
+      .hero-crest-top { top: -12px; transform: translateX(-50%); }
+      .hero-crest-bottom { bottom: -12px; transform: translateX(-50%) scaleY(-1); }
     `;
     document.head.appendChild(styleEl);
   }

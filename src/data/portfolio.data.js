@@ -19,8 +19,7 @@ export const PORTFOLIO_DATA = {
     avatar: './profil.jpg',
     avatarAlt: 'Simurg - İrem Naz Aytar',
     paragraphs: [
-      'Ben Simurg (İrem Naz Aytar). Çocukluğumdan beri bilgisayar ve kodlamayla ilgileniyorum. Kablolarla ve cıvatalarla oynamaktan Arduino kurslarına, oradan da Bilgisayar Mühendisliği bölümüne uzanan heyecan verici bir serüvenin içindeyim.',
-      'Henüz gelişimimin ve kariyerimdeki ilerlemenin başlarındayım; ancak yeni teknolojiler keşfetmeye, topluluklarda sorumluluk almaya ve her gün üzerine koyarak ilerlemeye tutkuyla bağlıyım. Mutlu yarınlara!'
+      'Ben İrem Naz Aytar. Çocukluğumdan beri bilgisayar ve kodlamayla ilgileniyorum. Kablolarla ve civatalarla oynamaktan Arduino kurslarına, oradan da bilgisayar mühendisliği bölümüne... Henüz gelişimin ve kariyerimdeki ilerlemenin çok başlarındayım, ama ilerlemeye ve öğrenmeye hevesliyim. Mutlu yarınlara!'
     ],
     highlights: [
       { label: 'Akademik Odak', value: 'Bilgisayar Mühendisliği @ Selçuk Üniversitesi' },
