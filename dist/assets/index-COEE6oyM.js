@@ -1,20 +1,20 @@
-(function(){const e=document.createElement("link").relList;if(e&&e.supports&&e.supports("modulepreload"))return;for(const r of document.querySelectorAll('link[rel="modulepreload"]'))t(r);new MutationObserver(r=>{for(const s of r)if(s.type==="childList")for(const o of s.addedNodes)o.tagName==="LINK"&&o.rel==="modulepreload"&&t(o)}).observe(document,{childList:!0,subtree:!0});function a(r){const s={};return r.integrity&&(s.integrity=r.integrity),r.referrerPolicy&&(s.referrerPolicy=r.referrerPolicy),r.crossOrigin==="use-credentials"?s.credentials="include":r.crossOrigin==="anonymous"?s.credentials="omit":s.credentials="same-origin",s}function t(r){if(r.ep)return;r.ep=!0;const s=a(r);fetch(r.href,s)}})();const b="simurg_ux_",x={get(i,e=null){try{const a=window.localStorage.getItem(b+i);return a!==null?JSON.parse(a):e}catch{return e}},set(i,e){try{window.localStorage.setItem(b+i,JSON.stringify(e))}catch{}}},p={brand:{name:"Simurg"},navigation:[{id:"home",label:"Başlangıç",numeral:"0"},{id:"about",label:"Hakkımda",numeral:"I"},{id:"projects",label:"Projeler",numeral:"II"},{id:"writing",label:"Yazılar",numeral:"III"},{id:"journey",label:"Deneyim & Eğitim",numeral:"IV"},{id:"contact",label:"İletişim",numeral:"V"}],atmosphere:{defaultEnabled:!0,batCount:11,fogPuffCount:8,parallaxFactor:.22},architectureLayers:[{id:"presentation",name:"Sunum & UI Katmanı",tech:"Tailwind CSS + Modüler Bileşenler",path:"src/components/*"},{id:"state",name:"Durum (State) Katmanı",tech:"Reactive Pub/Sub Store",path:"src/state/store.js"},{id:"service",name:"Servis & İş Mantığı Katmanı",tech:"API, Storage & Canvas Atmosfer Motoru",path:"src/services/*"},{id:"data",name:"Veri & Konfigürasyon Katmanı",tech:"Yapılandırılmış Veri Modeli",path:"src/data/* & src/config/*"},{id:"server",name:"Sunucu & API Katmanı",tech:"Node.js HTTP / Vite Middleware",path:"server/api.js & server/index.js"}]};class v{constructor(){this.state={activeSection:"home",scrollProgress:0,projectCategory:"all",skillCategory:"all",selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1,atmosphereEnabled:x.get("atmosphere_enabled",p.atmosphere.defaultEnabled),serverStatus:{online:!1,checking:!0,label:"Node.js Katmanı Kontrol Ediliyor..."},contactForm:{submitting:!1,status:null,message:""},toast:null},this.listeners=new Set}getState(){return this.state}setState(e){const a=typeof e=="function"?e(this.state):e;this.state={...this.state,...a},"atmosphereEnabled"in a&&x.set("atmosphere_enabled",this.state.atmosphereEnabled),this.notify()}subscribe(e){return this.listeners.add(e),()=>this.listeners.delete(e)}notify(){for(const e of this.listeners)e(this.state)}showToast(e,a="info"){this.setState({toast:{id:Date.now(),message:e,type:a}}),this._toastTimer&&clearTimeout(this._toastTimer),this._toastTimer=setTimeout(()=>{this.setState({toast:null})},3600)}}const n=new v;class k{constructor(){this.fogCanvas=null,this.batCanvas=null,this.fx=null,this.bx=null,this.width=0,this.height=0,this.running=!1,this.rafId=null,this.puffs=[],this.bats=[],this.handleResize=this.resize.bind(this)}init(e,a,t=!0){if(this.fogCanvas=e,this.batCanvas=a,!this.fogCanvas||!this.batCanvas)return;this.fx=this.fogCanvas.getContext("2d"),this.bx=this.batCanvas.getContext("2d"),this.resize(),window.addEventListener("resize",this.handleResize,{passive:!0});const{fogPuffCount:r,batCount:s}=p.atmosphere;this.puffs=Array.from({length:r},()=>({x:Math.random(),y:.55+Math.random()*.45,r:220+Math.random()*260,s:7e-5+Math.random()*14e-5})),this.bats=Array.from({length:s},()=>({x:Math.random()*this.width,y:Math.random()*this.height*.85,s:.35+Math.random()*.75,v:.55+Math.random()*1.15,a:Math.random()*Math.PI*2,f:Math.random()*6})),this.setEnabled(t)}resize(){!this.fogCanvas||!this.batCanvas||(this.width=window.innerWidth,this.height=window.innerHeight,this.fogCanvas.width=this.width,this.fogCanvas.height=this.height,this.batCanvas.width=this.width,this.batCanvas.height=this.height)}setEnabled(e){e&&!this.running?(this.running=!0,this.rafId=requestAnimationFrame(a=>this.loop(a))):!e&&this.running?(this.running=!1,this.rafId&&cancelAnimationFrame(this.rafId),this.clear()):e||this.clear()}clear(){this.fx&&this.fx.clearRect(0,0,this.width,this.height),this.bx&&this.bx.clearRect(0,0,this.width,this.height)}drawBat(e,a){const t=this.bx,r=Math.sin(a*.012*e.v+e.f);t.save(),t.translate(e.x,e.y),t.rotate(Math.sin(e.a)*.28),t.scale(e.s,e.s),t.fillStyle="#0d0914",t.strokeStyle="rgba(157, 134, 194, 0.55)",t.lineWidth=1;for(const s of[1,-1])t.save(),t.scale(s,1),t.beginPath(),t.moveTo(0,0),t.quadraticCurveTo(15,-24*r-5,44,-14*r),t.quadraticCurveTo(37,-2,31,6*r+4),t.quadraticCurveTo(23,0,17,10),t.quadraticCurveTo(10,2,0,12),t.fill(),t.stroke(),t.restore();t.beginPath(),t.ellipse(0,3,5.5,10.5,0,0,Math.PI*2),t.fill(),t.stroke(),t.beginPath(),t.moveTo(-4.5,-6),t.lineTo(-3.5,-13),t.lineTo(0,-8),t.lineTo(3.5,-13),t.lineTo(4.5,-6),t.fill(),t.stroke(),t.fillStyle="#c4b3e0",t.fillRect(-2.8,-3,1.8,1.8),t.fillRect(1,-3,1.8,1.8),t.restore()}loop(e){if(this.running){this.clear();for(const a of this.puffs){a.x=(a.x+a.s)%1.3;const t=(a.x-.15)*this.width,r=a.y*this.height,s=this.fx.createRadialGradient(t,r,0,t,r,a.r);s.addColorStop(0,"rgba(120, 96, 168, 0.13)"),s.addColorStop(1,"transparent"),this.fx.fillStyle=s,this.fx.fillRect(t-a.r,r-a.r,a.r*2,a.r*2)}for(const a of this.bats)a.a+=.009,a.x+=Math.cos(a.a)*a.v*1.4+a.v*.55,a.y+=Math.sin(a.a*1.7)*a.v*.85,a.x>this.width+60&&(a.x=-60),a.y<-60&&(a.y=this.height+50),a.y>this.height+60&&(a.y=-50),this.drawBat(a,e);this.rafId=requestAnimationFrame(a=>this.loop(a))}}}const y=new k,f={async checkHealth(){try{const i=await fetch("/api/health",{headers:{Accept:"application/json"}});if(!i.ok)throw new Error("API yanıt vermedi");return{online:!0,checking:!1,label:"Node.js API Aktif",details:await i.json()}}catch{return{online:!1,checking:!1,label:"Statik Mod (Yerel Veri Katmanı)"}}},async sendContactMessage(i){const e=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(i)}),a=await e.json();if(!e.ok||!a.success)throw new Error(a.error||"Mesaj gönderilirken bir hata oluştu.");return a}},c={hero:{badge:"Selçuk Üniversitesi · Bilgisayar Mühendisliği | HSD Core Team",subtitle:"YAZILIM GELİŞTİRİCİ",title:"Simurg",tagline:"Karanlığın içinden temiz, hızlı ve zarif dijital deneyimler çıkarıyorum.",primaryCta:{label:"Projelerimi İncele",href:"#projects"},secondaryCta:{label:"İletişime Geç",href:"#contact"}},about:{numeral:"I",title:"Hakkımda",subtitle:"Merakla başlayan, mühendislik disipliniyle büyüyen bir yolculuk.",avatar:"/profil.jpg",avatarAlt:"Simurg - İrem Naz Aytar",paragraphs:["Ben Simurg (İrem Naz Aytar). Çocukluğumdan beri bilgisayar ve kodlamayla ilgileniyorum. Kablolarla ve cıvatalarla oynamaktan Arduino kurslarına, oradan da Bilgisayar Mühendisliği bölümüne uzanan heyecan verici bir serüvenin içindeyim.","Henüz gelişimimin ve kariyerimdeki ilerlemenin başlarındayım; ancak yeni teknolojiler keşfetmeye, topluluklarda sorumluluk almaya ve her gün üzerine koyarak ilerlemeye tutkuyla bağlıyım. Mutlu yarınlara!"],highlights:[{label:"Akademik Odak",value:"Bilgisayar Mühendisliği @ Selçuk Üniversitesi"},{label:"Topluluk Rolü",value:"Huawei Student Developers — Core Team"},{label:"Tasarım Yaklaşımı",value:"Gotik Estetik & Modern UI/UX Dengesi"}],stats:[{value:"01+",label:"Ödüllü Proje",detail:"National Quality Label"},{value:"04+",label:"Temel Yetkinlik",detail:"Analitik & Sosyal Beceriler"},{value:"05+",label:"Katmanlı Mimari",detail:"Modüler Sistem Tasarımı"},{value:"2026",label:"Aktif Yolculuk",detail:"Mühendislik & Topluluk"}]},skills:{categories:[{id:"all",label:"Tümü"},{id:"core",label:"Temel Yetkinlikler"},{id:"tech",label:"Teknik Odak & Araçlar"}],items:[{id:"problem-solving",name:"Problem Çözme",category:"core",level:92,tag:"Analitik Düşünce",description:"Karmaşık problemleri küçük, yönetilebilir katmanlara ayırarak sistematik çözümler üretme."},{id:"leadership",name:"Liderlik & Organizasyon",category:"core",level:88,tag:"HSD Core Team",description:"Teknik etkinliklerin planlanması, ekip içi koordinasyon ve topluluk süreçlerinde inisiyatif alma."},{id:"creative-thinking",name:"Yaratıcı Düşünme",category:"core",level:95,tag:"UI / UX & Konsept",description:"Özgün estetik dilleri modern kullanıcı deneyimi standartlarıyla buluşturma."},{id:"teamwork",name:"Takım Çalışması",category:"core",level:90,tag:"Uluslararası İşbirliği",description:"Disiplinlerarası ve okullar arası projelerde uyumlu, şeffaf ve çözüm odaklı iletişim."},{id:"frontend-tailwind",name:"Modern Web & Tailwind CSS",category:"tech",level:85,tag:"Frontend Mimarisi",description:"Duyarlı (responsive), erişilebilir ve bileşen tabanlı kullanıcı arayüzleri geliştirme."},{id:"js-nodejs",name:"JavaScript & Node.js",category:"tech",level:80,tag:"Uygulama & API",description:"Katmanlı frontend mimarisi, durum yönetimi ve Node.js tabanlı servis geliştirme."},{id:"arduino-hardware",name:"Arduino & Donanım Temelleri",category:"tech",level:78,tag:"Gömülü Sistem Merakı",description:"Sensörler, devre kurulumu ve donanım-yazılım etkileşimiyle başlayan mühendislik temeli."},{id:"technical-writing",name:"Teknik Yazarlık & İletişim",category:"tech",level:86,tag:"Medium & İngilizce",description:"Öğrenilen teknolojileri, deneyimleri ve fikirleri akıcı bir dille dokümante etme ve paylaşma."}]},projects:{numeral:"II",title:"Projeler",subtitle:"Seçilmiş çalışmalar, ödüllü topluluk projeleri ve mimari denemeler.",categories:[{id:"all",label:"Tüm Projeler"},{id:"community",label:"Eğitim & Topluluk"},{id:"software",label:"Yazılım & Mimari"},{id:"upcoming",label:"Gelecek Vizyonu"}],items:[{id:"online-speaking-cafe",numeral:"I",title:"Online Speaking Cafe",category:"community",categoryLabel:"eTwinning · Uluslararası Proje",badge:"National Quality Label Ödüllü",featured:!0,summary:"Öğrencilerin İngilizce konuşma yeteneklerini arttırmayı, dijital araçları öğrenmeyi ve okullar arası işbirliği yapmayı amaçlayan ödüllü bir eTwinning projesi.",description:"Online Speaking Cafe projesi kapsamında öğrencilerin belirlediği güncel konular üzerine İngilizce münazaralar ve etkileşimli konuşma oturumları düzenlendi. Dijital web araçlarının etkin kullanımı ve projeye sağladığım aktif katkılarla okuluma Avrupa standartlarında National Quality Label (Ulusal Kalite Etiketi) kazandırdım.",achievements:["Farklı okullardan öğrencilerle İngilizce münazara ve konuşma oturumları","Modern dijital web araçlarıyla interaktif içerik ve işbirliği üretimi","Aktif katılım ve liderlik ile kazanılan National Quality Label başarısı"],tags:["eTwinning","İngilizce","Web Araçları","Münazara","National Quality Label"],link:"https://school-education.ec.europa.eu/en/etwinning/projects/online-speaking-cafe?prefLang=tr",linkLabel:"eTwinning Sayfasını Aç"},{id:"simurg-layered-portfolio",numeral:"II",title:"Simurg Katmanlı Portfolyo v2",category:"software",categoryLabel:"Web Mimarisi · Node.js & Tailwind CSS",badge:"Canlı Mimari",featured:!0,summary:"Gotik gece estetiğini yüksek okunabilirlik ve modern UX prensipleriyle dengeleyen, Node.js ve Tailwind CSS tabanlı çok katmanlı web uygulaması.",description:"Tek dosyalık statik yapıdan; Konfigürasyon, Veri, Servis, Durum Yönetimi (State), Sunum (UI Bileşenleri) ve Node.js API katmanlarından oluşan modüler bir mimariye dönüştürüldü. Kullanıcı kontrollü atmosfer motoru (sis ve yarasa animasyonları), proje filtreleme ve canlı iletişim servisi içerir.",achievements:["5 ayrı katmandan oluşan temiz, sürdürülebilir ve genişletilebilir kod mimarisi","Tailwind CSS ile karanlık temada WCAG kontrast ve tipografik hiyerarşi dengesi","Node.js API katmanı (/api/health, /api/contact) ve Vite HMR geliştirme ortamı"],tags:["Node.js","Tailwind CSS","Vite","Katmanlı Mimari","UI/UX","Canvas 2D"],link:"#about",linkLabel:"Mimariyi İncele"},{id:"upcoming-projects",numeral:"III",title:"Gelecek Mühendislik Projeleri",category:"upcoming",categoryLabel:"Ar-Ge · Bilgisayar Mühendisliği",badge:"Geliştirme Aşamasında",featured:!1,isUpcoming:!0,summary:"Bilgisayar mühendisliği eğitimim ve topluluk çalışmalarım süresince geliştireceğim yeni yazılım, algoritma ve açık kaynak projeleri burada yer alacak.",description:"Şimdilik burada görülecek daha fazla bir şey yok, ama gelecekte niceleri eklenecek. Yeni web uygulamaları, sistem araçları ve açık kaynak katkıları için hazırlıklar devam ediyor. Mutlu yarınlara!",achievements:["Full-stack web uygulamaları ve açık kaynak araçlar","Algoritma, veri yapıları ve gömülü sistem prototipleri"],tags:["Yakında","Açık Kaynak","Bilgisayar Mühendisliği"],link:"https://github.com/Simurg330",linkLabel:"GitHub Profilini Takip Et"}]},writing:{numeral:"III",title:"Yazılar & Düşünceler",subtitle:"Teknoloji, yazılım yolculuğum ve öğrendiklerim üzerine Medium notlarım.",profileUrl:"https://medium.com/@iremnaytar5115",handle:"@iremnaytar5115",featuredCard:{badge:"Medium Yayınlarım",title:"Simurg’un Kaleminden Teknoloji & Gelişim Notları",description:"Bilgisayar mühendisliği serüvenimde karşılaştığım kavramları, yazılım dünyasına dair gözlemlerimi ve öğrenme sürecimi Medium profilimde paylaşıyorum.",topics:["Yazılım Geliştirme","Bilgisayar Mühendisliği","Teknoloji Notları","Kişisel Gelişim"],ctaLabel:"Medium Profilimde Yazıları Oku"}},journey:{numeral:"IV",title:"Deneyim & Eğitim",subtitle:"Akademik temel ve teknoloji topluluklarındaki aktif sorumluluklarım.",experience:[{id:"hsd-core-team",role:"Teknik Etkinlik Komite Üyesi",organization:"Huawei Student Developers (HSD)",period:"2026 – Günümüz",badge:"Core Team Member",description:"Geliştirici ekosistemine yönelik teknik etkinliklerin, atölyelerin ve seminerlerin kurgulanması, konuşmacı ve içerik koordinasyonunun sağlanması süreçlerinde aktif Core Team üyesi olarak görev alıyorum.",skills:["Etkinlik Yönetimi","Teknik Topluluk","Takım Çalışması","Liderlik"]}],education:[{id:"selcuk-ce",degree:"Bilgisayar Mühendisliği (Lisans)",institution:"Selçuk Üniversitesi",period:"2026 – Günümüz",badge:"Mühendislik Fakültesi",description:"Algoritma ve programlama, bilgisayar bilimleri, yazılım tasarımı ve donanım temelleri üzerine kapsamlı mühendislik eğitimi.",skills:["Algoritmalar","Yazılım Mühendisliği","Bilgisayar Mimarisi","Problem Çözme"]}]},contact:{numeral:"V",title:"İletişim",subtitle:"Birlikte üretmek, projeler üzerine konuşmak veya tanışmak için bana ulaşabilirsiniz.",email:"iremnaytar5115@gmail.com",availability:"Projeler, topluluk işbirlikleri ve staj/öğrenci programları için iletişime açık.",channels:[{id:"email",label:"E-posta",value:"iremnaytar5115@gmail.com",href:"mailto:iremnaytar5115@gmail.com",actionLabel:"E-posta Gönder",icon:"mail"},{id:"github",label:"GitHub",value:"github.com/Simurg330",href:"https://github.com/Simurg330",actionLabel:"Repoları Gör",icon:"github"},{id:"linkedin",label:"LinkedIn",value:"İrem Naz Aytar",href:"https://www.linkedin.com/in/irem-naz-aytar-099982439",actionLabel:"Bağlantı Kur",icon:"linkedin"},{id:"medium",label:"Medium",value:"@iremnaytar5115",href:"https://medium.com/@iremnaytar5115",actionLabel:"Yazıları Oku",icon:"book"}]}};function w(i){const e=p.navigation.map(t=>{const r=i.activeSection===t.id;return`
+(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const r of document.querySelectorAll('link[rel="modulepreload"]'))e(r);new MutationObserver(r=>{for(const s of r)if(s.type==="childList")for(const o of s.addedNodes)o.tagName==="LINK"&&o.rel==="modulepreload"&&e(o)}).observe(document,{childList:!0,subtree:!0});function a(r){const s={};return r.integrity&&(s.integrity=r.integrity),r.referrerPolicy&&(s.referrerPolicy=r.referrerPolicy),r.crossOrigin==="use-credentials"?s.credentials="include":r.crossOrigin==="anonymous"?s.credentials="omit":s.credentials="same-origin",s}function e(r){if(r.ep)return;r.ep=!0;const s=a(r);fetch(r.href,s)}})();const x="simurg_ux_",b={get(i,t=null){try{const a=window.localStorage.getItem(x+i);return a!==null?JSON.parse(a):t}catch{return t}},set(i,t){try{window.localStorage.setItem(x+i,JSON.stringify(t))}catch{}}},p={brand:{name:"Simurg"},navigation:[{id:"home",label:"Başlangıç",numeral:"0"},{id:"about",label:"Hakkımda",numeral:"I"},{id:"projects",label:"Projeler",numeral:"II"},{id:"writing",label:"Yazılar",numeral:"III"},{id:"journey",label:"Deneyim & Eğitim",numeral:"IV"},{id:"contact",label:"İletişim",numeral:"V"}],atmosphere:{defaultEnabled:!0,batCount:11,fogPuffCount:8,parallaxFactor:.22},architectureLayers:[{id:"presentation",name:"Sunum & UI Katmanı",tech:"Tailwind CSS + Modüler Bileşenler",path:"src/components/*"},{id:"state",name:"Durum (State) Katmanı",tech:"Reactive Pub/Sub Store",path:"src/state/store.js"},{id:"service",name:"Servis & İş Mantığı Katmanı",tech:"API, Storage & Canvas Atmosfer Motoru",path:"src/services/*"},{id:"data",name:"Veri & Konfigürasyon Katmanı",tech:"Yapılandırılmış Veri Modeli",path:"src/data/* & src/config/*"},{id:"server",name:"Sunucu & API Katmanı",tech:"Node.js HTTP / Vite Middleware",path:"server/api.js & server/index.js"}]};class v{constructor(){this.state={activeSection:"home",scrollProgress:0,projectCategory:"all",skillCategory:"all",selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1,atmosphereEnabled:b.get("atmosphere_enabled",p.atmosphere.defaultEnabled),serverStatus:{online:!1,checking:!0,label:"Node.js Katmanı Kontrol Ediliyor..."},contactForm:{submitting:!1,status:null,message:""},toast:null},this.listeners=new Set}getState(){return this.state}setState(t){const a=typeof t=="function"?t(this.state):t;this.state={...this.state,...a},"atmosphereEnabled"in a&&b.set("atmosphere_enabled",this.state.atmosphereEnabled),this.notify()}subscribe(t){return this.listeners.add(t),()=>this.listeners.delete(t)}notify(){for(const t of this.listeners)t(this.state)}showToast(t,a="info"){this.setState({toast:{id:Date.now(),message:t,type:a}}),this._toastTimer&&clearTimeout(this._toastTimer),this._toastTimer=setTimeout(()=>{this.setState({toast:null})},3600)}}const l=new v;class k{constructor(){this.fogCanvas=null,this.batCanvas=null,this.fx=null,this.bx=null,this.width=0,this.height=0,this.running=!1,this.rafId=null,this.puffs=[],this.bats=[],this.handleResize=this.resize.bind(this)}init(t,a,e=!0){if(this.fogCanvas=t,this.batCanvas=a,!this.fogCanvas||!this.batCanvas)return;this.fx=this.fogCanvas.getContext("2d"),this.bx=this.batCanvas.getContext("2d"),this.resize(),window.addEventListener("resize",this.handleResize,{passive:!0});const{fogPuffCount:r,batCount:s}=p.atmosphere;this.puffs=Array.from({length:r},()=>({x:Math.random(),y:.55+Math.random()*.45,r:220+Math.random()*260,s:7e-5+Math.random()*14e-5})),this.bats=Array.from({length:s},()=>({x:Math.random()*this.width,y:Math.random()*this.height*.85,s:.35+Math.random()*.75,v:.55+Math.random()*1.15,a:Math.random()*Math.PI*2,f:Math.random()*6})),this.setEnabled(e)}resize(){!this.fogCanvas||!this.batCanvas||(this.width=window.innerWidth,this.height=window.innerHeight,this.fogCanvas.width=this.width,this.fogCanvas.height=this.height,this.batCanvas.width=this.width,this.batCanvas.height=this.height)}setEnabled(t){t&&!this.running?(this.running=!0,this.rafId=requestAnimationFrame(a=>this.loop(a))):!t&&this.running?(this.running=!1,this.rafId&&cancelAnimationFrame(this.rafId),this.clear()):t||this.clear()}clear(){this.fx&&this.fx.clearRect(0,0,this.width,this.height),this.bx&&this.bx.clearRect(0,0,this.width,this.height)}drawBat(t,a){const e=this.bx,r=Math.sin(a*.012*t.v+t.f);e.save(),e.translate(t.x,t.y),e.rotate(Math.sin(t.a)*.28),e.scale(t.s,t.s),e.fillStyle="#0d0914",e.strokeStyle="rgba(157, 134, 194, 0.55)",e.lineWidth=1;for(const s of[1,-1])e.save(),e.scale(s,1),e.beginPath(),e.moveTo(0,0),e.quadraticCurveTo(15,-24*r-5,44,-14*r),e.quadraticCurveTo(37,-2,31,6*r+4),e.quadraticCurveTo(23,0,17,10),e.quadraticCurveTo(10,2,0,12),e.fill(),e.stroke(),e.restore();e.beginPath(),e.ellipse(0,3,5.5,10.5,0,0,Math.PI*2),e.fill(),e.stroke(),e.beginPath(),e.moveTo(-4.5,-6),e.lineTo(-3.5,-13),e.lineTo(0,-8),e.lineTo(3.5,-13),e.lineTo(4.5,-6),e.fill(),e.stroke(),e.fillStyle="#c4b3e0",e.fillRect(-2.8,-3,1.8,1.8),e.fillRect(1,-3,1.8,1.8),e.restore()}loop(t){if(this.running){this.clear();for(const a of this.puffs){a.x=(a.x+a.s)%1.3;const e=(a.x-.15)*this.width,r=a.y*this.height,s=this.fx.createRadialGradient(e,r,0,e,r,a.r);s.addColorStop(0,"rgba(120, 96, 168, 0.13)"),s.addColorStop(1,"transparent"),this.fx.fillStyle=s,this.fx.fillRect(e-a.r,r-a.r,a.r*2,a.r*2)}for(const a of this.bats)a.a+=.009,a.x+=Math.cos(a.a)*a.v*1.4+a.v*.55,a.y+=Math.sin(a.a*1.7)*a.v*.85,a.x>this.width+60&&(a.x=-60),a.y<-60&&(a.y=this.height+50),a.y>this.height+60&&(a.y=-50),this.drawBat(a,t);this.rafId=requestAnimationFrame(a=>this.loop(a))}}}const y=new k,f={async checkHealth(){try{const i=await fetch("/api/health",{headers:{Accept:"application/json"}});if(!i.ok)throw new Error("API yanıt vermedi");return{online:!0,checking:!1,label:"Node.js API Aktif",details:await i.json()}}catch{return{online:!1,checking:!1,label:"Statik Mod (Yerel Veri Katmanı)"}}},async sendContactMessage(i){const t=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(i)}),a=await t.json();if(!t.ok||!a.success)throw new Error(a.error||"Mesaj gönderilirken bir hata oluştu.");return a}},m={hero:{badge:"Selçuk Üniversitesi · Bilgisayar Mühendisliği | HSD Core Team",subtitle:"YAZILIM GELİŞTİRİCİ",title:"Simurg",tagline:"Karanlığın içinden temiz, hızlı ve zarif dijital deneyimler çıkarıyorum.",primaryCta:{label:"Projelerimi İncele",href:"#projects"},secondaryCta:{label:"İletişime Geç",href:"#contact"}},about:{numeral:"I",title:"Hakkımda",subtitle:"Merakla başlayan, mühendislik disipliniyle büyüyen bir yolculuk.",avatar:"/profil.jpg",avatarAlt:"Simurg - İrem Naz Aytar",paragraphs:["Ben Simurg (İrem Naz Aytar). Çocukluğumdan beri bilgisayar ve kodlamayla ilgileniyorum. Kablolarla ve cıvatalarla oynamaktan Arduino kurslarına, oradan da Bilgisayar Mühendisliği bölümüne uzanan heyecan verici bir serüvenin içindeyim.","Henüz gelişimimin ve kariyerimdeki ilerlemenin başlarındayım; ancak yeni teknolojiler keşfetmeye, topluluklarda sorumluluk almaya ve her gün üzerine koyarak ilerlemeye tutkuyla bağlıyım. Mutlu yarınlara!"],highlights:[{label:"Akademik Odak",value:"Bilgisayar Mühendisliği @ Selçuk Üniversitesi"},{label:"Topluluk Rolü",value:"Huawei Student Developers — Core Team"},{label:"Tasarım Yaklaşımı",value:"Gotik Estetik & Modern UI/UX Dengesi"}],stats:[{value:"01+",label:"Ödüllü Proje",detail:"National Quality Label"},{value:"04+",label:"Temel Yetkinlik",detail:"Analitik & Sosyal Beceriler"},{value:"05+",label:"Katmanlı Mimari",detail:"Modüler Sistem Tasarımı"},{value:"2026",label:"Aktif Yolculuk",detail:"Mühendislik & Topluluk"}]},skills:{categories:[{id:"all",label:"Tümü"},{id:"core",label:"Temel Yetkinlikler"},{id:"tech",label:"Teknik Odak & Araçlar"}],items:[{id:"problem-solving",name:"Problem Çözme",category:"core",level:92,tag:"Analitik Düşünce",description:"Karmaşık problemleri küçük, yönetilebilir katmanlara ayırarak sistematik çözümler üretme."},{id:"leadership",name:"Liderlik & Organizasyon",category:"core",level:88,tag:"HSD Core Team",description:"Teknik etkinliklerin planlanması, ekip içi koordinasyon ve topluluk süreçlerinde inisiyatif alma."},{id:"creative-thinking",name:"Yaratıcı Düşünme",category:"core",level:95,tag:"UI / UX & Konsept",description:"Özgün estetik dilleri modern kullanıcı deneyimi standartlarıyla buluşturma."},{id:"teamwork",name:"Takım Çalışması",category:"core",level:90,tag:"Uluslararası İşbirliği",description:"Disiplinlerarası ve okullar arası projelerde uyumlu, şeffaf ve çözüm odaklı iletişim."},{id:"frontend-tailwind",name:"Modern Web & Tailwind CSS",category:"tech",level:85,tag:"Frontend Mimarisi",description:"Duyarlı (responsive), erişilebilir ve bileşen tabanlı kullanıcı arayüzleri geliştirme."},{id:"js-nodejs",name:"JavaScript & Node.js",category:"tech",level:80,tag:"Uygulama & API",description:"Katmanlı frontend mimarisi, durum yönetimi ve Node.js tabanlı servis geliştirme."},{id:"arduino-hardware",name:"Arduino & Donanım Temelleri",category:"tech",level:78,tag:"Gömülü Sistem Merakı",description:"Sensörler, devre kurulumu ve donanım-yazılım etkileşimiyle başlayan mühendislik temeli."},{id:"technical-writing",name:"Teknik Yazarlık & İletişim",category:"tech",level:86,tag:"Medium & İngilizce",description:"Öğrenilen teknolojileri, deneyimleri ve fikirleri akıcı bir dille dokümante etme ve paylaşma."}]},projects:{numeral:"II",title:"Projeler",subtitle:"Seçilmiş çalışmalar ve ödüllü topluluk projeleri.",categories:[],items:[{id:"online-speaking-cafe",numeral:"I",title:"Online Speaking Cafe",category:"community",categoryLabel:"eTwinning · Uluslararası Proje",badge:"National Quality Label Ödüllü",featured:!0,summary:"Öğrencilerin İngilizce konuşma yeteneklerini arttırmayı, dijital araçları öğrenmeyi ve okullar arası işbirliği yapmayı amaçlayan ödüllü bir eTwinning projesi.",description:"Online Speaking Cafe projesi kapsamında öğrencilerin belirlediği güncel konular üzerine İngilizce münazaralar ve etkileşimli konuşma oturumları düzenlendi. Dijital web araçlarının etkin kullanımı ve projeye sağladığım aktif katkılarla okuluma Avrupa standartlarında National Quality Label (Ulusal Kalite Etiketi) kazandırdım.",achievements:["Farklı okullardan öğrencilerle İngilizce münazara ve konuşma oturumları","Modern dijital web araçlarıyla interaktif içerik ve işbirliği üretimi","Aktif katılım ve liderlik ile kazanılan National Quality Label başarısı"],tags:["eTwinning","İngilizce","Web Araçları","Münazara","National Quality Label"],link:"https://school-education.ec.europa.eu/en/etwinning/projects/online-speaking-cafe?prefLang=tr",linkLabel:"eTwinning Sayfasını Aç"},{id:"upcoming-placeholder",numeral:"II",isPlaceholder:!0,title:"Gelecek Projeler",summary:"Şimdilik burada görülecek daha fazla bir şey yok, ama gelecekte niceleri eklenecek. Mutlu yarınlara!"}]},writing:{numeral:"III",title:"Yazılar & Düşünceler",subtitle:"Teknoloji, yazılım yolculuğum ve öğrendiklerim üzerine Medium notlarım.",profileUrl:"https://medium.com/@iremnaytar5115",handle:"@iremnaytar5115",featuredCard:{badge:"Medium Yayınlarım",title:"Simurg’un Kaleminden Teknoloji & Gelişim Notları",description:"Bilgisayar mühendisliği serüvenimde karşılaştığım kavramları, yazılım dünyasına dair gözlemlerimi ve öğrenme sürecimi Medium profilimde paylaşıyorum.",topics:["Yazılım Geliştirme","Bilgisayar Mühendisliği","Teknoloji Notları","Kişisel Gelişim"],ctaLabel:"Medium Profilimde Yazıları Oku"}},journey:{numeral:"IV",title:"Deneyim & Eğitim",subtitle:"Akademik temel ve teknoloji topluluklarındaki aktif sorumluluklarım.",experience:[{id:"hsd-core-team",role:"Teknik Etkinlik Komite Üyesi",organization:"Huawei Student Developers (HSD)",period:"2026 – Günümüz",badge:"Core Team Member",description:"Geliştirici ekosistemine yönelik teknik etkinliklerin, atölyelerin ve seminerlerin kurgulanması, konuşmacı ve içerik koordinasyonunun sağlanması süreçlerinde aktif Core Team üyesi olarak görev alıyorum.",skills:["Etkinlik Yönetimi","Teknik Topluluk","Takım Çalışması","Liderlik"]}],education:[{id:"selcuk-ce",degree:"Bilgisayar Mühendisliği (Lisans)",institution:"Selçuk Üniversitesi",period:"2026 – Günümüz",badge:"Mühendislik Fakültesi",description:"Algoritma ve programlama, bilgisayar bilimleri, yazılım tasarımı ve donanım temelleri üzerine kapsamlı mühendislik eğitimi.",skills:["Algoritmalar","Yazılım Mühendisliği","Bilgisayar Mimarisi","Problem Çözme"]}]},contact:{numeral:"V",title:"İletişim",subtitle:"Birlikte üretmek, projeler üzerine konuşmak veya tanışmak için bana ulaşabilirsiniz.",email:"iremnaytar5115@gmail.com",availability:"Projeler, topluluk işbirlikleri ve staj/öğrenci programları için iletişime açık.",channels:[{id:"email",label:"E-posta",value:"iremnaytar5115@gmail.com",href:"mailto:iremnaytar5115@gmail.com",actionLabel:"E-posta Gönder",icon:"mail"},{id:"github",label:"GitHub",value:"github.com/Simurg330",href:"https://github.com/Simurg330",actionLabel:"Repoları Gör",icon:"github"},{id:"linkedin",label:"LinkedIn",value:"İrem Naz Aytar",href:"https://www.linkedin.com/in/irem-naz-aytar-099982439",actionLabel:"Bağlantı Kur",icon:"linkedin"},{id:"medium",label:"Medium",value:"@iremnaytar5115",href:"https://medium.com/@iremnaytar5115",actionLabel:"Yazıları Oku",icon:"book"}]}};function w(i){const t=p.navigation.map(e=>{const r=i.activeSection===e.id;return`
         <a
-          href="#${t.id}"
-          data-nav-link="${t.id}"
+          href="#${e.id}"
+          data-nav-link="${e.id}"
           class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 ${r?"text-amethyst-bright":"text-parchment/75 hover:text-amethyst-light"}"
         >
-          <span class="text-amethyst/70 mr-1 text-[10px]">${t.numeral}.</span>${t.label}
+          <span class="text-amethyst/70 mr-1 text-[10px]">${e.numeral}.</span>${e.label}
           <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 ${r?"w-full opacity-100":"w-0 opacity-0"}"></span>
         </a>
-      `}).join(""),a=p.navigation.map(t=>{const r=i.activeSection===t.id;return`
+      `}).join(""),a=p.navigation.map(e=>{const r=i.activeSection===e.id;return`
         <a
-          href="#${t.id}"
-          data-mobile-nav="${t.id}"
+          href="#${e.id}"
+          data-mobile-nav="${e.id}"
           class="flex items-center justify-between px-4 py-3 rounded border transition-all ${r?"bg-amethyst/20 border-amethyst/60 text-amethyst-bright":"bg-nocturne/60 border-amethyst/15 text-parchment/80 hover:border-amethyst/40"}"
         >
-          <span class="font-display text-xs tracking-[0.2em] uppercase">${t.label}</span>
-          <span class="font-gothic text-lg text-amethyst">${t.numeral}</span>
+          <span class="font-display text-xs tracking-[0.2em] uppercase">${e.label}</span>
+          <span class="font-gothic text-lg text-amethyst">${e.numeral}</span>
         </a>
       `}).join("");return`
     <!-- Okuma İlerleme Çubuğu -->
@@ -54,7 +54,7 @@
 
         <!-- Masaüstü Menü -->
         <nav class="hidden lg:flex items-center gap-7" aria-label="Ana Navigasyon">
-          ${e}
+          ${t}
         </nav>
 
         <!-- UX Kontrolleri (Atmosfer Aç/Kapat & Mobil Menü) -->
@@ -103,7 +103,7 @@
         </div>
       `:""}
     </header>
-  `}function j(){const{hero:i}=c;return`
+  `}function $(){const{hero:i}=m;return`
     <section
       id="home"
       class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 overflow-hidden"
@@ -181,56 +181,56 @@
         Keşfet ▾
       </a>
     </section>
-  `}function $(i){const{about:e,skills:a}=c,t=i.skillCategory==="all"?a.items:a.items.filter(l=>l.category===i.skillCategory),r=e.paragraphs.map(l=>`
+  `}function j(i){const{about:t,skills:a}=m,e=i.skillCategory==="all"?a.items:a.items.filter(n=>n.category===i.skillCategory),r=t.paragraphs.map(n=>`
       <p class="text-parchment/90 font-sans text-base sm:text-[17px] leading-relaxed">
-        ${l}
+        ${n}
       </p>
-    `).join(""),s=e.highlights.map(l=>`
+    `).join(""),s=t.highlights.map(n=>`
       <div class="p-3.5 rounded bg-sanctum/70 border border-amethyst/20 flex flex-col justify-between">
-        <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst">${l.label}</span>
-        <span class="mt-1 font-sans text-xs sm:text-sm font-medium text-amethyst-bright">${l.value}</span>
+        <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst">${n.label}</span>
+        <span class="mt-1 font-sans text-xs sm:text-sm font-medium text-amethyst-bright">${n.value}</span>
       </div>
-    `).join(""),o=e.stats.map(l=>`
+    `).join(""),o=t.stats.map(n=>`
       <div class="gothic-card p-5 text-center">
-        <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">${l.value}</b>
+        <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">${n.value}</b>
         <span class="mt-1 block font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-bright">
-          ${l.label}
+          ${n.label}
         </span>
-        <span class="mt-1 block font-sans text-xs text-amethyst-muted">${l.detail}</span>
+        <span class="mt-1 block font-sans text-xs text-amethyst-muted">${n.detail}</span>
       </div>
-    `).join(""),m=a.categories.map(l=>{const h=i.skillCategory===l.id;return`
+    `).join(""),d=a.categories.map(n=>{const h=i.skillCategory===n.id;return`
         <button
           type="button"
-          data-skill-filter="${l.id}"
+          data-skill-filter="${n.id}"
           class="filter-pill ${h?"filter-pill-active":"filter-pill-idle"}"
         >
-          ${l.label}
+          ${n.label}
         </button>
-      `}).join(""),d=t.map(l=>`
+      `}).join(""),c=e.map(n=>`
       <div class="gothic-card p-5 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-2">
             <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2">
               <span class="text-amethyst text-xs">◆</span>
-              ${l.name}
+              ${n.name}
             </h4>
             <span class="px-2.5 py-0.5 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light">
-              ${l.tag}
+              ${n.tag}
             </span>
           </div>
           <p class="font-sans text-xs sm:text-sm text-parchment/75 leading-relaxed mb-4">
-            ${l.description}
+            ${n.description}
           </p>
         </div>
         <div>
           <div class="flex items-center justify-between text-[11px] font-sans text-amethyst-muted mb-1.5">
             <span>Yetkinlik Odağı</span>
-            <span class="text-amethyst-light font-medium">%${l.level}</span>
+            <span class="text-amethyst-light font-medium">%${n.level}</span>
           </div>
           <div class="h-1.5 w-full bg-sanctum rounded-full overflow-hidden border border-amethyst/15">
             <div
               class="h-full bg-gradient-to-r from-amethyst-dark via-amethyst to-amethyst-light rounded-full transition-all duration-1000"
-              style="width: ${l.level}%"
+              style="width: ${n.level}%"
             ></div>
           </div>
         </div>
@@ -241,15 +241,15 @@
       <div class="rv in mb-12">
         <div class="flex items-center gap-4">
           <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-            ${e.numeral}
+            ${t.numeral}
           </span>
           <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
-            ${e.title}
+            ${t.title}
           </h2>
           <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
         </div>
         <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
-          ${e.subtitle}
+          ${t.subtitle}
         </p>
       </div>
 
@@ -259,8 +259,8 @@
         <div class="lg:col-span-4 flex flex-col items-center">
           <div class="portrait-frame relative w-60 h-80 sm:w-64 sm:h-84 border border-amethyst bg-gradient-to-b from-sanctum to-obsidian overflow-hidden shadow-glow group">
             <img
-              src="${e.avatar}"
-              alt="${e.avatarAlt}"
+              src="${t.avatar}"
+              alt="${t.avatarAlt}"
               class="w-full h-full object-cover object-[47%_30%] saturate-[0.92] contrast-[1.04] group-hover:scale-105 transition-transform duration-700"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
             />
@@ -303,16 +303,16 @@
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
-            ${m}
+            ${d}
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          ${d}
+          ${c}
         </div>
       </div>
     </section>
-  `}function S(i){const{projects:e}=c,a=i.projectCategory==="all"?e.items:e.items.filter(s=>s.category===i.projectCategory),t=e.categories.map(s=>{const o=i.projectCategory===s.id;return`
+  `}function S(i){const{projects:t}=m,a=!i.projectCategory||i.projectCategory==="all"?t.items:t.items.filter(s=>s.category===i.projectCategory),e=(t.categories||[]).map(s=>{const o=i.projectCategory===s.id;return`
         <button
           type="button"
           data-project-filter="${s.id}"
@@ -320,17 +320,44 @@
         >
           ${s.label}
         </button>
-      `}).join(""),r=a.map(s=>{const o=s.tags.map(d=>`
+      `}).join(""),r=a.map(s=>{if(s.isPlaceholder)return`
+          <article class="gothic-card h-full p-7 sm:p-9 flex flex-col items-center justify-center text-center border-dashed border-amethyst/30 hover:translate-y-0 hover:shadow-none select-none">
+            <!-- Arka Plan Romen Rakamı -->
+            <span class="absolute top-4 right-6 font-gothic text-5xl text-amethyst/15 select-none">
+              ${s.numeral}
+            </span>
+
+            <div class="max-w-md mx-auto py-8 flex flex-col items-center">
+              <div class="w-12 h-12 rounded-full bg-sanctum/80 border border-amethyst/30 flex items-center justify-center text-amethyst-light mb-5">
+                <span class="text-lg tracking-widest">✦</span>
+              </div>
+
+              <span class="font-display text-[10px] tracking-[0.22em] uppercase text-amethyst-muted mb-3">
+                Gelecek Vizyonu · Yer Tutucu
+              </span>
+
+              <p class="font-serif italic text-xl sm:text-2xl text-amethyst-bright leading-relaxed">
+                "${s.summary}"
+              </p>
+
+              <div class="mt-6 flex items-center justify-center gap-3 text-amethyst/40">
+                <span class="w-10 h-[1px] bg-gradient-to-r from-transparent to-amethyst/40"></span>
+                <span class="text-xs tracking-[0.3em]">❖</span>
+                <span class="w-10 h-[1px] bg-gradient-to-l from-transparent to-amethyst/40"></span>
+              </div>
+            </div>
+          </article>
+        `;const o=(s.tags||[]).map(c=>`
           <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">
-            ${d}
+            ${c}
           </span>
-        `).join(""),m=(s.achievements||[]).map(d=>`
+        `).join(""),d=(s.achievements||[]).map(c=>`
           <li class="flex items-start gap-2 text-xs sm:text-sm text-parchment/80 font-sans">
             <span class="text-amethyst mt-0.5">✦</span>
-            <span>${d}</span>
+            <span>${c}</span>
           </li>
         `).join("");return`
-        <article class="gothic-card p-7 flex flex-col justify-between group">
+        <article class="gothic-card h-full p-7 flex flex-col justify-between group">
           <!-- Arka Plan Romen Rakamı -->
           <span class="absolute top-4 right-6 font-gothic text-5xl text-amethyst/15 group-hover:text-amethyst/30 transition-colors select-none">
             ${s.numeral}
@@ -361,7 +388,7 @@
 
             <!-- Kazanımlar Listesi -->
             <ul class="space-y-1.5 mb-6 border-l-2 border-amethyst/30 pl-3.5">
-              ${m}
+              ${d}
             </ul>
           </div>
 
@@ -401,34 +428,36 @@
         <div class="flex-1">
           <div class="flex items-center gap-4">
             <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-              ${e.numeral}
+              ${t.numeral}
             </span>
             <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
-              ${e.title}
+              ${t.title}
             </h2>
             <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
           </div>
           <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
-            ${e.subtitle}
+            ${t.subtitle}
           </p>
         </div>
 
-        <!-- Kategori Sekmeleri -->
-        <div class="flex flex-wrap gap-2">
-          ${t}
-        </div>
+        ${e?`
+          <!-- Kategori Sekmeleri -->
+          <div class="flex flex-wrap gap-2">
+            ${e}
+          </div>
+        `:""}
       </div>
 
-      <!-- Proje Kartları Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+      <!-- Proje Kartları Grid (2 Kart Ortalı & Simetrik Düzen) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch max-w-5xl mx-auto">
         ${r}
       </div>
     </section>
-  `}function M(){const{writing:i,journey:e}=c,a=i.featuredCard.topics.map(s=>`
+  `}function M(){const{writing:i,journey:t}=m,a=i.featuredCard.topics.map(s=>`
       <span class="px-3 py-1 text-xs font-display tracking-wider border border-amethyst/30 bg-obsidian/60 text-amethyst-light">
         ◆ ${s}
       </span>
-    `).join(""),t=e.experience.map(s=>`
+    `).join(""),e=t.experience.map(s=>`
       <div class="relative pl-8 pb-4">
         <!-- Gotik Elmas Düğüm -->
         <span class="absolute left-0 top-6 w-3.5 h-3.5 rotate-45 bg-obsidian border-2 border-amethyst shadow-glow"></span>
@@ -455,7 +484,7 @@
           </div>
         </div>
       </div>
-    `).join(""),r=e.education.map(s=>`
+    `).join(""),r=t.education.map(s=>`
       <div class="relative pl-8 pb-4">
         <!-- Gotik Elmas Düğüm -->
         <span class="absolute left-0 top-6 w-3.5 h-3.5 rotate-45 bg-obsidian border-2 border-amethyst-light shadow-glow"></span>
@@ -547,15 +576,15 @@
       <div class="mb-12">
         <div class="flex items-center gap-4">
           <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-            ${e.numeral}
+            ${t.numeral}
           </span>
           <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
-            ${e.title}
+            ${t.title}
           </h2>
           <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
         </div>
         <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
-          ${e.subtitle}
+          ${t.subtitle}
         </p>
       </div>
 
@@ -569,7 +598,7 @@
             </h3>
           </div>
           <div class="relative before:content-[''] before:absolute before:left-[6px] before:top-6 before:bottom-4 before:w-[1px] before:bg-gradient-to-b before:from-amethyst before:to-transparent">
-            ${t}
+            ${e}
           </div>
         </div>
 
@@ -587,22 +616,22 @@
         </div>
       </div>
     </section>
-  `}function z(i){switch(i){case"mail":return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';case"github":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>';case"linkedin":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>';default:return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'}}function C(i){const{contact:e}=c,a=e.channels.map(t=>`
+  `}function z(i){switch(i){case"mail":return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';case"github":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>';case"linkedin":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>';default:return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'}}function C(i){const{contact:t}=m,a=t.channels.map(e=>`
       <a
-        href="${t.href}"
-        ${t.href.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
+        href="${e.href}"
+        ${e.href.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
         class="gothic-card p-5 flex items-center justify-between gap-4 group"
       >
         <div class="flex items-center gap-3.5 min-w-0">
           <div class="w-10 h-10 rounded bg-sanctum border border-amethyst/30 flex items-center justify-center text-amethyst-light group-hover:text-amethyst-bright group-hover:border-amethyst transition-colors shrink-0">
-            ${z(t.icon)}
+            ${z(e.icon)}
           </div>
           <div class="min-w-0">
             <span class="block font-display text-xs tracking-[0.16em] uppercase text-amethyst-muted">
-              ${t.label}
+              ${e.label}
             </span>
             <span class="block font-sans text-sm text-amethyst-bright truncate">
-              ${t.value}
+              ${e.value}
             </span>
           </div>
         </div>
@@ -616,15 +645,15 @@
       <div class="mb-12">
         <div class="flex items-center gap-4">
           <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-            ${e.numeral}
+            ${t.numeral}
           </span>
           <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
-            ${e.title}
+            ${t.title}
           </h2>
           <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
         </div>
         <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
-          ${e.subtitle}
+          ${t.subtitle}
         </p>
       </div>
 
@@ -635,7 +664,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
             <div>
               <p class="font-sans text-xs sm:text-sm text-parchment/90 leading-relaxed">
-                ${e.availability}
+                ${t.availability}
               </p>
               <button
                 type="button"
@@ -748,7 +777,7 @@
         </div>
       </div>
     </section>
-  `}function T(i){const e=i.selectedProject,a=e?`
+  `}function E(i){const t=i.selectedProject,a=t?`
     <div
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md"
       data-action="backdrop-close"
@@ -765,20 +794,20 @@
 
         <div class="flex items-center gap-2 mb-3">
           <span class="font-display text-xs tracking-[0.2em] uppercase text-amethyst">
-            Bölüm ${e.numeral}
+            Bölüm ${t.numeral}
           </span>
           <span class="text-amethyst/40">•</span>
           <span class="font-display text-xs tracking-wider uppercase text-amethyst-muted">
-            ${e.categoryLabel}
+            ${t.categoryLabel}
           </span>
         </div>
 
         <h3 class="font-display text-2xl sm:text-3xl text-amethyst-bright mb-4">
-          ${e.title}
+          ${t.title}
         </h3>
 
         <p class="font-sans text-sm sm:text-base text-parchment/90 leading-relaxed mb-6">
-          ${e.description}
+          ${t.description}
         </p>
 
         <div class="mb-6">
@@ -786,7 +815,7 @@
             Öne Çıkan Kazanımlar & Detaylar
           </h4>
           <ul class="space-y-2 border-l-2 border-amethyst/40 pl-4">
-            ${(e.achievements||[]).map(s=>`
+            ${(t.achievements||[]).map(s=>`
               <li class="font-sans text-xs sm:text-sm text-parchment/85 flex items-start gap-2">
                 <span class="text-amethyst">✦</span>
                 <span>${s}</span>
@@ -796,28 +825,28 @@
         </div>
 
         <div class="flex flex-wrap gap-2 mb-7">
-          ${e.tags.map(s=>`<span class="px-3 py-1 text-xs font-display border border-amethyst/30 bg-sanctum text-amethyst-light">${s}</span>`).join("")}
+          ${t.tags.map(s=>`<span class="px-3 py-1 text-xs font-display border border-amethyst/30 bg-sanctum text-amethyst-light">${s}</span>`).join("")}
         </div>
 
         <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-amethyst/20">
           <button type="button" data-action="close-modal" class="gothic-btn-secondary">
             Kapat
           </button>
-          ${e.link?`
+          ${t.link?`
             <a
-              href="${e.link}"
-              ${e.link.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
+              href="${t.link}"
+              ${t.link.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
               data-action="close-modal"
               class="gothic-btn-primary"
             >
-              <span>${e.linkLabel||"Projeye Git"}</span>
+              <span>${t.linkLabel||"Projeye Git"}</span>
               <span>↗</span>
             </a>
           `:""}
         </div>
       </div>
     </div>
-  `:"",t=i.architectureModalOpen?`
+  `:"",e=i.architectureModalOpen?`
     <div
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md"
       data-action="backdrop-close"
@@ -880,7 +909,7 @@
     </div>
   `:"";return`
     ${a}
-    ${t}
+    ${e}
     ${r}
 
     <footer class="relative z-10 border-t border-amethyst/20 bg-obsidian/90 py-12 px-5 sm:px-8 text-center">
@@ -909,14 +938,14 @@
         </div>
       </div>
     </footer>
-  `}class A{constructor(e){this.mountEl=e,this.lastRenderSignature=""}async init(){const e=document.getElementById("fog"),a=document.getElementById("bats");y.init(e,a,n.getState().atmosphereEnabled),n.subscribe(r=>{y.setEnabled(r.atmosphereEnabled),this.render(r)}),this.render(n.getState()),this.bindEvents(),this.bindScrollTelemetry();const t=await f.checkHealth();n.setState({serverStatus:t})}getRenderSignature(e){var a,t;return JSON.stringify({activeSection:e.activeSection,projectCategory:e.projectCategory,skillCategory:e.skillCategory,selectedProject:((a=e.selectedProject)==null?void 0:a.id)||null,architectureModalOpen:e.architectureModalOpen,mobileMenuOpen:e.mobileMenuOpen,atmosphereEnabled:e.atmosphereEnabled,serverOnline:e.serverStatus.online,serverLabel:e.serverStatus.label,contactForm:e.contactForm,toastId:((t=e.toast)==null?void 0:t.id)||null})}render(e){const a=document.getElementById("scroll-progress-bar");a&&(a.style.width=`${e.scrollProgress}%`);const t=this.getRenderSignature(e);t!==this.lastRenderSignature&&(this.lastRenderSignature=t,this.mountEl.innerHTML=`
-      ${w(e)}
+  `}class T{constructor(t){this.mountEl=t,this.lastRenderSignature=""}async init(){const t=document.getElementById("fog"),a=document.getElementById("bats");y.init(t,a,l.getState().atmosphereEnabled),l.subscribe(r=>{y.setEnabled(r.atmosphereEnabled),this.render(r)}),this.render(l.getState()),this.bindEvents(),this.bindScrollTelemetry();const e=await f.checkHealth();l.setState({serverStatus:e})}getRenderSignature(t){var a,e;return JSON.stringify({activeSection:t.activeSection,projectCategory:t.projectCategory,skillCategory:t.skillCategory,selectedProject:((a=t.selectedProject)==null?void 0:a.id)||null,architectureModalOpen:t.architectureModalOpen,mobileMenuOpen:t.mobileMenuOpen,atmosphereEnabled:t.atmosphereEnabled,serverOnline:t.serverStatus.online,serverLabel:t.serverStatus.label,contactForm:t.contactForm,toastId:((e=t.toast)==null?void 0:e.id)||null})}render(t){const a=document.getElementById("scroll-progress-bar");a&&(a.style.width=`${t.scrollProgress}%`);const e=this.getRenderSignature(t);e!==this.lastRenderSignature&&(this.lastRenderSignature=e,this.mountEl.innerHTML=`
+      ${w(t)}
       <main class="relative z-10">
-        ${j()}
-        ${$(e)}
-        ${S(e)}
+        ${$()}
+        ${j(t)}
+        ${S(t)}
         ${M()}
-        ${C(e)}
+        ${C(t)}
       </main>
-      ${T(e)}
-    `)}bindEvents(){this.mountEl.addEventListener("click",async e=>{const a=e.target.closest("[data-skill-filter]");if(a){n.setState({skillCategory:a.dataset.skillFilter});return}const t=e.target.closest("[data-project-filter]");if(t){n.setState({projectCategory:t.dataset.projectFilter});return}const r=e.target.closest("[data-open-project]");if(r){const d=r.dataset.openProject,l=c.projects.items.find(h=>h.id===d);l&&n.setState({selectedProject:l});return}if(e.target.closest("[data-mobile-nav]")){n.setState({mobileMenuOpen:!1});return}const o=e.target.closest("[data-action]");if(!o)return;const m=o.dataset.action;if(m==="toggle-atmosphere"){const d=!n.getState().atmosphereEnabled;n.setState({atmosphereEnabled:d}),n.showToast(d?"Gotik atmosfer efektleri (sis ve yarasalar) etkinleştirildi.":"Sakin okuma modu: Atmosfer animasyonları duraklatıldı.")}else if(m==="toggle-mobile-menu")n.setState(d=>({mobileMenuOpen:!d.mobileMenuOpen}));else if(m==="open-architecture")n.setState({architectureModalOpen:!0,mobileMenuOpen:!1});else if(m==="close-modal"||m==="backdrop-close")n.setState({selectedProject:null,architectureModalOpen:!1});else if(m==="copy-email")try{await navigator.clipboard.writeText(c.contact.email),n.showToast(`E-posta kopyalandı: ${c.contact.email}`)}catch{n.showToast(`E-posta: ${c.contact.email}`)}}),window.addEventListener("keydown",e=>{if(e.key==="Escape"){const{selectedProject:a,architectureModalOpen:t,mobileMenuOpen:r}=n.getState();(a||t||r)&&n.setState({selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1})}}),this.mountEl.addEventListener("submit",async e=>{if(e.target.id!=="contact-form")return;e.preventDefault();const a=e.target,t=new FormData(a),r={name:t.get("name"),email:t.get("email"),subject:t.get("subject"),message:t.get("message")};n.setState({contactForm:{submitting:!0,status:null,message:""}});try{const s=await f.sendContactMessage(r);a.reset(),n.setState({contactForm:{submitting:!1,status:"success",message:s.message||"Mesajınız başarıyla iletildi!"}}),n.showToast("Mesajınız Node.js servisine kaydedildi!")}catch(s){n.setState({contactForm:{submitting:!1,status:"error",message:s.message||"Gönderim sırasında hata oluştu."}})}})}bindScrollTelemetry(){const e=p.navigation.map(t=>t.id),a=()=>{const t=document.documentElement,r=Math.max(1,t.scrollHeight-window.innerHeight),s=Math.min(100,Math.max(0,window.scrollY/r*100)),o=document.getElementById("moon");o&&(o.style.transform=`translateY(${window.scrollY*p.atmosphere.parallaxFactor}px)`);let m=n.getState().activeSection;const d=window.innerHeight*.38;for(const h of e){const u=document.getElementById(h);if(!u)continue;const g=u.getBoundingClientRect();if(g.top<=d&&g.bottom>=d){m=h;break}}const l=document.getElementById("scroll-progress-bar");l&&(l.style.width=`${s}%`),m!==n.getState().activeSection?n.setState({activeSection:m,scrollProgress:s}):n.state.scrollProgress=s};window.addEventListener("scroll",a,{passive:!0})}}document.addEventListener("DOMContentLoaded",()=>{const i=document.getElementById("app");i&&new A(i).init()});
+      ${E(t)}
+    `)}bindEvents(){this.mountEl.addEventListener("click",async t=>{const a=t.target.closest("[data-skill-filter]");if(a){l.setState({skillCategory:a.dataset.skillFilter});return}const e=t.target.closest("[data-project-filter]");if(e){l.setState({projectCategory:e.dataset.projectFilter});return}const r=t.target.closest("[data-open-project]");if(r){const c=r.dataset.openProject,n=m.projects.items.find(h=>h.id===c);n&&!n.isPlaceholder&&l.setState({selectedProject:n});return}if(t.target.closest("[data-mobile-nav]")){l.setState({mobileMenuOpen:!1});return}const o=t.target.closest("[data-action]");if(!o)return;const d=o.dataset.action;if(d==="toggle-atmosphere"){const c=!l.getState().atmosphereEnabled;l.setState({atmosphereEnabled:c}),l.showToast(c?"Gotik atmosfer efektleri (sis ve yarasalar) etkinleştirildi.":"Sakin okuma modu: Atmosfer animasyonları duraklatıldı.")}else if(d==="toggle-mobile-menu")l.setState(c=>({mobileMenuOpen:!c.mobileMenuOpen}));else if(d==="open-architecture")l.setState({architectureModalOpen:!0,mobileMenuOpen:!1});else if(d==="close-modal"||d==="backdrop-close")l.setState({selectedProject:null,architectureModalOpen:!1});else if(d==="copy-email")try{await navigator.clipboard.writeText(m.contact.email),l.showToast(`E-posta kopyalandı: ${m.contact.email}`)}catch{l.showToast(`E-posta: ${m.contact.email}`)}}),window.addEventListener("keydown",t=>{if(t.key==="Escape"){const{selectedProject:a,architectureModalOpen:e,mobileMenuOpen:r}=l.getState();(a||e||r)&&l.setState({selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1})}}),this.mountEl.addEventListener("submit",async t=>{if(t.target.id!=="contact-form")return;t.preventDefault();const a=t.target,e=new FormData(a),r={name:e.get("name"),email:e.get("email"),subject:e.get("subject"),message:e.get("message")};l.setState({contactForm:{submitting:!0,status:null,message:""}});try{const s=await f.sendContactMessage(r);a.reset(),l.setState({contactForm:{submitting:!1,status:"success",message:s.message||"Mesajınız başarıyla iletildi!"}}),l.showToast("Mesajınız Node.js servisine kaydedildi!")}catch(s){l.setState({contactForm:{submitting:!1,status:"error",message:s.message||"Gönderim sırasında hata oluştu."}})}})}bindScrollTelemetry(){const t=p.navigation.map(e=>e.id),a=()=>{const e=document.documentElement,r=Math.max(1,e.scrollHeight-window.innerHeight),s=Math.min(100,Math.max(0,window.scrollY/r*100)),o=document.getElementById("moon");o&&(o.style.transform=`translateY(${window.scrollY*p.atmosphere.parallaxFactor}px)`);let d=l.getState().activeSection;const c=window.innerHeight*.38;for(const h of t){const u=document.getElementById(h);if(!u)continue;const g=u.getBoundingClientRect();if(g.top<=c&&g.bottom>=c){d=h;break}}const n=document.getElementById("scroll-progress-bar");n&&(n.style.width=`${s}%`),d!==l.getState().activeSection?l.setState({activeSection:d,scrollProgress:s}):l.state.scrollProgress=s};window.addEventListener("scroll",a,{passive:!0})}}document.addEventListener("DOMContentLoaded",()=>{const i=document.getElementById("app");i&&new T(i).init()});

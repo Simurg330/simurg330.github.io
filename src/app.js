@@ -100,7 +100,7 @@ export class SimurgApp {
       if (openProjBtn) {
         const projId = openProjBtn.dataset.openProject;
         const found = PORTFOLIO_DATA.projects.items.find((p) => p.id === projId);
-        if (found) {
+        if (found && !found.isPlaceholder) {
           appStore.setState({ selectedProject: found });
         }
         return;

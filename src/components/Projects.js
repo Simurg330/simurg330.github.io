@@ -7,11 +7,11 @@ export function renderProjects(state) {
   const { projects } = PORTFOLIO_DATA;
 
   const filteredProjects =
-    state.projectCategory === 'all'
+    !state.projectCategory || state.projectCategory === 'all'
       ? projects.items
       : projects.items.filter((item) => item.category === state.projectCategory);
 
-  const categoryButtonsHtml = projects.categories
+  const categoryButtonsHtml = (projects.categories || [])
     .map((cat) => {
       const active = state.projectCategory === cat.id;
       return `
@@ -28,7 +28,38 @@ export function renderProjects(state) {
 
   const cardsHtml = filteredProjects
     .map((proj) => {
-      const tagsHtml = proj.tags
+      if (proj.isPlaceholder) {
+        return `
+          <article class="gothic-card h-full p-7 sm:p-9 flex flex-col items-center justify-center text-center border-dashed border-amethyst/30 hover:translate-y-0 hover:shadow-none select-none">
+            <!-- Arka Plan Romen Rakamı -->
+            <span class="absolute top-4 right-6 font-gothic text-5xl text-amethyst/15 select-none">
+              ${proj.numeral}
+            </span>
+
+            <div class="max-w-md mx-auto py-8 flex flex-col items-center">
+              <div class="w-12 h-12 rounded-full bg-sanctum/80 border border-amethyst/30 flex items-center justify-center text-amethyst-light mb-5">
+                <span class="text-lg tracking-widest">✦</span>
+              </div>
+
+              <span class="font-display text-[10px] tracking-[0.22em] uppercase text-amethyst-muted mb-3">
+                Gelecek Vizyonu · Yer Tutucu
+              </span>
+
+              <p class="font-serif italic text-xl sm:text-2xl text-amethyst-bright leading-relaxed">
+                "${proj.summary}"
+              </p>
+
+              <div class="mt-6 flex items-center justify-center gap-3 text-amethyst/40">
+                <span class="w-10 h-[1px] bg-gradient-to-r from-transparent to-amethyst/40"></span>
+                <span class="text-xs tracking-[0.3em]">❖</span>
+                <span class="w-10 h-[1px] bg-gradient-to-l from-transparent to-amethyst/40"></span>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      const tagsHtml = (proj.tags || [])
         .map(
           (tag) => `
           <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">
@@ -50,7 +81,7 @@ export function renderProjects(state) {
         .join('');
 
       return `
-        <article class="gothic-card p-7 flex flex-col justify-between group">
+        <article class="gothic-card h-full p-7 flex flex-col justify-between group">
           <!-- Arka Plan Romen Rakamı -->
           <span class="absolute top-4 right-6 font-gothic text-5xl text-amethyst/15 group-hover:text-amethyst/30 transition-colors select-none">
             ${proj.numeral}
@@ -145,14 +176,20 @@ export function renderProjects(state) {
           </p>
         </div>
 
-        <!-- Kategori Sekmeleri -->
-        <div class="flex flex-wrap gap-2">
-          ${categoryButtonsHtml}
-        </div>
+        ${
+          categoryButtonsHtml
+            ? `
+          <!-- Kategori Sekmeleri -->
+          <div class="flex flex-wrap gap-2">
+            ${categoryButtonsHtml}
+          </div>
+        `
+            : ''
+        }
       </div>
 
-      <!-- Proje Kartları Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+      <!-- Proje Kartları Grid (2 Kart Ortalı & Simetrik Düzen) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch max-w-5xl mx-auto">
         ${cardsHtml}
       </div>
     </section>

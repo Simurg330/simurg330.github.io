@@ -112,13 +112,8 @@ export const PORTFOLIO_DATA = {
   projects: {
     numeral: 'II',
     title: 'Projeler',
-    subtitle: 'Seçilmiş çalışmalar, ödüllü topluluk projeleri ve mimari denemeler.',
-    categories: [
-      { id: 'all', label: 'Tüm Projeler' },
-      { id: 'community', label: 'Eğitim & Topluluk' },
-      { id: 'software', label: 'Yazılım & Mimari' },
-      { id: 'upcoming', label: 'Gelecek Vizyonu' }
-    ],
+    subtitle: 'Seçilmiş çalışmalar ve ödüllü topluluk projeleri.',
+    categories: [],
     items: [
       {
         id: 'online-speaking-cafe',
@@ -142,46 +137,12 @@ export const PORTFOLIO_DATA = {
         linkLabel: 'eTwinning Sayfasını Aç'
       },
       {
-        id: 'simurg-layered-portfolio',
+        id: 'upcoming-placeholder',
         numeral: 'II',
-        title: 'Simurg Katmanlı Portfolyo v2',
-        category: 'software',
-        categoryLabel: 'Web Mimarisi · Node.js & Tailwind CSS',
-        badge: 'Canlı Mimari',
-        featured: true,
+        isPlaceholder: true,
+        title: 'Gelecek Projeler',
         summary:
-          'Gotik gece estetiğini yüksek okunabilirlik ve modern UX prensipleriyle dengeleyen, Node.js ve Tailwind CSS tabanlı çok katmanlı web uygulaması.',
-        description:
-          'Tek dosyalık statik yapıdan; Konfigürasyon, Veri, Servis, Durum Yönetimi (State), Sunum (UI Bileşenleri) ve Node.js API katmanlarından oluşan modüler bir mimariye dönüştürüldü. Kullanıcı kontrollü atmosfer motoru (sis ve yarasa animasyonları), proje filtreleme ve canlı iletişim servisi içerir.',
-        achievements: [
-          '5 ayrı katmandan oluşan temiz, sürdürülebilir ve genişletilebilir kod mimarisi',
-          'Tailwind CSS ile karanlık temada WCAG kontrast ve tipografik hiyerarşi dengesi',
-          'Node.js API katmanı (/api/health, /api/contact) ve Vite HMR geliştirme ortamı'
-        ],
-        tags: ['Node.js', 'Tailwind CSS', 'Vite', 'Katmanlı Mimari', 'UI/UX', 'Canvas 2D'],
-        link: '#about',
-        linkLabel: 'Mimariyi İncele'
-      },
-      {
-        id: 'upcoming-projects',
-        numeral: 'III',
-        title: 'Gelecek Mühendislik Projeleri',
-        category: 'upcoming',
-        categoryLabel: 'Ar-Ge · Bilgisayar Mühendisliği',
-        badge: 'Geliştirme Aşamasında',
-        featured: false,
-        isUpcoming: true,
-        summary:
-          'Bilgisayar mühendisliği eğitimim ve topluluk çalışmalarım süresince geliştireceğim yeni yazılım, algoritma ve açık kaynak projeleri burada yer alacak.',
-        description:
-          'Şimdilik burada görülecek daha fazla bir şey yok, ama gelecekte niceleri eklenecek. Yeni web uygulamaları, sistem araçları ve açık kaynak katkıları için hazırlıklar devam ediyor. Mutlu yarınlara!',
-        achievements: [
-          'Full-stack web uygulamaları ve açık kaynak araçlar',
-          'Algoritma, veri yapıları ve gömülü sistem prototipleri'
-        ],
-        tags: ['Yakında', 'Açık Kaynak', 'Bilgisayar Mühendisliği'],
-        link: 'https://github.com/Simurg330',
-        linkLabel: 'GitHub Profilini Takip Et'
+          'Şimdilik burada görülecek daha fazla bir şey yok, ama gelecekte niceleri eklenecek. Mutlu yarınlara!'
       }
     ]
   },
