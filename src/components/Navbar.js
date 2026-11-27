@@ -154,31 +154,13 @@ export function renderNavbar(state) {
           ${navLinks}
         </nav>
 
-        <!-- UX Kontrolleri (Atmosfer Aç/Kapat & Mobil Menü) -->
-        <div class="flex items-center gap-2.5">
-          <button
-            type="button"
-            data-action="toggle-atmosphere"
-            aria-pressed="${state.atmosphereEnabled}"
-            title="Sis ve Yarasa Atmosfer Efektlerini Aç/Kapat (Odak Modu)"
-            class="inline-flex items-center gap-2 px-3 py-1.5 rounded border text-xs transition-all duration-300 ${
-              state.atmosphereEnabled
-                ? 'bg-amethyst/15 border-amethyst/50 text-amethyst-bright'
-                : 'bg-nocturne border-amethyst/20 text-amethyst-muted hover:text-parchment'
-            }"
-          >
-            <span class="text-sm">${state.atmosphereEnabled ? '✦' : '◇'}</span>
-            <span class="hidden sm:inline font-display text-[10px] tracking-[0.16em] uppercase">
-              Atmosfer: ${state.atmosphereEnabled ? 'Açık' : 'Sakin'}
-            </span>
-          </button>
-
-          <!-- Mobil Menü Butonu -->
+        <!-- Mobil Menü Butonu (Sadece Dar Ekranlarda Görünür) -->
+        <div class="lg:hidden flex items-center">
           <button
             type="button"
             data-action="toggle-mobile-menu"
             aria-label="Menüyü Aç/Kapat"
-            class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-amethyst/30 bg-nocturne text-amethyst-light hover:border-amethyst"
+            class="inline-flex items-center justify-center w-9 h-9 rounded border border-amethyst/30 bg-nocturne text-amethyst-light hover:border-amethyst"
           >
             ${
               state.mobileMenuOpen

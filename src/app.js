@@ -238,10 +238,10 @@ export class SimurgApp {
   async init() {
     this.injectTransitionStyles();
 
-    // 1. Atmosferik Canvas Motorunu Başlat
+    // 1. Atmosferik Canvas Motorunu Başlat (Her zaman varsayılan olarak aktif)
     const fogCanvas = document.getElementById('fog');
     const batCanvas = document.getElementById('bats');
-    atmosphereService.init(fogCanvas, batCanvas, appStore.getState().atmosphereEnabled);
+    atmosphereService.init(fogCanvas, batCanvas, true);
 
     // 2. Desktop / Mobile Görünüm Ayrımı Dinleyicisi
     window.addEventListener(
@@ -258,7 +258,6 @@ export class SimurgApp {
 
     // 3. Store Aboneliği ve İlk Render
     appStore.subscribe((state) => {
-      atmosphereService.setEnabled(state.atmosphereEnabled);
       this.render(state);
     });
 
@@ -412,18 +411,8 @@ export class SimurgApp {
 
       const action = actionEl.dataset.action;
 
-      if (action === 'toggle-atmosphere') {
-        const next = !appStore.getState().atmosphereEnabled;
-        appStore.setState({ atmosphereEnabled: next });
-        appStore.showToast(
-          next
-            ? 'Gotik atmosfer efektleri (sis ve yarasalar) etkinleştirildi.'
-            : 'Sakin okuma modu: Atmosfer animasyonları duraklatıldı.'
-        );
-      } else if (action === 'toggle-mobile-menu') {
+      if (action === 'toggle-mobile-menu') {
         appStore.setState((s) => ({ mobileMenuOpen: !s.mobileMenuOpen }));
-      } else if (action === 'open-architecture') {
-        appStore.setState({ architectureModalOpen: true, mobileMenuOpen: false });
       } else if (action === 'close-modal' || action === 'backdrop-close') {
         appStore.setState({ selectedProject: null, architectureModalOpen: false });
       } else if (action === 'copy-email') {
