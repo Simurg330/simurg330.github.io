@@ -1,5 +1,85 @@
 import { THEME_CONFIG } from '../config/theme.config.js';
 
+function renderSideStepNav(state) {
+  const navItems = THEME_CONFIG.navigation;
+  const currentIndex = Math.max(
+    0,
+    navItems.findIndex((item) => item.id === state.activeSection)
+  );
+  const prevItem = currentIndex > 0 ? navItems[currentIndex - 1] : null;
+  const nextItem = currentIndex < navItems.length - 1 ? navItems[currentIndex + 1] : null;
+
+  const starsHtml = navItems
+    .map((item, idx) => {
+      const isActive = idx === currentIndex;
+      return `
+        <button
+          type="button"
+          data-nav-link="${item.id}"
+          data-side-dot="${item.id}"
+          aria-label="${item.label}"
+          class="side-nav-star ${isActive ? 'side-nav-star-active' : ''}"
+        >
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M12 1.5 C13.1 8.4, 15.6 10.9, 22.5 12 C15.6 13.1, 13.1 15.6, 12 22.5 C10.9 15.6, 8.4 13.1, 1.5 12 C8.4 10.9, 10.9 8.4, 12 1.5 Z"
+            />
+          </svg>
+        </button>
+      `;
+    })
+    .join('');
+
+  return `
+    <!-- Sağ Kenar Göksel (Hilal & Yıldız) Görünüm Navigasyonu (Kutusuz & Çerçevesiz - Desktop Only) -->
+    <aside
+      id="side-view-controller"
+      class="side-view-nav"
+      aria-label="Görünümler Arası Göksel Geçiş Kontrolü"
+    >
+      <!-- Önceki Görünüm (Yukarı Bakan İnce Hilal) -->
+      <button
+        type="button"
+        id="side-nav-prev"
+        data-step-dir="prev"
+        ${prevItem ? `data-nav-link="${prevItem.id}"` : 'disabled aria-disabled="true"'}
+        aria-label="${prevItem ? prevItem.label : 'İlk görünüm'}"
+        class="side-nav-crescent ${!prevItem ? 'side-nav-crescent-hidden' : ''}"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M3.5 7.5 C6.5 15.8, 17.5 15.8, 20.5 7.5 C17.8 19.8, 6.2 19.8, 3.5 7.5 Z"
+          />
+        </svg>
+      </button>
+
+      <!-- 4 Köşeli Yıldız Işıltısı Sayfa Göstergeleri -->
+      <div class="side-nav-stars">
+        ${starsHtml}
+      </div>
+
+      <!-- Sonraki Görünüm (Aşağı Bakan İnce Hilal) -->
+      <button
+        type="button"
+        id="side-nav-next"
+        data-step-dir="next"
+        ${nextItem ? `data-nav-link="${nextItem.id}"` : 'disabled aria-disabled="true"'}
+        aria-label="${nextItem ? nextItem.label : 'Son görünüm'}"
+        class="side-nav-crescent ${!nextItem ? 'side-nav-crescent-hidden' : ''}"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M3.5 16.5 C6.5 8.2, 17.5 8.2, 20.5 16.5 C17.8 4.2, 6.2 4.2, 3.5 16.5 Z"
+          />
+        </svg>
+      </button>
+    </aside>
+  `;
+}
+
 /**
  * @layer Presentation Layer - Navbar (Üst Navigasyon ve UX Kontrol Katmanı)
  */
@@ -145,5 +225,6 @@ export function renderNavbar(state) {
           : ''
       }
     </header>
+    ${renderSideStepNav(state)}
   `;
 }
