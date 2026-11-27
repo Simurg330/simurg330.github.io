@@ -16,7 +16,7 @@ export const PORTFOLIO_DATA = {
     numeral: 'I',
     title: 'Hakkımda',
     subtitle: 'Merakla başlayan, mühendislik disipliniyle büyüyen bir yolculuk.',
-    avatar: '/profil.jpg',
+    avatar: './profil.jpg',
     avatarAlt: 'Simurg - İrem Naz Aytar',
     paragraphs: [
       'Ben Simurg (İrem Naz Aytar). Çocukluğumdan beri bilgisayar ve kodlamayla ilgileniyorum. Kablolarla ve cıvatalarla oynamaktan Arduino kurslarına, oradan da Bilgisayar Mühendisliği bölümüne uzanan heyecan verici bir serüvenin içindeyim.',

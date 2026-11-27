@@ -1,4 +1,3 @@
-import './styles/main.css';
 import { SimurgApp } from './app.js';
 
 document.addEventListener('DOMContentLoaded', () => {
