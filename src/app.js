@@ -104,6 +104,8 @@ export class SimurgApp {
 
   renderActiveDesktopView(state) {
     switch (state.activeSection) {
+      case 'about':
+        return renderAboutSection(state);
       case 'skills':
         return renderSkillsView(state);
       case 'projects':
@@ -116,10 +118,7 @@ export class SimurgApp {
         return renderContact(state);
       case 'home':
       default:
-        return `
-          ${renderHero(state)}
-          ${renderAboutSection(state)}
-        `;
+        return renderHero(state);
     }
   }
 

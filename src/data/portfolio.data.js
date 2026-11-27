@@ -82,7 +82,7 @@ export const PORTFOLIO_DATA = {
   },
 
   projects: {
-    numeral: 'II',
+    numeral: 'III',
     title: 'Projeler',
     subtitle: 'Seçilmiş çalışmalar ve ödüllü topluluk projeleri.',
     categories: [],
@@ -120,7 +120,7 @@ export const PORTFOLIO_DATA = {
   },
 
   writing: {
-    numeral: 'III',
+    numeral: 'IV',
     title: 'Yazılar & Düşünceler',
     subtitle: 'Teknoloji, yazılım yolculuğum ve öğrendiklerim üzerine Medium notlarım.',
     profileUrl: 'https://medium.com/@iremnaytar5115',
@@ -136,7 +136,7 @@ export const PORTFOLIO_DATA = {
   },
 
   journey: {
-    numeral: 'IV',
+    numeral: 'V',
     title: 'Deneyim & Eğitim',
     subtitle: 'Akademik temel ve teknoloji topluluklarındaki aktif sorumluluklarım.',
     experience: [
@@ -166,7 +166,7 @@ export const PORTFOLIO_DATA = {
   },
 
   contact: {
-    numeral: 'V',
+    numeral: 'VI',
     title: 'İletişim',
     subtitle: 'Birlikte üretmek, projeler üzerine konuşmak veya tanışmak için bana ulaşabilirsiniz.',
     email: 'iremnaytar5115@gmail.com',

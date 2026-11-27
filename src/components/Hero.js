@@ -60,7 +60,7 @@ export function renderHero() {
         </div>
 
         <!-- Hızlı Erişim Etiketleri -->
-        <div class="mt-12 grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-amethyst/15 text-center">
+        <div class="mt-10 grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-amethyst/15 text-center">
           <div>
             <span class="block font-display text-xs text-amethyst-light tracking-widest uppercase">Mimari</span>
             <span class="text-xs text-amethyst-muted">Katmanlı Yapı & Tailwind</span>
@@ -74,15 +74,20 @@ export function renderHero() {
             <span class="text-xs text-amethyst-muted">National Quality Label</span>
           </div>
         </div>
-      </div>
 
-      <!-- Kaydırma İpucu -->
-      <a
-        href="#about"
-        class="absolute bottom-6 font-display text-[11px] text-amethyst tracking-[0.3em] uppercase animate-float-slow hover:text-amethyst-bright transition-colors"
-      >
-        Keşfet ▾
-      </a>
+        <!-- Yükseltilmiş Gotik "Keşfet" CTA Butonu (Hakkımda Görünümüne Doğrudan Geçiş) -->
+        <div class="mt-10">
+          <a
+            href="#about"
+            data-nav-link="about"
+            class="group inline-flex items-center justify-center gap-3.5 px-10 py-4 rounded-sm bg-gradient-to-r from-sanctum/95 via-amethyst/25 to-sanctum/95 hover:from-amethyst/25 hover:via-amethyst/40 hover:to-amethyst/25 border border-amethyst hover:border-amethyst-bright text-amethyst-bright font-display text-sm sm:text-base tracking-[0.28em] uppercase shadow-glow hover:shadow-glow-lg transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.99]"
+          >
+            <span class="text-amethyst-light group-hover:rotate-45 transition-transform duration-300">✦</span>
+            <span>Keşfet</span>
+            <span class="text-amethyst-light group-hover:translate-x-1 transition-transform duration-300">→</span>
+          </a>
+        </div>
+      </div>
     </section>
   `;
 }

@@ -44,12 +44,12 @@ export function renderAboutSection() {
     .join('');
 
   return `
-    <section id="about" class="py-20 px-5 sm:px-8 max-w-6xl mx-auto border-t border-amethyst/15">
+    <section id="about" class="pt-28 pb-24 px-5 sm:px-8 max-w-6xl mx-auto min-h-[calc(100vh-140px)] flex flex-col justify-center">
       <!-- Bölüm Başlığı -->
       <div class="mb-12">
         <div class="flex items-center gap-4">
           <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-            ✦
+            ${about.numeral}
           </span>
           <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
             ${about.title}
@@ -147,7 +147,7 @@ export function renderSkillsView(state) {
         <div class="flex-1">
           <div class="flex items-center gap-4">
             <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-              I
+              II
             </span>
             <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
               Yetkinlik & Teknoloji Matrisi

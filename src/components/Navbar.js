@@ -83,7 +83,7 @@ export function renderNavbar(state) {
         </div>
 
         <!-- Masaüstü Menü -->
-        <nav class="hidden lg:flex items-center gap-7" aria-label="Ana Navigasyon">
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Ana Navigasyon">
           ${navLinks}
         </nav>
 

@@ -11,11 +11,12 @@ export const THEME_CONFIG = {
   },
   navigation: [
     { id: 'home', label: 'Başlangıç', numeral: '0' },
-    { id: 'skills', label: 'Yetkinlikler', numeral: 'I' },
-    { id: 'projects', label: 'Projeler', numeral: 'II' },
-    { id: 'writing', label: 'Yazılar', numeral: 'III' },
-    { id: 'journey', label: 'Deneyim & Eğitim', numeral: 'IV' },
-    { id: 'contact', label: 'İletişim', numeral: 'V' }
+    { id: 'about', label: 'Hakkımda', numeral: 'I' },
+    { id: 'skills', label: 'Yetkinlikler', numeral: 'II' },
+    { id: 'projects', label: 'Projeler', numeral: 'III' },
+    { id: 'writing', label: 'Yazılar', numeral: 'IV' },
+    { id: 'journey', label: 'Deneyim & Eğitim', numeral: 'V' },
+    { id: 'contact', label: 'İletişim', numeral: 'VI' }
   ],
   atmosphere: {
     defaultEnabled: true,

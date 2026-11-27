@@ -134,8 +134,8 @@
       animation: batWingFlapRight var(--bat-flap, 0.5s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-CtpKAh8y.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B0WKiYbs.css">
+  <script type="module" crossorigin src="./assets/index-NrIICv3h.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CTGRLQyp.css">
 </head>
 <body class="bg-obsidian text-parchment min-h-screen relative selection:bg-amethyst/30 selection:text-amethyst-bright">
   <!-- Sabit Atmosferik Arka Plan Katmanları -->
@@ -183,7 +183,7 @@
         </div>
 
         <!-- Masaüstü Menü -->
-        <nav class="hidden lg:flex items-center gap-7" aria-label="Ana Navigasyon">
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Ana Navigasyon">
           
         <a
           href="#home"
@@ -195,11 +195,20 @@
         </a>
       
         <a
+          href="#about"
+          data-nav-link="about"
+          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+        >
+          <span class="text-amethyst/70 mr-1 text-[10px]">I.</span>Hakkımda
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
+        </a>
+      
+        <a
           href="#skills"
           data-nav-link="skills"
           class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
         >
-          <span class="text-amethyst/70 mr-1 text-[10px]">I.</span>Yetkinlikler
+          <span class="text-amethyst/70 mr-1 text-[10px]">II.</span>Yetkinlikler
           <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
         </a>
       
@@ -208,7 +217,7 @@
           data-nav-link="projects"
           class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
         >
-          <span class="text-amethyst/70 mr-1 text-[10px]">II.</span>Projeler
+          <span class="text-amethyst/70 mr-1 text-[10px]">III.</span>Projeler
           <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
         </a>
       
@@ -217,7 +226,7 @@
           data-nav-link="writing"
           class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
         >
-          <span class="text-amethyst/70 mr-1 text-[10px]">III.</span>Yazılar
+          <span class="text-amethyst/70 mr-1 text-[10px]">IV.</span>Yazılar
           <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
         </a>
       
@@ -226,7 +235,7 @@
           data-nav-link="journey"
           class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
         >
-          <span class="text-amethyst/70 mr-1 text-[10px]">IV.</span>Deneyim & Eğitim
+          <span class="text-amethyst/70 mr-1 text-[10px]">V.</span>Deneyim & Eğitim
           <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
         </a>
       
@@ -235,7 +244,7 @@
           data-nav-link="contact"
           class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
         >
-          <span class="text-amethyst/70 mr-1 text-[10px]">V.</span>İletişim
+          <span class="text-amethyst/70 mr-1 text-[10px]">VI.</span>İletişim
           <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
         </a>
       
@@ -329,7 +338,7 @@
         </div>
 
         <!-- Hızlı Erişim Etiketleri -->
-        <div class="mt-12 grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-amethyst/15 text-center">
+        <div class="mt-10 grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-amethyst/15 text-center">
           <div>
             <span class="block font-display text-xs text-amethyst-light tracking-widest uppercase">Mimari</span>
             <span class="text-xs text-amethyst-muted">Katmanlı Yapı & Tailwind</span>
@@ -343,24 +352,31 @@
             <span class="text-xs text-amethyst-muted">National Quality Label</span>
           </div>
         </div>
-      </div>
 
-      <!-- Kaydırma İpucu -->
-      <a
-        href="#about"
-        class="absolute bottom-6 font-display text-[11px] text-amethyst tracking-[0.3em] uppercase animate-float-slow hover:text-amethyst-bright transition-colors"
-      >
-        Keşfet ▾
-      </a>
+        <!-- Yükseltilmiş Gotik "Keşfet" CTA Butonu (Hakkımda Görünümüne Doğrudan Geçiş) -->
+        <div class="mt-10">
+          <a
+            href="#about"
+            data-nav-link="about"
+            class="group inline-flex items-center justify-center gap-3.5 px-10 py-4 rounded-sm bg-gradient-to-r from-sanctum/95 via-amethyst/25 to-sanctum/95 hover:from-amethyst/25 hover:via-amethyst/40 hover:to-amethyst/25 border border-amethyst hover:border-amethyst-bright text-amethyst-bright font-display text-sm sm:text-base tracking-[0.28em] uppercase shadow-glow hover:shadow-glow-lg transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.99]"
+          >
+            <span class="text-amethyst-light group-hover:rotate-45 transition-transform duration-300">✦</span>
+            <span>Keşfet</span>
+            <span class="text-amethyst-light group-hover:translate-x-1 transition-transform duration-300">→</span>
+          </a>
+        </div>
+      </div>
     </section>
   
+        </div>
+        <div data-view-panel="about" class="hidden">
           
-    <section id="about" class="py-20 px-5 sm:px-8 max-w-6xl mx-auto border-t border-amethyst/15">
+    <section id="about" class="pt-28 pb-24 px-5 sm:px-8 max-w-6xl mx-auto min-h-[calc(100vh-140px)] flex flex-col justify-center">
       <!-- Bölüm Başlığı -->
       <div class="mb-12">
         <div class="flex items-center gap-4">
           <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-            ✦
+            I
           </span>
           <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
             Hakkımda
@@ -474,7 +490,7 @@
         <div class="flex-1">
           <div class="flex items-center gap-4">
             <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-              I
+              II
             </span>
             <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
               Yetkinlik & Teknoloji Matrisi
@@ -589,7 +605,7 @@
         <div class="flex-1">
           <div class="flex items-center gap-4">
             <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-              II
+              III
             </span>
             <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
               Projeler
@@ -745,7 +761,7 @@
       <div class="mb-10">
         <div class="flex items-center gap-4">
           <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-            III
+            IV
           </span>
           <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
             Yazılar & Düşünceler
@@ -823,7 +839,7 @@
       <div class="mb-12">
         <div class="flex items-center gap-4">
           <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-            IV
+            V
           </span>
           <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
             Deneyim & Eğitim
@@ -924,7 +940,7 @@
       <div class="mb-12">
         <div class="flex items-center gap-4">
           <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-            V
+            VI
           </span>
           <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
             İletişim
