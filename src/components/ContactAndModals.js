@@ -50,7 +50,7 @@ export function renderContact(state) {
     .join('');
 
   return `
-    <section id="contact" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
+    <section id="contact" class="pt-28 pb-24 px-5 sm:px-8 max-w-6xl mx-auto min-h-[calc(100vh-140px)] flex flex-col justify-center">
       <!-- Bölüm Başlığı -->
       <div class="mb-12">
         <div class="flex items-center gap-4">
@@ -276,7 +276,7 @@ export function renderModalsAndFooter(state) {
         </p>
 
         <div class="flex items-center gap-6 pt-2 text-xs font-display tracking-[0.18em] uppercase text-amethyst-light">
-          <a href="#home" class="hover:text-amethyst-bright transition-colors">Yukarı Çık ↑</a>
+          <a href="#home" data-nav-link="home" class="hover:text-amethyst-bright transition-colors">Başlangıç'a Dön ↑</a>
           <button
             type="button"
             data-action="open-architecture"

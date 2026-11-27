@@ -6,24 +6,52 @@ import { THEME_CONFIG } from './config/theme.config.js';
 
 import { renderNavbar } from './components/Navbar.js';
 import { renderHero } from './components/Hero.js';
-import { renderAbout } from './components/About.js';
+import { renderAboutSection, renderSkillsView } from './components/About.js';
 import { renderProjects } from './components/Projects.js';
-import { renderWritingAndJourney } from './components/WritingAndJourney.js';
+import { renderWritingView, renderJourneyView } from './components/WritingAndJourney.js';
 import { renderContact, renderModalsAndFooter } from './components/ContactAndModals.js';
 import { renderMobileLayout } from './mobile/MobileView.js';
 
 /**
  * @layer Application Orchestrator Layer (Uygulama Koordinasyon Katmanı)
- * Durum (State), Servisler ve Sunum (Desktop / Mobile UI) katmanlarını birbirine bağlar.
+ * Masaüstünde (Desktop) çoklu görünüm (Multi-View Tabbed SPA) ve yumuşak fade-in geçişlerini yönetir.
+ * Mobil görünüm (src/mobile/*) izole olarak korunur.
  */
 export class SimurgApp {
   constructor(mountEl) {
     this.mountEl = mountEl;
     this.lastRenderSignature = '';
+    this.lastRenderedView = '';
     this.isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 768;
   }
 
+  injectTransitionStyles() {
+    if (typeof document === 'undefined') return;
+    if (document.getElementById('simurg-view-transitions')) return;
+    const styleEl = document.createElement('style');
+    styleEl.id = 'simurg-view-transitions';
+    styleEl.textContent = `
+      @keyframes simurgViewFadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .view-fade-enter {
+        animation: simurgViewFadeIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        will-change: opacity, transform;
+      }
+    `;
+    document.head.appendChild(styleEl);
+  }
+
   async init() {
+    this.injectTransitionStyles();
+
     // 1. Atmosferik Canvas Motorunu Başlat
     const fogCanvas = document.getElementById('fog');
     const batCanvas = document.getElementById('bats');
@@ -74,6 +102,27 @@ export class SimurgApp {
     });
   }
 
+  renderActiveDesktopView(state) {
+    switch (state.activeSection) {
+      case 'skills':
+        return renderSkillsView(state);
+      case 'projects':
+        return renderProjects(state);
+      case 'writing':
+        return renderWritingView(state);
+      case 'journey':
+        return renderJourneyView(state);
+      case 'contact':
+        return renderContact(state);
+      case 'home':
+      default:
+        return `
+          ${renderHero(state)}
+          ${renderAboutSection(state)}
+        `;
+    }
+  }
+
   render(state) {
     const progressBar = document.getElementById('scroll-progress-bar');
     if (progressBar) {
@@ -89,21 +138,68 @@ export class SimurgApp {
       return;
     }
 
+    const viewChanged = this.lastRenderedView !== state.activeSection;
+    this.lastRenderedView = state.activeSection;
+
     this.mountEl.innerHTML = `
       ${renderNavbar(state)}
-      <main class="relative z-10" data-viewport="desktop">
-        ${renderHero(state)}
-        ${renderAbout(state)}
-        ${renderProjects(state)}
-        ${renderWritingAndJourney(state)}
-        ${renderContact(state)}
+      <main class="relative z-10 min-h-[calc(100vh-80px)]" data-viewport="desktop">
+        <div
+          id="desktop-view-stage"
+          data-active-view="${state.activeSection}"
+          class="${viewChanged ? 'view-fade-enter' : ''}"
+          style="${
+            viewChanged
+              ? 'animation: simurgViewFadeIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;'
+              : ''
+          }"
+        >
+          ${this.renderActiveDesktopView(state)}
+        </div>
       </main>
       ${renderModalsAndFooter(state)}
     `;
   }
 
+  switchView(targetView) {
+    const validViews = new Set(THEME_CONFIG.navigation.map((n) => n.id));
+    const resolvedView = validViews.has(targetView) ? targetView : 'home';
+
+    // Görünüm zaten aktifse bile animasyonu yeniden tetikle ve en üste çık
+    this.lastRenderedView = '';
+    this.lastRenderSignature = '';
+    appStore.setState({
+      activeSection: resolvedView,
+      mobileMenuOpen: false,
+      scrollProgress: 0
+    });
+
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
   bindEvents() {
     this.mountEl.addEventListener('click', async (e) => {
+      // Masaüstü ve Çekmece Görünüm Sekmesi Geçişleri (SPA Tab Switching)
+      const navLink = e.target.closest('[data-nav-link]');
+      if (navLink && !this.isMobileViewport) {
+        e.preventDefault();
+        const targetView = navLink.dataset.navLink;
+        this.switchView(targetView);
+        return;
+      }
+
+      const mobileNavLink = e.target.closest('[data-mobile-nav]');
+      if (mobileNavLink) {
+        if (!this.isMobileViewport) {
+          e.preventDefault();
+          const targetView = mobileNavLink.dataset.mobileNav;
+          this.switchView(targetView);
+        } else {
+          appStore.setState({ mobileMenuOpen: false });
+        }
+        return;
+      }
+
       const skillBtn = e.target.closest('[data-skill-filter]');
       if (skillBtn) {
         appStore.setState({ skillCategory: skillBtn.dataset.skillFilter });
@@ -123,12 +219,6 @@ export class SimurgApp {
         if (found && !found.isPlaceholder) {
           appStore.setState({ selectedProject: found });
         }
-        return;
-      }
-
-      const mobileNavLink = e.target.closest('[data-mobile-nav]');
-      if (mobileNavLink) {
-        appStore.setState({ mobileMenuOpen: false });
         return;
       }
 
@@ -173,45 +263,6 @@ export class SimurgApp {
         }
       }
     });
-
-    this.mountEl.addEventListener('submit', async (e) => {
-      if (e.target.id !== 'contact-form') return;
-      e.preventDefault();
-
-      const form = e.target;
-      const formData = new FormData(form);
-      const payload = {
-        name: formData.get('name'),
-        email: formData.get('email'),
-        subject: formData.get('subject'),
-        message: formData.get('message')
-      };
-
-      appStore.setState({
-        contactForm: { submitting: true, status: null, message: '' }
-      });
-
-      try {
-        const res = await ApiService.sendContactMessage(payload);
-        form.reset();
-        appStore.setState({
-          contactForm: {
-            submitting: false,
-            status: 'success',
-            message: res.message || 'Mesajınız başarıyla iletildi!'
-          }
-        });
-        appStore.showToast('Mesajınız başarıyla iletildi!');
-      } catch (err) {
-        appStore.setState({
-          contactForm: {
-            submitting: false,
-            status: 'error',
-            message: err.message || 'Gönderim sırasında hata oluştu.'
-          }
-        });
-      }
-    });
   }
 
   bindScrollTelemetry() {
@@ -227,6 +278,17 @@ export class SimurgApp {
         moon.style.transform = `translateY(${window.scrollY * THEME_CONFIG.atmosphere.parallaxFactor}px)`;
       }
 
+      const progressBar = document.getElementById('scroll-progress-bar');
+      if (progressBar) {
+        progressBar.style.width = `${progress}%`;
+      }
+
+      // Masaüstünde sekmeli görünüm (Multi-View) aktif olduğu için scroll-spy yalnızca mobilde çalışır
+      if (!this.isMobileViewport) {
+        appStore.state.scrollProgress = progress;
+        return;
+      }
+
       let currentSection = appStore.getState().activeSection;
       const triggerLine = window.innerHeight * 0.38;
 
@@ -238,11 +300,6 @@ export class SimurgApp {
           currentSection = id;
           break;
         }
-      }
-
-      const progressBar = document.getElementById('scroll-progress-bar');
-      if (progressBar) {
-        progressBar.style.width = `${progress}%`;
       }
 
       if (currentSection !== appStore.getState().activeSection) {

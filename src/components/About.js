@@ -1,15 +1,12 @@
 import { PORTFOLIO_DATA } from '../data/portfolio.data.js';
 
 /**
- * @layer Presentation Layer - About & Skills Section (Hakkımda ve Yetkinlik Matrisi Katmanı)
+ * @layer Presentation Layer - Desktop About & Skills Views
+ * - renderAboutSection: Başlangıç (Home) görünümünde Hero'nun hemen altında yer alan Hakkımda (Biyografi, Portre & İstatistikler) bölümü.
+ * - renderSkillsView: Üst menüden "Yetkinlikler" seçildiğinde bağımsız sayfa görünümü olarak açılan Yetkinlik & Teknoloji Matrisi.
  */
-export function renderAbout(state) {
-  const { about, skills } = PORTFOLIO_DATA;
-
-  const filteredSkills =
-    state.skillCategory === 'all'
-      ? skills.items
-      : skills.items.filter((item) => item.category === state.skillCategory);
+export function renderAboutSection() {
+  const { about } = PORTFOLIO_DATA;
 
   const paragraphsHtml = about.paragraphs
     .map(
@@ -46,44 +43,13 @@ export function renderAbout(state) {
     )
     .join('');
 
-  const filterButtonsHtml = skills.categories
-    .map((cat) => {
-      const active = state.skillCategory === cat.id;
-      return `
-        <button
-          type="button"
-          data-skill-filter="${cat.id}"
-          class="filter-pill ${active ? 'filter-pill-active' : 'filter-pill-idle'}"
-        >
-          ${cat.label}
-        </button>
-      `;
-    })
-    .join('');
-
-  const skillsGridHtml = filteredSkills
-    .map(
-      (sk) => `
-      <div class="gothic-card p-5 flex items-center justify-between gap-3">
-        <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
-          <span class="text-amethyst text-xs">◆</span>
-          <span>${sk.name}</span>
-        </h4>
-        <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
-          ${sk.tag}
-        </span>
-      </div>
-    `
-    )
-    .join('');
-
   return `
-    <section id="about" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
+    <section id="about" class="py-20 px-5 sm:px-8 max-w-6xl mx-auto border-t border-amethyst/15">
       <!-- Bölüm Başlığı -->
-      <div class="rv in mb-12">
+      <div class="mb-12">
         <div class="flex items-center gap-4">
           <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-            ${about.numeral}
+            ✦
           </span>
           <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
             ${about.title}
@@ -96,7 +62,7 @@ export function renderAbout(state) {
       </div>
 
       <!-- Biyografi & Portre Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <!-- Portre Çerçevesi -->
         <div class="lg:col-span-4 flex flex-col items-center">
           <div class="portrait-frame relative w-60 h-80 sm:w-64 sm:h-84 border border-amethyst bg-gradient-to-b from-sanctum to-obsidian overflow-hidden shadow-glow group">
@@ -132,27 +98,82 @@ export function renderAbout(state) {
           </div>
         </div>
       </div>
+    </section>
+  `;
+}
 
-      <!-- Yetkinlikler & Beceriler Matrisi (İlerleme Çubuksuz, Sade & Orantılı Düzen) -->
-      <div class="mt-16 pt-10 border-t border-amethyst/15">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <div>
-            <h3 class="font-display text-lg tracking-[0.15em] uppercase text-amethyst-bright">
+export function renderSkillsView(state) {
+  const { skills } = PORTFOLIO_DATA;
+
+  const filteredSkills =
+    state.skillCategory === 'all'
+      ? skills.items
+      : skills.items.filter((item) => item.category === state.skillCategory);
+
+  const filterButtonsHtml = skills.categories
+    .map((cat) => {
+      const active = state.skillCategory === cat.id;
+      return `
+        <button
+          type="button"
+          data-skill-filter="${cat.id}"
+          class="filter-pill ${active ? 'filter-pill-active' : 'filter-pill-idle'}"
+        >
+          ${cat.label}
+        </button>
+      `;
+    })
+    .join('');
+
+  const skillsGridHtml = filteredSkills
+    .map(
+      (sk) => `
+      <div class="gothic-card p-5 flex items-center justify-between gap-3">
+        <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
+          <span class="text-amethyst text-xs">◆</span>
+          <span>${sk.name}</span>
+        </h4>
+        <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
+          ${sk.tag}
+        </span>
+      </div>
+    `
+    )
+    .join('');
+
+  return `
+    <section id="skills" class="pt-28 pb-24 px-5 sm:px-8 max-w-6xl mx-auto min-h-[calc(100vh-140px)] flex flex-col justify-center">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="flex-1">
+          <div class="flex items-center gap-4">
+            <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
+              I
+            </span>
+            <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
               Yetkinlik & Teknoloji Matrisi
-            </h3>
-            <p class="font-sans text-xs sm:text-sm text-amethyst-muted mt-1">
-              Sosyal liderlik becerileri ile mühendislik odağının dengeli birleşimi.
-            </p>
+            </h2>
+            <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
           </div>
-          <div class="flex flex-wrap gap-2">
-            ${filterButtonsHtml}
-          </div>
+          <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
+            Sosyal liderlik becerileri ile mühendislik odağının dengeli birleşimi.
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          ${skillsGridHtml}
+        <div class="flex flex-wrap gap-2">
+          ${filterButtonsHtml}
         </div>
       </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        ${skillsGridHtml}
+      </div>
     </section>
+  `;
+}
+
+export function renderAbout(state) {
+  return `
+    ${renderAboutSection(state)}
+    ${renderSkillsView(state)}
   `;
 }

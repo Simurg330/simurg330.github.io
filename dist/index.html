@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Simurg (İrem Naz Aytar) - Yazılım Geliştirici & Bilgisayar Mühendisliği Öğrencisi. Gotik estetik ve modern web mimarisiyle geliştirilmiş portfolyo." />
+  <meta name="description" content="Simurg (İrem Naz Aytar) - Yazılım Geliştirici & Bilgisayar Mühendisliği Öğrencisi. Katmanlı mimari, Tailwind CSS ve Node.js ile geliştirilmiş portfolyo." />
   <title>Simurg | Yazılım Geliştirici — İrem Naz Aytar</title>
 
   <!-- Google Fonts -->
@@ -15,8 +15,26 @@
   />
 
   <!-- Derlenmiş Tailwind & Gotik Tema Stil Katmanı (Relative Path) -->
-  <script type="module" crossorigin src="./assets/index-ZJ7bgZpt.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BDhmdgla.css">
+
+  <!-- Sekmeli Görünüm Geçiş (Fade-in + Subtle Upward Slide) Animasyonu -->
+  <style id="simurg-view-transitions">
+    @keyframes simurgViewFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .view-fade-enter {
+      animation: simurgViewFadeIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: opacity, transform;
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/index-CitaWaw4.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CSwAu5L2.css">
 </head>
 <body class="bg-obsidian text-parchment min-h-screen relative selection:bg-amethyst/30 selection:text-amethyst-bright">
   <!-- Sabit Atmosferik Arka Plan Katmanları -->
@@ -25,8 +43,9 @@
   <canvas id="bats" class="fixed inset-0 z-[2] pointer-events-none"></canvas>
   <div class="fixed inset-0 z-[3] pointer-events-none vignette-overlay"></div>
 
-  <!-- Uygulama İçeriği -->
+  <!-- Uygulama Sunum Katmanı Bağlantı Noktası -->
   <div id="app" class="relative z-10">
+    
     <!-- Okuma İlerleme Çubuğu -->
     <div class="fixed top-0 left-0 right-0 h-[2.5px] bg-obsidian/50 z-50">
       <div
@@ -39,9 +58,9 @@
     <!-- Üst Navigasyon -->
     <header class="fixed top-0 inset-x-0 z-40 bg-obsidian/85 backdrop-blur-md border-b border-amethyst/20">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-        <!-- Marka -->
+        <!-- Marka & Katman Durumu -->
         <div class="flex items-center gap-3">
-          <a href="#home" class="group flex items-center gap-2.5 focus:outline-none">
+          <a href="#home" data-nav-link="home" class="group flex items-center gap-2.5 focus:outline-none">
             <span class="font-gothic text-3xl text-amethyst-light group-hover:text-amethyst-bright transition-colors">
               Simurg
             </span>
@@ -49,48 +68,89 @@
               İrem Naz Aytar
             </span>
           </a>
+
+          <!-- Katmanlı Mimari & Node.js Durum Rozeti -->
+          <button
+            type="button"
+            data-action="open-architecture"
+            title="Katmanlı Mimari ve Node.js Sistem Durumunu İncele"
+            class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sanctum/90 border border-amethyst/25 hover:border-amethyst/60 text-[11px] text-parchment/85 transition-all"
+          >
+            <span class="w-2 h-2 rounded-full bg-amethyst"></span>
+            <span class="font-sans text-[11px] font-medium">Mimari & Node.js</span>
+          </button>
         </div>
 
         <!-- Masaüstü Menü -->
         <nav class="hidden lg:flex items-center gap-7" aria-label="Ana Navigasyon">
-          <a href="#home" data-nav-link="home" class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-amethyst-bright">
-            <span class="text-amethyst/70 mr-1 text-[10px]">0.</span>Başlangıç
-            <span data-nav-indicator class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-full opacity-100"></span>
-          </a>
-          <a href="#about" data-nav-link="about" class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light">
-            <span class="text-amethyst/70 mr-1 text-[10px]">I.</span>Hakkımda
-            <span data-nav-indicator class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
-          </a>
-          <a href="#projects" data-nav-link="projects" class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light">
-            <span class="text-amethyst/70 mr-1 text-[10px]">II.</span>Projeler
-            <span data-nav-indicator class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
-          </a>
-          <a href="#writing" data-nav-link="writing" class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light">
-            <span class="text-amethyst/70 mr-1 text-[10px]">III.</span>Yazılar
-            <span data-nav-indicator class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
-          </a>
-          <a href="#journey" data-nav-link="journey" class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light">
-            <span class="text-amethyst/70 mr-1 text-[10px]">IV.</span>Deneyim &amp; Eğitim
-            <span data-nav-indicator class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
-          </a>
-          <a href="#contact" data-nav-link="contact" class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light">
-            <span class="text-amethyst/70 mr-1 text-[10px]">V.</span>İletişim
-            <span data-nav-indicator class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
-          </a>
+          
+        <a
+          href="#home"
+          data-nav-link="home"
+          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-amethyst-bright"
+        >
+          <span class="text-amethyst/70 mr-1 text-[10px]">0.</span>Başlangıç
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-full opacity-100"></span>
+        </a>
+      
+        <a
+          href="#skills"
+          data-nav-link="skills"
+          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+        >
+          <span class="text-amethyst/70 mr-1 text-[10px]">I.</span>Yetkinlikler
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
+        </a>
+      
+        <a
+          href="#projects"
+          data-nav-link="projects"
+          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+        >
+          <span class="text-amethyst/70 mr-1 text-[10px]">II.</span>Projeler
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
+        </a>
+      
+        <a
+          href="#writing"
+          data-nav-link="writing"
+          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+        >
+          <span class="text-amethyst/70 mr-1 text-[10px]">III.</span>Yazılar
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
+        </a>
+      
+        <a
+          href="#journey"
+          data-nav-link="journey"
+          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+        >
+          <span class="text-amethyst/70 mr-1 text-[10px]">IV.</span>Deneyim & Eğitim
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
+        </a>
+      
+        <a
+          href="#contact"
+          data-nav-link="contact"
+          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+        >
+          <span class="text-amethyst/70 mr-1 text-[10px]">V.</span>İletişim
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
+        </a>
+      
         </nav>
 
         <!-- UX Kontrolleri (Atmosfer Aç/Kapat & Mobil Menü) -->
         <div class="flex items-center gap-2.5">
           <button
             type="button"
-            id="atmosphere-toggle-btn"
             data-action="toggle-atmosphere"
             aria-pressed="true"
             title="Sis ve Yarasa Atmosfer Efektlerini Aç/Kapat (Odak Modu)"
             class="inline-flex items-center gap-2 px-3 py-1.5 rounded border text-xs transition-all duration-300 bg-amethyst/15 border-amethyst/50 text-amethyst-bright"
           >
-            <span id="atmosphere-icon" class="text-sm">✦</span>
-            <span id="atmosphere-label" class="hidden sm:inline font-display text-[10px] tracking-[0.16em] uppercase">
+            <span class="text-sm">✦</span>
+            <span class="hidden sm:inline font-display text-[10px] tracking-[0.16em] uppercase">
               Atmosfer: Açık
             </span>
           </button>
@@ -102,389 +162,452 @@
             aria-label="Menüyü Aç/Kapat"
             class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-amethyst/30 bg-nocturne text-amethyst-light hover:border-amethyst"
           >
-            <svg id="mobile-menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-            <svg id="mobile-menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
         </div>
       </div>
 
       <!-- Mobil Çekmece Menü -->
-      <div id="mobile-menu" class="hidden lg:hidden bg-obsidian/95 backdrop-blur-xl border-b border-amethyst/30 px-5 pt-3 pb-6 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <a href="#home" data-mobile-nav="home" class="flex items-center justify-between px-4 py-3 rounded border transition-all bg-amethyst/20 border-amethyst/60 text-amethyst-bright">
-            <span class="font-display text-xs tracking-[0.2em] uppercase">Başlangıç</span>
-            <span class="font-gothic text-lg text-amethyst">0</span>
+      
+    </header>
+  
+    <main class="relative z-10 min-h-[calc(100vh-80px)]" data-viewport="desktop">
+      <div id="desktop-view-stage" data-active-view="home" class="view-fade-enter">
+        <div data-view-panel="home">
+          
+    <section
+      id="home"
+      class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 overflow-hidden"
+    >
+      <!-- Paralaks Ay ve Gotik Kemer -->
+      <div id="moon" class="gothic-moon absolute top-[13vh] pointer-events-none"></div>
+      <div class="gothic-arch absolute bottom-0 pointer-events-none"></div>
+
+      <!-- İçerik Katmanı -->
+      <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
+        <!-- Durum Rozeti -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-sanctum/80 border border-amethyst/30 backdrop-blur-md">
+          <span class="w-1.5 h-1.5 rounded-full bg-amethyst-light animate-ping"></span>
+          <span class="text-xs font-sans text-parchment/90 tracking-wide">Selçuk Üniversitesi · Bilgisayar Mühendisliği | HSD Core Team</span>
+        </div>
+
+        <!-- Üst Başlık -->
+        <p class="font-display text-xs sm:text-sm text-amethyst tracking-[0.45em] uppercase mb-2">
+          YAZILIM GELİŞTİRİCİ
+        </p>
+
+        <!-- Ana Gotik Başlık -->
+        <h1
+          class="font-gothic text-7xl sm:text-8xl md:text-9xl text-amethyst-bright leading-none my-2 select-none"
+          style="text-shadow: 0 3px 0 #4a3a68, 0 0 45px rgba(157, 134, 194, 0.35);"
+        >
+          Simurg
+        </h1>
+
+        <!-- Gotik Süsleme -->
+        <div class="flex items-center justify-center gap-4 text-amethyst my-5" aria-hidden="true">
+          <span class="w-20 sm:w-28 h-[1px] bg-gradient-to-r from-transparent to-amethyst"></span>
+          <span class="text-sm tracking-[0.4em]">✦ ❖ ✦</span>
+          <span class="w-20 sm:w-28 h-[1px] bg-gradient-to-l from-transparent to-amethyst"></span>
+        </div>
+
+        <!-- Slogan -->
+        <p class="font-serif italic text-xl sm:text-2xl text-parchment/90 max-w-xl leading-relaxed">
+          “Karanlığın içinden temiz, hızlı ve zarif dijital deneyimler çıkarıyorum.”
+        </p>
+
+        <!-- Aksiyon Butonları -->
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <a href="#projects" data-nav-link="projects" class="gothic-btn-primary">
+            <span>Projelerimi İncele</span>
+            <span aria-hidden="true">→</span>
           </a>
-          <a href="#about" data-mobile-nav="about" class="flex items-center justify-between px-4 py-3 rounded border transition-all bg-nocturne/60 border-amethyst/15 text-parchment/80 hover:border-amethyst/40">
-            <span class="font-display text-xs tracking-[0.2em] uppercase">Hakkımda</span>
-            <span class="font-gothic text-lg text-amethyst">I</span>
+          <a href="#contact" data-nav-link="contact" class="gothic-btn-secondary">
+            <span>İletişime Geç</span>
           </a>
-          <a href="#projects" data-mobile-nav="projects" class="flex items-center justify-between px-4 py-3 rounded border transition-all bg-nocturne/60 border-amethyst/15 text-parchment/80 hover:border-amethyst/40">
-            <span class="font-display text-xs tracking-[0.2em] uppercase">Projeler</span>
-            <span class="font-gothic text-lg text-amethyst">II</span>
-          </a>
-          <a href="#writing" data-mobile-nav="writing" class="flex items-center justify-between px-4 py-3 rounded border transition-all bg-nocturne/60 border-amethyst/15 text-parchment/80 hover:border-amethyst/40">
-            <span class="font-display text-xs tracking-[0.2em] uppercase">Yazılar</span>
-            <span class="font-gothic text-lg text-amethyst">III</span>
-          </a>
-          <a href="#journey" data-mobile-nav="journey" class="flex items-center justify-between px-4 py-3 rounded border transition-all bg-nocturne/60 border-amethyst/15 text-parchment/80 hover:border-amethyst/40">
-            <span class="font-display text-xs tracking-[0.2em] uppercase">Deneyim &amp; Eğitim</span>
-            <span class="font-gothic text-lg text-amethyst">IV</span>
-          </a>
-          <a href="#contact" data-mobile-nav="contact" class="flex items-center justify-between px-4 py-3 rounded border transition-all bg-nocturne/60 border-amethyst/15 text-parchment/80 hover:border-amethyst/40">
-            <span class="font-display text-xs tracking-[0.2em] uppercase">İletişim</span>
-            <span class="font-gothic text-lg text-amethyst">V</span>
-          </a>
+        </div>
+
+        <!-- Hızlı Erişim Etiketleri -->
+        <div class="mt-12 grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-amethyst/15 text-center">
+          <div>
+            <span class="block font-display text-xs text-amethyst-light tracking-widest uppercase">Mimari</span>
+            <span class="text-xs text-amethyst-muted">Katmanlı Yapı & Tailwind</span>
+          </div>
+          <div>
+            <span class="block font-display text-xs text-amethyst-light tracking-widest uppercase">Topluluk</span>
+            <span class="text-xs text-amethyst-muted">HSD Core Team Üyesi</span>
+          </div>
+          <div>
+            <span class="block font-display text-xs text-amethyst-light tracking-widest uppercase">Başarı</span>
+            <span class="text-xs text-amethyst-muted">National Quality Label</span>
+          </div>
         </div>
       </div>
-    </header>
 
-    <main class="relative z-10">
-      <!-- 0. HERO BÖLÜMÜ -->
-      <section
-        id="home"
-        class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 overflow-hidden"
+      <!-- Kaydırma İpucu -->
+      <a
+        href="#about"
+        class="absolute bottom-6 font-display text-[11px] text-amethyst tracking-[0.3em] uppercase animate-float-slow hover:text-amethyst-bright transition-colors"
       >
-        <!-- Paralaks Ay ve Gotik Kemer -->
-        <div id="moon" class="gothic-moon absolute top-[13vh] pointer-events-none"></div>
-        <div class="gothic-arch absolute bottom-0 pointer-events-none"></div>
+        Keşfet ▾
+      </a>
+    </section>
+  
+          
+    <section id="about" class="py-20 px-5 sm:px-8 max-w-6xl mx-auto border-t border-amethyst/15">
+      <!-- Bölüm Başlığı -->
+      <div class="mb-12">
+        <div class="flex items-center gap-4">
+          <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
+            ✦
+          </span>
+          <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
+            Hakkımda
+          </h2>
+          <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
+        </div>
+        <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
+          Merakla başlayan, mühendislik disipliniyle büyüyen bir yolculuk.
+        </p>
+      </div>
 
-        <!-- İçerik Katmanı -->
-        <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
-          <!-- Durum Rozeti -->
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-sanctum/80 border border-amethyst/30 backdrop-blur-md">
-            <span class="w-1.5 h-1.5 rounded-full bg-amethyst-light animate-ping"></span>
-            <span class="text-xs font-sans text-parchment/90 tracking-wide">Selçuk Üniversitesi · Bilgisayar Mühendisliği | HSD Core Team</span>
-          </div>
-
-          <!-- Üst Başlık -->
-          <p class="font-display text-xs sm:text-sm text-amethyst tracking-[0.45em] uppercase mb-2">
-            YAZILIM GELİŞTİRİCİ
-          </p>
-
-          <!-- Ana Gotik Başlık -->
-          <h1
-            class="font-gothic text-7xl sm:text-8xl md:text-9xl text-amethyst-bright leading-none my-2 select-none"
-            style="text-shadow: 0 3px 0 #4a3a68, 0 0 45px rgba(157, 134, 194, 0.35);"
-          >
-            Simurg
-          </h1>
-
-          <!-- Gotik Süsleme -->
-          <div class="flex items-center justify-center gap-4 text-amethyst my-5" aria-hidden="true">
-            <span class="w-20 sm:w-28 h-[1px] bg-gradient-to-r from-transparent to-amethyst"></span>
-            <span class="text-sm tracking-[0.4em]">✦ ❖ ✦</span>
-            <span class="w-20 sm:w-28 h-[1px] bg-gradient-to-l from-transparent to-amethyst"></span>
-          </div>
-
-          <!-- Slogan -->
-          <p class="font-serif italic text-xl sm:text-2xl text-parchment/90 max-w-xl leading-relaxed">
-            “Karanlığın içinden temiz, hızlı ve zarif dijital deneyimler çıkarıyorum.”
-          </p>
-
-          <!-- Aksiyon Butonları -->
-          <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <a href="#projects" class="gothic-btn-primary">
-              <span>Projelerimi İncele</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <a href="#contact" class="gothic-btn-secondary">
-              <span>İletişime Geç</span>
-            </a>
-          </div>
-
-          <!-- Hızlı Erişim Etiketleri -->
-          <div class="mt-12 grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-amethyst/15 text-center">
-            <div>
-              <span class="block font-display text-xs text-amethyst-light tracking-widest uppercase">Odak</span>
-              <span class="text-xs text-amethyst-muted">Modern Web &amp; Yazılım</span>
+      <!-- Biyografi & Portre Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Portre Çerçevesi -->
+        <div class="lg:col-span-4 flex flex-col items-center">
+          <div class="portrait-frame relative w-60 h-80 sm:w-64 sm:h-84 border border-amethyst bg-gradient-to-b from-sanctum to-obsidian overflow-hidden shadow-glow group">
+            <img
+              src="./assets/profil-CALxuNcb.jpg"
+              alt="Simurg - İrem Naz Aytar"
+              class="w-full h-full object-cover object-[47%_30%] saturate-[0.92] contrast-[1.04] group-hover:scale-105 transition-transform duration-700"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <div class="hidden w-full h-full place-items-center font-gothic text-7xl text-amethyst">
+              S
             </div>
-            <div>
-              <span class="block font-display text-xs text-amethyst-light tracking-widest uppercase">Topluluk</span>
-              <span class="text-xs text-amethyst-muted">HSD Core Team Üyesi</span>
-            </div>
-            <div>
-              <span class="block font-display text-xs text-amethyst-light tracking-widest uppercase">Başarı</span>
-              <span class="text-xs text-amethyst-muted">National Quality Label</span>
-            </div>
+          </div>
+          <div class="mt-3 text-center">
+            <span class="font-display text-xs tracking-[0.22em] uppercase text-amethyst-light">
+              Simurg · İrem Naz Aytar
+            </span>
           </div>
         </div>
 
-        <!-- Kaydırma İpucu -->
-        <a
-          href="#about"
-          class="absolute bottom-6 font-display text-[11px] text-amethyst tracking-[0.3em] uppercase animate-float-slow hover:text-amethyst-bright transition-colors"
-        >
-          Keşfet ▾
-        </a>
-      </section>
+        <!-- Hikaye ve Öne Çıkanlar -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="gothic-card p-6 sm:p-8 space-y-4">
+            
+      <p class="text-parchment/90 font-sans text-base sm:text-[17px] leading-relaxed">
+        Ben Simurg (İrem Naz Aytar). Çocukluğumdan beri bilgisayar ve kodlamayla ilgileniyorum. Kablolarla ve cıvatalarla oynamaktan Arduino kurslarına, oradan da Bilgisayar Mühendisliği bölümüne uzanan heyecan verici bir serüvenin içindeyim.
+      </p>
+    
+      <p class="text-parchment/90 font-sans text-base sm:text-[17px] leading-relaxed">
+        Henüz gelişimimin ve kariyerimdeki ilerlemenin başlarındayım; ancak yeni teknolojiler keşfetmeye, topluluklarda sorumluluk almaya ve her gün üzerine koyarak ilerlemeye tutkuyla bağlıyım. Mutlu yarınlara!
+      </p>
+    
+            <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-amethyst/15">
+              
+      <div class="p-3.5 rounded bg-sanctum/70 border border-amethyst/20 flex flex-col justify-between">
+        <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst">Akademik Odak</span>
+        <span class="mt-1 font-sans text-xs sm:text-sm font-medium text-amethyst-bright">Bilgisayar Mühendisliği @ Selçuk Üniversitesi</span>
+      </div>
+    
+      <div class="p-3.5 rounded bg-sanctum/70 border border-amethyst/20 flex flex-col justify-between">
+        <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst">Topluluk Rolü</span>
+        <span class="mt-1 font-sans text-xs sm:text-sm font-medium text-amethyst-bright">Huawei Student Developers — Core Team</span>
+      </div>
+    
+      <div class="p-3.5 rounded bg-sanctum/70 border border-amethyst/20 flex flex-col justify-between">
+        <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst">Tasarım Yaklaşımı</span>
+        <span class="mt-1 font-sans text-xs sm:text-sm font-medium text-amethyst-bright">Gotik Estetik & Modern UI/UX Dengesi</span>
+      </div>
+    
+            </div>
+          </div>
 
-      <!-- I. HAKKIMDA BÖLÜMÜ -->
-      <section id="about" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
-        <div class="rv in mb-12">
+          <!-- İstatistik Kartları -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            
+      <div class="gothic-card p-5 text-center">
+        <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">01+</b>
+        <span class="mt-1 block font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-bright">
+          Ödüllü Proje
+        </span>
+        <span class="mt-1 block font-sans text-xs text-amethyst-muted">National Quality Label</span>
+      </div>
+    
+      <div class="gothic-card p-5 text-center">
+        <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">04+</b>
+        <span class="mt-1 block font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-bright">
+          Temel Yetkinlik
+        </span>
+        <span class="mt-1 block font-sans text-xs text-amethyst-muted">Analitik & Sosyal Beceriler</span>
+      </div>
+    
+      <div class="gothic-card p-5 text-center">
+        <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">06+</b>
+        <span class="mt-1 block font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-bright">
+          Yetkinlik & Odak
+        </span>
+        <span class="mt-1 block font-sans text-xs text-amethyst-muted">Mühendislik & İletişim</span>
+      </div>
+    
+      <div class="gothic-card p-5 text-center">
+        <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">2026</b>
+        <span class="mt-1 block font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-bright">
+          Aktif Yolculuk
+        </span>
+        <span class="mt-1 block font-sans text-xs text-amethyst-muted">Mühendislik & Topluluk</span>
+      </div>
+    
+          </div>
+        </div>
+      </div>
+    </section>
+  
+        </div>
+        <div data-view-panel="skills" class="hidden">
+          
+    <section id="skills" class="pt-28 pb-24 px-5 sm:px-8 max-w-6xl mx-auto min-h-[calc(100vh-140px)] flex flex-col justify-center">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="flex-1">
           <div class="flex items-center gap-4">
             <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
               I
             </span>
             <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
-              Hakkımda
+              Yetkinlik & Teknoloji Matrisi
             </h2>
             <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
           </div>
           <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
-            Merakla başlayan, mühendislik disipliniyle büyüyen bir yolculuk.
+            Sosyal liderlik becerileri ile mühendislik odağının dengeli birleşimi.
           </p>
         </div>
 
-        <!-- Biyografi & Portre Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-12">
-          <!-- Portre Çerçevesi (Relative Path: ./profil.jpg) -->
-          <div class="lg:col-span-4 flex flex-col items-center">
-            <div class="portrait-frame relative w-60 h-80 sm:w-64 sm:h-84 border border-amethyst bg-gradient-to-b from-sanctum to-obsidian overflow-hidden shadow-glow group">
-              <img
-                src="./assets/profil-CALxuNcb.jpg"
-                alt="Simurg - İrem Naz Aytar"
-                class="w-full h-full object-cover object-[47%_30%] saturate-[0.92] contrast-[1.04] group-hover:scale-105 transition-transform duration-700"
-              />
-            </div>
-            <div class="mt-3 text-center">
-              <span class="font-display text-xs tracking-[0.22em] uppercase text-amethyst-light">
-                Simurg · İrem Naz Aytar
-              </span>
-            </div>
-          </div>
-
-          <!-- Hikaye ve Öne Çıkanlar -->
-          <div class="lg:col-span-8 space-y-6">
-            <div class="gothic-card p-6 sm:p-8 space-y-4">
-              <p class="text-parchment/90 font-sans text-base sm:text-[17px] leading-relaxed">
-                Ben Simurg (İrem Naz Aytar). Çocukluğumdan beri bilgisayar ve kodlamayla ilgileniyorum. Kablolarla ve cıvatalarla oynamaktan Arduino kurslarına, oradan da Bilgisayar Mühendisliği bölümüne uzanan heyecan verici bir serüvenin içindeyim.
-              </p>
-              <p class="text-parchment/90 font-sans text-base sm:text-[17px] leading-relaxed">
-                Henüz gelişimimin ve kariyerimdeki ilerlemenin başlarındayım; ancak yeni teknolojiler keşfetmeye, topluluklarda sorumluluk almaya ve her gün üzerine koyarak ilerlemeye tutkuyla bağlıyım. Mutlu yarınlara!
-              </p>
-              <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-amethyst/15">
-                <div class="p-3.5 rounded bg-sanctum/70 border border-amethyst/20 flex flex-col justify-between">
-                  <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst">Akademik Odak</span>
-                  <span class="mt-1 font-sans text-xs sm:text-sm font-medium text-amethyst-bright">Bilgisayar Mühendisliği @ Selçuk Üniversitesi</span>
-                </div>
-                <div class="p-3.5 rounded bg-sanctum/70 border border-amethyst/20 flex flex-col justify-between">
-                  <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst">Topluluk Rolü</span>
-                  <span class="mt-1 font-sans text-xs sm:text-sm font-medium text-amethyst-bright">Huawei Student Developers — Core Team</span>
-                </div>
-                <div class="p-3.5 rounded bg-sanctum/70 border border-amethyst/20 flex flex-col justify-between">
-                  <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst">Tasarım Yaklaşımı</span>
-                  <span class="mt-1 font-sans text-xs sm:text-sm font-medium text-amethyst-bright">Gotik Estetik &amp; Modern UI/UX Dengesi</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- İstatistik Kartları -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div class="gothic-card p-5 text-center">
-                <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">01+</b>
-                <span class="mt-1 block font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-bright">Ödüllü Proje</span>
-                <span class="mt-1 block font-sans text-xs text-amethyst-muted">National Quality Label</span>
-              </div>
-              <div class="gothic-card p-5 text-center">
-                <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">04+</b>
-                <span class="mt-1 block font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-bright">Temel Yetkinlik</span>
-                <span class="mt-1 block font-sans text-xs text-amethyst-muted">Analitik &amp; Sosyal Beceriler</span>
-              </div>
-              <div class="gothic-card p-5 text-center">
-                <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">06+</b>
-                <span class="mt-1 block font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-bright">Yetkinlik &amp; Odak</span>
-                <span class="mt-1 block font-sans text-xs text-amethyst-muted">Mühendislik &amp; İletişim</span>
-              </div>
-              <div class="gothic-card p-5 text-center">
-                <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">2026</b>
-                <span class="mt-1 block font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-bright">Aktif Yolculuk</span>
-                <span class="mt-1 block font-sans text-xs text-amethyst-muted">Mühendislik &amp; Topluluk</span>
-              </div>
-            </div>
-          </div>
+        <div class="flex flex-wrap gap-2">
+          
+        <button
+          type="button"
+          data-skill-filter="all"
+          class="filter-pill filter-pill-active"
+        >
+          Tümü
+        </button>
+      
+        <button
+          type="button"
+          data-skill-filter="core"
+          class="filter-pill filter-pill-idle"
+        >
+          Temel Yetkinlikler
+        </button>
+      
+        <button
+          type="button"
+          data-skill-filter="tech"
+          class="filter-pill filter-pill-idle"
+        >
+          Teknik Odak & Araçlar
+        </button>
+      
         </div>
+      </div>
 
-        <!-- Yetkinlikler & Beceriler Matrisi -->
-        <div class="mt-16 pt-10 border-t border-amethyst/15">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <div>
-              <h3 class="font-display text-lg tracking-[0.15em] uppercase text-amethyst-bright">
-                Yetkinlik &amp; Teknoloji Matrisi
-              </h3>
-              <p class="font-sans text-xs sm:text-sm text-amethyst-muted mt-1">
-                Sosyal liderlik becerileri ile yazılım mühendisliği araçlarının dengeli birleşimi.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" data-skill-filter="all" class="filter-pill filter-pill-active">Tümü</button>
-              <button type="button" data-skill-filter="core" class="filter-pill filter-pill-idle">Temel Yetkinlikler</button>
-              <button type="button" data-skill-filter="tech" class="filter-pill filter-pill-idle">Teknik Odak &amp; Araçlar</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div data-skill-card="core" class="gothic-card p-5 flex items-center justify-between gap-3">
-              <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
-                <span class="text-amethyst text-xs">◆</span>
-                <span>Problem Çözme</span>
-              </h4>
-              <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
-                Analitik Düşünce
-              </span>
-            </div>
-
-            <div data-skill-card="core" class="gothic-card p-5 flex items-center justify-between gap-3">
-              <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
-                <span class="text-amethyst text-xs">◆</span>
-                <span>Liderlik &amp; Organizasyon</span>
-              </h4>
-              <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
-                HSD Core Team
-              </span>
-            </div>
-
-            <div data-skill-card="core" class="gothic-card p-5 flex items-center justify-between gap-3">
-              <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
-                <span class="text-amethyst text-xs">◆</span>
-                <span>Yaratıcı Düşünme</span>
-              </h4>
-              <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
-                UI / UX &amp; Konsept
-              </span>
-            </div>
-
-            <div data-skill-card="core" class="gothic-card p-5 flex items-center justify-between gap-3">
-              <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
-                <span class="text-amethyst text-xs">◆</span>
-                <span>Takım Çalışması</span>
-              </h4>
-              <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
-                Uluslararası İşbirliği
-              </span>
-            </div>
-
-            <div data-skill-card="tech" class="gothic-card p-5 flex items-center justify-between gap-3">
-              <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
-                <span class="text-amethyst text-xs">◆</span>
-                <span>Arduino &amp; Donanım Temelleri</span>
-              </h4>
-              <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
-                Gömülü Sistem Merakı
-              </span>
-            </div>
-
-            <div data-skill-card="tech" class="gothic-card p-5 flex items-center justify-between gap-3">
-              <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
-                <span class="text-amethyst text-xs">◆</span>
-                <span>Teknik Yazarlık &amp; İletişim</span>
-              </h4>
-              <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
-                Medium &amp; İngilizce
-              </span>
-            </div>
-          </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+      <div class="gothic-card p-5 flex items-center justify-between gap-3">
+        <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
+          <span class="text-amethyst text-xs">◆</span>
+          <span>Problem Çözme</span>
+        </h4>
+        <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
+          Analitik Düşünce
+        </span>
+      </div>
+    
+      <div class="gothic-card p-5 flex items-center justify-between gap-3">
+        <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
+          <span class="text-amethyst text-xs">◆</span>
+          <span>Liderlik & Organizasyon</span>
+        </h4>
+        <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
+          HSD Core Team
+        </span>
+      </div>
+    
+      <div class="gothic-card p-5 flex items-center justify-between gap-3">
+        <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
+          <span class="text-amethyst text-xs">◆</span>
+          <span>Yaratıcı Düşünme</span>
+        </h4>
+        <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
+          UI / UX & Konsept
+        </span>
+      </div>
+    
+      <div class="gothic-card p-5 flex items-center justify-between gap-3">
+        <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
+          <span class="text-amethyst text-xs">◆</span>
+          <span>Takım Çalışması</span>
+        </h4>
+        <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
+          Uluslararası İşbirliği
+        </span>
+      </div>
+    
+      <div class="gothic-card p-5 flex items-center justify-between gap-3">
+        <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
+          <span class="text-amethyst text-xs">◆</span>
+          <span>Arduino & Donanım Temelleri</span>
+        </h4>
+        <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
+          Gömülü Sistem Merakı
+        </span>
+      </div>
+    
+      <div class="gothic-card p-5 flex items-center justify-between gap-3">
+        <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
+          <span class="text-amethyst text-xs">◆</span>
+          <span>Teknik Yazarlık & İletişim</span>
+        </h4>
+        <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
+          Medium & İngilizce
+        </span>
+      </div>
+    
+      </div>
+    </section>
+  
         </div>
-      </section>
-
-      <!-- II. PROJELER (FEATURED PROJECTS) BÖLÜMÜ -->
-      <section id="projects" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div class="flex-1">
-            <div class="flex items-center gap-4">
-              <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-                II
-              </span>
-              <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
-                Projeler
-              </h2>
-              <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
-            </div>
-            <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
-              Seçilmiş çalışmalar ve ödüllü topluluk projeleri.
-            </p>
-          </div>
-        </div>
-
-        <!-- Proje Kartları Grid (2 Kart Ortalı & Simetrik Düzen) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch max-w-5xl mx-auto">
-          <!-- 1. Proje Kartı: Online Speaking Cafe -->
-          <article class="gothic-card h-full p-7 flex flex-col justify-between group">
-            <span class="absolute top-4 right-6 font-gothic text-5xl text-amethyst/15 group-hover:text-amethyst/30 transition-colors select-none">
-              I
+        <div data-view-panel="projects" class="hidden">
+          
+    <section id="projects" class="pt-28 pb-24 px-5 sm:px-8 max-w-6xl mx-auto min-h-[calc(100vh-140px)] flex flex-col justify-center">
+      <!-- Başlık ve Filtreler -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="flex-1">
+          <div class="flex items-center gap-4">
+            <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
+              II
             </span>
+            <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
+              Projeler
+            </h2>
+            <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
+          </div>
+          <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
+            Seçilmiş çalışmalar ve ödüllü topluluk projeleri.
+          </p>
+        </div>
 
-            <div>
-              <div class="flex flex-wrap items-center gap-2 mb-3 pr-10">
-                <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst-muted">
-                  eTwinning · Uluslararası Proje
-                </span>
+        
+      </div>
+
+      <!-- Proje Kartları Grid (2 Kart Ortalı & Simetrik Düzen) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch max-w-5xl mx-auto">
+        
+        <article class="gothic-card h-full p-7 flex flex-col justify-between group">
+          <!-- Arka Plan Romen Rakamı -->
+          <span class="absolute top-4 right-6 font-gothic text-5xl text-amethyst/15 group-hover:text-amethyst/30 transition-colors select-none">
+            I
+          </span>
+
+          <div>
+            <!-- Üst Kategori & Ödül Rozeti -->
+            <div class="flex flex-wrap items-center gap-2 mb-3 pr-10">
+              <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst-muted">
+                eTwinning · Uluslararası Proje
+              </span>
+              
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-sans font-medium bg-amethyst/20 border border-amethyst/45 text-amethyst-bright">
                   ★ National Quality Label Ödüllü
                 </span>
-              </div>
-
-              <h3 class="font-display text-xl sm:text-2xl text-amethyst-bright tracking-wide mb-3 group-hover:text-amethyst-light transition-colors">
-                Online Speaking Cafe
-              </h3>
-
-              <p class="font-sans text-sm sm:text-[15px] text-parchment/85 leading-relaxed mb-4">
-                Öğrencilerin İngilizce konuşma yeteneklerini arttırmayı, dijital araçları öğrenmeyi ve okullar arası işbirliği yapmayı amaçlayan ödüllü bir eTwinning projesi.
-              </p>
-
-              <ul class="space-y-1.5 mb-6 border-l-2 border-amethyst/30 pl-3.5">
-                <li class="flex items-start gap-2 text-xs sm:text-sm text-parchment/80 font-sans">
-                  <span class="text-amethyst mt-0.5">✦</span>
-                  <span>Farklı okullardan öğrencilerle İngilizce münazara ve konuşma oturumları</span>
-                </li>
-                <li class="flex items-start gap-2 text-xs sm:text-sm text-parchment/80 font-sans">
-                  <span class="text-amethyst mt-0.5">✦</span>
-                  <span>Modern dijital web araçlarıyla interaktif içerik ve işbirliği üretimi</span>
-                </li>
-                <li class="flex items-start gap-2 text-xs sm:text-sm text-parchment/80 font-sans">
-                  <span class="text-amethyst mt-0.5">✦</span>
-                  <span>Aktif katılım ve liderlik ile kazanılan National Quality Label başarısı</span>
-                </li>
-              </ul>
+              
             </div>
 
-            <div>
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">eTwinning</span>
-                <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">İngilizce</span>
-                <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">Web Araçları</span>
-                <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">Münazara</span>
-                <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">National Quality Label</span>
-              </div>
+            <!-- Proje Başlığı -->
+            <h3 class="font-display text-xl sm:text-2xl text-amethyst-bright tracking-wide mb-3 group-hover:text-amethyst-light transition-colors">
+              Online Speaking Cafe
+            </h3>
 
-              <div class="pt-4 border-t border-amethyst/15 flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  data-open-project="online-speaking-cafe"
-                  class="font-display text-xs tracking-[0.18em] uppercase text-amethyst-light hover:text-amethyst-bright inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <span>Detayları İncele</span>
-                  <span>✦</span>
-                </button>
+            <!-- Özet -->
+            <p class="font-sans text-sm sm:text-[15px] text-parchment/85 leading-relaxed mb-4">
+              Öğrencilerin İngilizce konuşma yeteneklerini arttırmayı, dijital araçları öğrenmeyi ve okullar arası işbirliği yapmayı amaçlayan ödüllü bir eTwinning projesi.
+            </p>
 
+            <!-- Kazanımlar Listesi -->
+            <ul class="space-y-1.5 mb-6 border-l-2 border-amethyst/30 pl-3.5">
+              
+          <li class="flex items-start gap-2 text-xs sm:text-sm text-parchment/80 font-sans">
+            <span class="text-amethyst mt-0.5">✦</span>
+            <span>Farklı okullardan öğrencilerle İngilizce münazara ve konuşma oturumları</span>
+          </li>
+        
+          <li class="flex items-start gap-2 text-xs sm:text-sm text-parchment/80 font-sans">
+            <span class="text-amethyst mt-0.5">✦</span>
+            <span>Modern dijital web araçlarıyla interaktif içerik ve işbirliği üretimi</span>
+          </li>
+        
+          <li class="flex items-start gap-2 text-xs sm:text-sm text-parchment/80 font-sans">
+            <span class="text-amethyst mt-0.5">✦</span>
+            <span>Aktif katılım ve liderlik ile kazanılan National Quality Label başarısı</span>
+          </li>
+        
+            </ul>
+          </div>
+
+          <div>
+            <!-- Etiketler -->
+            <div class="flex flex-wrap gap-2 mb-6">
+              
+          <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">
+            eTwinning
+          </span>
+        
+          <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">
+            İngilizce
+          </span>
+        
+          <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">
+            Web Araçları
+          </span>
+        
+          <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">
+            Münazara
+          </span>
+        
+          <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">
+            National Quality Label
+          </span>
+        
+            </div>
+
+            <!-- Aksiyon Çubuğu -->
+            <div class="pt-4 border-t border-amethyst/15 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                data-open-project="online-speaking-cafe"
+                class="font-display text-xs tracking-[0.18em] uppercase text-amethyst-light hover:text-amethyst-bright inline-flex items-center gap-1.5 transition-colors"
+              >
+                <span>Detayları İncele</span>
+                <span>✦</span>
+              </button>
+
+              
                 <a
                   href="https://school-education.ec.europa.eu/en/etwinning/projects/online-speaking-cafe?prefLang=tr"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target="_blank" rel="noopener noreferrer"
                   class="px-3.5 py-1.5 bg-amethyst/15 hover:bg-amethyst/30 border border-amethyst/40 text-amethyst-bright font-display text-[11px] tracking-[0.16em] uppercase transition-all"
                 >
                   eTwinning Sayfasını Aç →
                 </a>
-              </div>
+              
             </div>
-          </article>
-
-          <!-- 2. Proje Kartı: Yer Tutucu (Placeholder) -->
+          </div>
+        </article>
+      
           <article class="gothic-card h-full p-7 sm:p-9 flex flex-col items-center justify-center text-center border-dashed border-amethyst/30 hover:translate-y-0 hover:shadow-none select-none">
+            <!-- Arka Plan Romen Rakamı -->
             <span class="absolute top-4 right-6 font-gothic text-5xl text-amethyst/15 select-none">
               II
             </span>
@@ -509,340 +632,332 @@
               </div>
             </div>
           </article>
+        
+      </div>
+    </section>
+  
         </div>
-      </section>
-
-      <!-- III. YAZILAR BÖLÜMÜ -->
-      <section id="writing" class="py-20 px-5 sm:px-8 max-w-6xl mx-auto">
-        <div class="mb-10">
-          <div class="flex items-center gap-4">
-            <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-              III
-            </span>
-            <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
-              Yazılar &amp; Düşünceler
-            </h2>
-            <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
-          </div>
-          <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
-            Teknoloji, yazılım yolculuğum ve öğrendiklerim üzerine Medium notlarım.
-          </p>
-        </div>
-
-        <!-- Medium Vitrin Kartı -->
-        <div class="gothic-card p-8 sm:p-10 relative overflow-hidden">
-          <span class="absolute -bottom-6 right-6 font-gothic text-[120px] text-amethyst/10 select-none pointer-events-none">
-            M
+        <div data-view-panel="writing" class="hidden">
+          
+    <!-- III. YAZILAR BÖLÜMÜ -->
+    <section id="writing" class="pt-28 pb-24 px-5 sm:px-8 max-w-6xl mx-auto min-h-[calc(100vh-140px)] flex flex-col justify-center">
+      <div class="mb-10">
+        <div class="flex items-center gap-4">
+          <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
+            III
           </span>
-
-          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-8 space-y-4">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-amethyst/15 border border-amethyst/35 text-xs font-display tracking-widest uppercase text-amethyst-light">
-                <span>✎ Medium Yayınlarım</span>
-                <span class="text-amethyst-muted">|</span>
-                <span class="font-sans normal-case">@iremnaytar5115</span>
-              </div>
-
-              <h3 class="font-display text-2xl sm:text-3xl text-amethyst-bright">
-                Simurg’un Kaleminden Teknoloji &amp; Gelişim Notları
-              </h3>
-
-              <p class="font-sans text-sm sm:text-base text-parchment/85 leading-relaxed max-w-2xl">
-                Bilgisayar mühendisliği serüvenimde karşılaştığım kavramları, yazılım dünyasına dair gözlemlerimi ve öğrenme sürecimi Medium profilimde paylaşıyorum.
-              </p>
-
-              <div class="pt-2 flex flex-wrap gap-2">
-                <span class="px-3 py-1 text-xs font-display tracking-wider border border-amethyst/30 bg-obsidian/60 text-amethyst-light">◆ Yazılım Geliştirme</span>
-                <span class="px-3 py-1 text-xs font-display tracking-wider border border-amethyst/30 bg-obsidian/60 text-amethyst-light">◆ Bilgisayar Mühendisliği</span>
-                <span class="px-3 py-1 text-xs font-display tracking-wider border border-amethyst/30 bg-obsidian/60 text-amethyst-light">◆ Teknoloji Notları</span>
-                <span class="px-3 py-1 text-xs font-display tracking-wider border border-amethyst/30 bg-obsidian/60 text-amethyst-light">◆ Kişisel Gelişim</span>
-              </div>
-            </div>
-
-            <div class="lg:col-span-4 flex lg:justify-end">
-              <a
-                href="https://medium.com/@iremnaytar5115"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="gothic-btn-primary w-full sm:w-auto text-center"
-              >
-                <span>Medium Profilimde Yazıları Oku</span>
-                <span>↗</span>
-              </a>
-            </div>
-          </div>
+          <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
+            Yazılar & Düşünceler
+          </h2>
+          <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
         </div>
-      </section>
-
-      <!-- IV. DENEYİM & EĞİTİM ZAMAN ÇİZELGESİ -->
-      <section id="journey" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
-        <div class="mb-12">
-          <div class="flex items-center gap-4">
-            <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-              IV
-            </span>
-            <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
-              Deneyim &amp; Eğitim
-            </h2>
-            <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
-          </div>
-          <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
-            Akademik temel ve teknoloji topluluklarındaki aktif sorumluluklarım.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          <!-- Deneyim Sütunu -->
-          <div>
-            <div class="flex items-center gap-3 mb-6">
-              <span class="text-amethyst text-lg">✦</span>
-              <h3 class="font-display text-base tracking-[0.2em] uppercase text-amethyst-light">
-                Topluluk &amp; Deneyim
-              </h3>
-            </div>
-            <div class="relative before:content-[''] before:absolute before:left-[6px] before:top-6 before:bottom-4 before:w-[1px] before:bg-gradient-to-b before:from-amethyst before:to-transparent">
-              <div class="relative pl-8 pb-4">
-                <span class="absolute left-0 top-6 w-3.5 h-3.5 rotate-45 bg-obsidian border-2 border-amethyst shadow-glow"></span>
-                <div class="gothic-card p-6 sm:p-7">
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span class="font-display text-xs tracking-[0.18em] uppercase text-amethyst">2026 – Günümüz</span>
-                    <span class="px-2.5 py-0.5 rounded text-xs font-sans font-medium bg-amethyst/20 border border-amethyst/40 text-amethyst-bright">Core Team Member</span>
-                  </div>
-                  <h4 class="font-display text-lg sm:text-xl text-amethyst-bright mb-1">
-                    Teknik Etkinlik Komite Üyesi
-                  </h4>
-                  <p class="font-serif italic text-base sm:text-lg text-amethyst-light mb-3">
-                    Huawei Student Developers (HSD)
-                  </p>
-                  <p class="font-sans text-sm text-parchment/80 leading-relaxed mb-4">
-                    Geliştirici ekosistemine yönelik teknik etkinliklerin, atölyelerin ve seminerlerin kurgulanması, konuşmacı ve içerik koordinasyonunun sağlanması süreçlerinde aktif Core Team üyesi olarak görev alıyorum.
-                  </p>
-                  <div class="flex flex-wrap gap-2">
-                    <span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Etkinlik Yönetimi</span>
-                    <span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Teknik Topluluk</span>
-                    <span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Takım Çalışması</span>
-                    <span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Liderlik</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Eğitim Sütunu -->
-          <div>
-            <div class="flex items-center gap-3 mb-6">
-              <span class="text-amethyst text-lg">❖</span>
-              <h3 class="font-display text-base tracking-[0.2em] uppercase text-amethyst-light">
-                Akademik Eğitim
-              </h3>
-            </div>
-            <div class="relative before:content-[''] before:absolute before:left-[6px] before:top-6 before:bottom-4 before:w-[1px] before:bg-gradient-to-b before:from-amethyst-light before:to-transparent">
-              <div class="relative pl-8 pb-4">
-                <span class="absolute left-0 top-6 w-3.5 h-3.5 rotate-45 bg-obsidian border-2 border-amethyst-light shadow-glow"></span>
-                <div class="gothic-card p-6 sm:p-7">
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span class="font-display text-xs tracking-[0.18em] uppercase text-amethyst">2026 – Günümüz</span>
-                    <span class="px-2.5 py-0.5 rounded text-xs font-sans font-medium bg-sanctum border border-amethyst/35 text-amethyst-light">Mühendislik Fakültesi</span>
-                  </div>
-                  <h4 class="font-display text-lg sm:text-xl text-amethyst-bright mb-1">
-                    Bilgisayar Mühendisliği (Lisans)
-                  </h4>
-                  <p class="font-serif italic text-base sm:text-lg text-amethyst-light mb-3">
-                    Selçuk Üniversitesi
-                  </p>
-                  <p class="font-sans text-sm text-parchment/80 leading-relaxed mb-4">
-                    Algoritma ve programlama, bilgisayar bilimleri, yazılım tasarımı ve donanım temelleri üzerine kapsamlı mühendislik eğitimi.
-                  </p>
-                  <div class="flex flex-wrap gap-2">
-                    <span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Algoritmalar</span>
-                    <span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Yazılım Mühendisliği</span>
-                    <span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Bilgisayar Mimarisi</span>
-                    <span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Problem Çözme</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- V. İLETİŞİM BÖLÜMÜ -->
-      <section id="contact" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
-        <div class="mb-12">
-          <div class="flex items-center gap-4">
-            <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-              V
-            </span>
-            <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
-              İletişim
-            </h2>
-            <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
-          </div>
-          <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
-            Birlikte üretmek, projeler üzerine konuşmak veya tanışmak için bana ulaşabilirsiniz.
-          </p>
-        </div>
-
-        <div class="space-y-5">
-          <div class="p-4 sm:p-5 rounded bg-sanctum/80 border border-amethyst/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-start sm:items-center gap-3">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1.5 sm:mt-0 shrink-0"></span>
-              <p class="font-sans text-xs sm:text-sm text-parchment/90 leading-relaxed">
-                Projeler, topluluk işbirlikleri ve staj/öğrenci programları için iletişime açık.
-              </p>
-            </div>
-            <button
-              type="button"
-              data-action="copy-email"
-              class="inline-flex items-center gap-1.5 font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-light hover:text-amethyst-bright shrink-0"
-            >
-              <span>📋 E-posta Adresini Kopyala</span>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <a href="mailto:iremnaytar5115@gmail.com" class="gothic-card p-5 flex items-center justify-between gap-4 group">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-10 h-10 rounded bg-sanctum border border-amethyst/30 flex items-center justify-center text-amethyst-light group-hover:text-amethyst-bright group-hover:border-amethyst transition-colors shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                </div>
-                <div class="min-w-0">
-                  <span class="block font-display text-xs tracking-[0.16em] uppercase text-amethyst-muted">E-posta</span>
-                  <span class="block font-sans text-sm text-amethyst-bright truncate">iremnaytar5115@gmail.com</span>
-                </div>
-              </div>
-              <span class="font-display text-[11px] tracking-widest uppercase text-amethyst group-hover:translate-x-1 transition-transform shrink-0">→</span>
-            </a>
-
-            <a href="https://github.com/Simurg330" target="_blank" rel="noopener noreferrer" class="gothic-card p-5 flex items-center justify-between gap-4 group">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-10 h-10 rounded bg-sanctum border border-amethyst/30 flex items-center justify-center text-amethyst-light group-hover:text-amethyst-bright group-hover:border-amethyst transition-colors shrink-0">
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                </div>
-                <div class="min-w-0">
-                  <span class="block font-display text-xs tracking-[0.16em] uppercase text-amethyst-muted">GitHub</span>
-                  <span class="block font-sans text-sm text-amethyst-bright truncate">github.com/Simurg330</span>
-                </div>
-              </div>
-              <span class="font-display text-[11px] tracking-widest uppercase text-amethyst group-hover:translate-x-1 transition-transform shrink-0">→</span>
-            </a>
-
-            <a href="https://www.linkedin.com/in/irem-naz-aytar-099982439" target="_blank" rel="noopener noreferrer" class="gothic-card p-5 flex items-center justify-between gap-4 group">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-10 h-10 rounded bg-sanctum border border-amethyst/30 flex items-center justify-center text-amethyst-light group-hover:text-amethyst-bright group-hover:border-amethyst transition-colors shrink-0">
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                </div>
-                <div class="min-w-0">
-                  <span class="block font-display text-xs tracking-[0.16em] uppercase text-amethyst-muted">LinkedIn</span>
-                  <span class="block font-sans text-sm text-amethyst-bright truncate">İrem Naz Aytar</span>
-                </div>
-              </div>
-              <span class="font-display text-[11px] tracking-widest uppercase text-amethyst group-hover:translate-x-1 transition-transform shrink-0">→</span>
-            </a>
-
-            <a href="https://medium.com/@iremnaytar5115" target="_blank" rel="noopener noreferrer" class="gothic-card p-5 flex items-center justify-between gap-4 group">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-10 h-10 rounded bg-sanctum border border-amethyst/30 flex items-center justify-center text-amethyst-light group-hover:text-amethyst-bright group-hover:border-amethyst transition-colors shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                </div>
-                <div class="min-w-0">
-                  <span class="block font-display text-xs tracking-[0.16em] uppercase text-amethyst-muted">Medium</span>
-                  <span class="block font-sans text-sm text-amethyst-bright truncate">@iremnaytar5115</span>
-                </div>
-              </div>
-              <span class="font-display text-[11px] tracking-widest uppercase text-amethyst group-hover:translate-x-1 transition-transform shrink-0">→</span>
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Proje Detay Modalı (Online Speaking Cafe) -->
-    <div
-      id="project-modal"
-      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md"
-      data-action="backdrop-close"
-    >
-      <div class="gothic-card max-w-xl w-full p-7 sm:p-9 relative max-h-[90vh] overflow-y-auto" data-modal-dialog>
-        <button
-          type="button"
-          data-action="close-modal"
-          aria-label="Kapat"
-          class="absolute top-5 right-5 w-9 h-9 rounded border border-amethyst/30 bg-obsidian text-amethyst-light hover:border-amethyst flex items-center justify-center"
-        >
-          ✕
-        </button>
-
-        <div class="flex items-center gap-2 mb-3">
-          <span class="font-display text-xs tracking-[0.2em] uppercase text-amethyst">Bölüm I</span>
-          <span class="text-amethyst/40">•</span>
-          <span class="font-display text-xs tracking-wider uppercase text-amethyst-muted">eTwinning · Uluslararası Proje</span>
-        </div>
-
-        <h3 class="font-display text-2xl sm:text-3xl text-amethyst-bright mb-4">
-          Online Speaking Cafe
-        </h3>
-
-        <p class="font-sans text-sm sm:text-base text-parchment/90 leading-relaxed mb-6">
-          Online Speaking Cafe projesi kapsamında öğrencilerin belirlediği güncel konular üzerine İngilizce münazaralar ve etkileşimli konuşma oturumları düzenlendi. Dijital web araçlarının etkin kullanımı ve projeye sağladığım aktif katkılarla okuluma Avrupa standartlarında National Quality Label (Ulusal Kalite Etiketi) kazandırdım.
+        <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
+          Teknoloji, yazılım yolculuğum ve öğrendiklerim üzerine Medium notlarım.
         </p>
+      </div>
 
-        <div class="mb-6">
-          <h4 class="font-display text-xs tracking-[0.18em] uppercase text-amethyst-light mb-3">
-            Öne Çıkan Kazanımlar &amp; Detaylar
-          </h4>
-          <ul class="space-y-2 border-l-2 border-amethyst/40 pl-4">
-            <li class="font-sans text-xs sm:text-sm text-parchment/85 flex items-start gap-2">
-              <span class="text-amethyst">✦</span>
-              <span>Farklı okullardan öğrencilerle İngilizce münazara ve konuşma oturumları</span>
-            </li>
-            <li class="font-sans text-xs sm:text-sm text-parchment/85 flex items-start gap-2">
-              <span class="text-amethyst">✦</span>
-              <span>Modern dijital web araçlarıyla interaktif içerik ve işbirliği üretimi</span>
-            </li>
-            <li class="font-sans text-xs sm:text-sm text-parchment/85 flex items-start gap-2">
-              <span class="text-amethyst">✦</span>
-              <span>Aktif katılım ve liderlik ile kazanılan National Quality Label başarısı</span>
-            </li>
-          </ul>
-        </div>
+      <!-- Medium Vitrin Kartı -->
+      <div class="gothic-card p-8 sm:p-10 relative overflow-hidden">
+        <span class="absolute -bottom-6 right-6 font-gothic text-[120px] text-amethyst/10 select-none pointer-events-none">
+          M
+        </span>
 
-        <div class="flex flex-wrap gap-2 mb-7">
-          <span class="px-3 py-1 text-xs font-display border border-amethyst/30 bg-sanctum text-amethyst-light">eTwinning</span>
-          <span class="px-3 py-1 text-xs font-display border border-amethyst/30 bg-sanctum text-amethyst-light">İngilizce</span>
-          <span class="px-3 py-1 text-xs font-display border border-amethyst/30 bg-sanctum text-amethyst-light">Web Araçları</span>
-          <span class="px-3 py-1 text-xs font-display border border-amethyst/30 bg-sanctum text-amethyst-light">Münazara</span>
-          <span class="px-3 py-1 text-xs font-display border border-amethyst/30 bg-sanctum text-amethyst-light">National Quality Label</span>
-        </div>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-amethyst/15 border border-amethyst/35 text-xs font-display tracking-widest uppercase text-amethyst-light">
+              <span>✎ Medium Yayınlarım</span>
+              <span class="text-amethyst-muted">|</span>
+              <span class="font-sans normal-case">@iremnaytar5115</span>
+            </div>
 
-        <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-amethyst/20">
-          <button type="button" data-action="close-modal" class="gothic-btn-secondary">
-            Kapat
-          </button>
-          <a
-            href="https://school-education.ec.europa.eu/en/etwinning/projects/online-speaking-cafe?prefLang=tr"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-action="close-modal"
-            class="gothic-btn-primary"
-          >
-            <span>eTwinning Sayfasını Aç</span>
-            <span>↗</span>
-          </a>
+            <h3 class="font-display text-2xl sm:text-3xl text-amethyst-bright">
+              Simurg’un Kaleminden Teknoloji & Gelişim Notları
+            </h3>
+
+            <p class="font-sans text-sm sm:text-base text-parchment/85 leading-relaxed max-w-2xl">
+              Bilgisayar mühendisliği serüvenimde karşılaştığım kavramları, yazılım dünyasına dair gözlemlerimi ve öğrenme sürecimi Medium profilimde paylaşıyorum.
+            </p>
+
+            <div class="pt-2 flex flex-wrap gap-2">
+              
+      <span class="px-3 py-1 text-xs font-display tracking-wider border border-amethyst/30 bg-obsidian/60 text-amethyst-light">
+        ◆ Yazılım Geliştirme
+      </span>
+    
+      <span class="px-3 py-1 text-xs font-display tracking-wider border border-amethyst/30 bg-obsidian/60 text-amethyst-light">
+        ◆ Bilgisayar Mühendisliği
+      </span>
+    
+      <span class="px-3 py-1 text-xs font-display tracking-wider border border-amethyst/30 bg-obsidian/60 text-amethyst-light">
+        ◆ Teknoloji Notları
+      </span>
+    
+      <span class="px-3 py-1 text-xs font-display tracking-wider border border-amethyst/30 bg-obsidian/60 text-amethyst-light">
+        ◆ Kişisel Gelişim
+      </span>
+    
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <a
+              href="https://medium.com/@iremnaytar5115"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="gothic-btn-primary w-full sm:w-auto text-center"
+            >
+              <span>Medium Profilimde Yazıları Oku</span>
+              <span>↗</span>
+            </a>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
+  
+        </div>
+        <div data-view-panel="journey" class="hidden">
+          
+    <!-- IV. DENEYİM & EĞİTİM ZAMAN ÇİZELGESİ -->
+    <section id="journey" class="pt-28 pb-24 px-5 sm:px-8 max-w-6xl mx-auto min-h-[calc(100vh-140px)] flex flex-col justify-center">
+      <div class="mb-12">
+        <div class="flex items-center gap-4">
+          <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
+            IV
+          </span>
+          <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
+            Deneyim & Eğitim
+          </h2>
+          <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
+        </div>
+        <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
+          Akademik temel ve teknoloji topluluklarındaki aktif sorumluluklarım.
+        </p>
+      </div>
 
-    <!-- Bildirim (Toast) Kutusu -->
-    <div
-      id="toast-box"
-      class="hidden fixed bottom-6 right-6 z-50 gothic-card px-5 py-3.5 border-amethyst shadow-glow-lg flex items-center gap-3 max-w-sm"
-    >
-      <span class="text-amethyst-light text-lg">✦</span>
-      <p id="toast-message" class="font-sans text-xs sm:text-sm text-amethyst-bright"></p>
-    </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <!-- Deneyim Sütunu -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <span class="text-amethyst text-lg">✦</span>
+            <h3 class="font-display text-base tracking-[0.2em] uppercase text-amethyst-light">
+              Topluluk & Deneyim
+            </h3>
+          </div>
+          <div class="relative before:content-[''] before:absolute before:left-[6px] before:top-6 before:bottom-4 before:w-[1px] before:bg-gradient-to-b before:from-amethyst before:to-transparent">
+            
+      <div class="relative pl-8 pb-4">
+        <span class="absolute left-0 top-6 w-3.5 h-3.5 rotate-45 bg-obsidian border-2 border-amethyst shadow-glow"></span>
+        <div class="gothic-card p-6 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="font-display text-xs tracking-[0.18em] uppercase text-amethyst">
+              2026 – Günümüz
+            </span>
+            <span class="px-2.5 py-0.5 rounded text-xs font-sans font-medium bg-amethyst/20 border border-amethyst/40 text-amethyst-bright">
+              Core Team Member
+            </span>
+          </div>
+          <h4 class="font-display text-lg sm:text-xl text-amethyst-bright mb-1">
+            Teknik Etkinlik Komite Üyesi
+          </h4>
+          <p class="font-serif italic text-base sm:text-lg text-amethyst-light mb-3">
+            Huawei Student Developers (HSD)
+          </p>
+          <p class="font-sans text-sm text-parchment/80 leading-relaxed mb-4">
+            Geliştirici ekosistemine yönelik teknik etkinliklerin, atölyelerin ve seminerlerin kurgulanması, konuşmacı ve içerik koordinasyonunun sağlanması süreçlerinde aktif Core Team üyesi olarak görev alıyorum.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Etkinlik Yönetimi</span><span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Teknik Topluluk</span><span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Takım Çalışması</span><span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Liderlik</span>
+          </div>
+        </div>
+      </div>
+    
+          </div>
+        </div>
 
-    <!-- Alt Bilgi (Footer) -->
+        <!-- Eğitim Sütunu -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <span class="text-amethyst text-lg">❖</span>
+            <h3 class="font-display text-base tracking-[0.2em] uppercase text-amethyst-light">
+              Akademik Eğitim
+            </h3>
+          </div>
+          <div class="relative before:content-[''] before:absolute before:left-[6px] before:top-6 before:bottom-4 before:w-[1px] before:bg-gradient-to-b before:from-amethyst-light before:to-transparent">
+            
+      <div class="relative pl-8 pb-4">
+        <span class="absolute left-0 top-6 w-3.5 h-3.5 rotate-45 bg-obsidian border-2 border-amethyst-light shadow-glow"></span>
+        <div class="gothic-card p-6 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="font-display text-xs tracking-[0.18em] uppercase text-amethyst">
+              2026 – Günümüz
+            </span>
+            <span class="px-2.5 py-0.5 rounded text-xs font-sans font-medium bg-sanctum border border-amethyst/35 text-amethyst-light">
+              Mühendislik Fakültesi
+            </span>
+          </div>
+          <h4 class="font-display text-lg sm:text-xl text-amethyst-bright mb-1">
+            Bilgisayar Mühendisliği (Lisans)
+          </h4>
+          <p class="font-serif italic text-base sm:text-lg text-amethyst-light mb-3">
+            Selçuk Üniversitesi
+          </p>
+          <p class="font-sans text-sm text-parchment/80 leading-relaxed mb-4">
+            Algoritma ve programlama, bilgisayar bilimleri, yazılım tasarımı ve donanım temelleri üzerine kapsamlı mühendislik eğitimi.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Algoritmalar</span><span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Yazılım Mühendisliği</span><span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Bilgisayar Mimarisi</span><span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">Problem Çözme</span>
+          </div>
+        </div>
+      </div>
+    
+          </div>
+        </div>
+      </div>
+    </section>
+  
+        </div>
+        <div data-view-panel="contact" class="hidden">
+          
+    <section id="contact" class="pt-28 pb-24 px-5 sm:px-8 max-w-6xl mx-auto min-h-[calc(100vh-140px)] flex flex-col justify-center">
+      <!-- Bölüm Başlığı -->
+      <div class="mb-12">
+        <div class="flex items-center gap-4">
+          <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
+            V
+          </span>
+          <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
+            İletişim
+          </h2>
+          <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
+        </div>
+        <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
+          Birlikte üretmek, projeler üzerine konuşmak veya tanışmak için bana ulaşabilirsiniz.
+        </p>
+      </div>
+
+      <div class="space-y-5">
+        <div class="p-4 sm:p-5 rounded bg-sanctum/80 border border-amethyst/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1.5 sm:mt-0 shrink-0"></span>
+            <p class="font-sans text-xs sm:text-sm text-parchment/90 leading-relaxed">
+              Projeler, topluluk işbirlikleri ve staj/öğrenci programları için iletişime açık.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-action="copy-email"
+            class="inline-flex items-center gap-1.5 font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-light hover:text-amethyst-bright shrink-0"
+          >
+            <span>📋 E-posta Adresini Kopyala</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          
+      <a
+        href="mailto:iremnaytar5115@gmail.com"
+        
+        class="gothic-card p-5 flex items-center justify-between gap-4 group"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-10 h-10 rounded bg-sanctum border border-amethyst/30 flex items-center justify-center text-amethyst-light group-hover:text-amethyst-bright group-hover:border-amethyst transition-colors shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <span class="block font-display text-xs tracking-[0.16em] uppercase text-amethyst-muted">
+              E-posta
+            </span>
+            <span class="block font-sans text-sm text-amethyst-bright truncate">
+              iremnaytar5115@gmail.com
+            </span>
+          </div>
+        </div>
+        <span class="font-display text-[11px] tracking-widest uppercase text-amethyst group-hover:translate-x-1 transition-transform shrink-0">
+          →
+        </span>
+      </a>
+    
+      <a
+        href="https://github.com/Simurg330"
+        target="_blank" rel="noopener noreferrer"
+        class="gothic-card p-5 flex items-center justify-between gap-4 group"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-10 h-10 rounded bg-sanctum border border-amethyst/30 flex items-center justify-center text-amethyst-light group-hover:text-amethyst-bright group-hover:border-amethyst transition-colors shrink-0">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <span class="block font-display text-xs tracking-[0.16em] uppercase text-amethyst-muted">
+              GitHub
+            </span>
+            <span class="block font-sans text-sm text-amethyst-bright truncate">
+              github.com/Simurg330
+            </span>
+          </div>
+        </div>
+        <span class="font-display text-[11px] tracking-widest uppercase text-amethyst group-hover:translate-x-1 transition-transform shrink-0">
+          →
+        </span>
+      </a>
+    
+      <a
+        href="https://www.linkedin.com/in/irem-naz-aytar-099982439"
+        target="_blank" rel="noopener noreferrer"
+        class="gothic-card p-5 flex items-center justify-between gap-4 group"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-10 h-10 rounded bg-sanctum border border-amethyst/30 flex items-center justify-center text-amethyst-light group-hover:text-amethyst-bright group-hover:border-amethyst transition-colors shrink-0">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <span class="block font-display text-xs tracking-[0.16em] uppercase text-amethyst-muted">
+              LinkedIn
+            </span>
+            <span class="block font-sans text-sm text-amethyst-bright truncate">
+              İrem Naz Aytar
+            </span>
+          </div>
+        </div>
+        <span class="font-display text-[11px] tracking-widest uppercase text-amethyst group-hover:translate-x-1 transition-transform shrink-0">
+          →
+        </span>
+      </a>
+    
+      <a
+        href="https://medium.com/@iremnaytar5115"
+        target="_blank" rel="noopener noreferrer"
+        class="gothic-card p-5 flex items-center justify-between gap-4 group"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-10 h-10 rounded bg-sanctum border border-amethyst/30 flex items-center justify-center text-amethyst-light group-hover:text-amethyst-bright group-hover:border-amethyst transition-colors shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <div class="min-w-0">
+            <span class="block font-display text-xs tracking-[0.16em] uppercase text-amethyst-muted">
+              Medium
+            </span>
+            <span class="block font-sans text-sm text-amethyst-bright truncate">
+              @iremnaytar5115
+            </span>
+          </div>
+        </div>
+        <span class="font-display text-[11px] tracking-widest uppercase text-amethyst group-hover:translate-x-1 transition-transform shrink-0">
+          →
+        </span>
+      </a>
+    
+        </div>
+      </div>
+    </section>
+  
+        </div>
+      </div>
+    </main>
+    
+    
+    
+    
+
     <footer class="relative z-10 border-t border-amethyst/20 bg-obsidian/90 py-12 px-5 sm:px-8 text-center">
       <div class="max-w-6xl mx-auto flex flex-col items-center gap-4">
         <div class="flex items-center justify-center gap-4 text-amethyst">
@@ -854,15 +969,74 @@
         <p class="font-gothic text-2xl text-amethyst-light">Simurg</p>
 
         <p class="font-sans text-xs sm:text-sm text-amethyst-muted">
-          © 2026 Simurg (İrem Naz Aytar) · Gecenin kanatları altında
+          © 2026 Simurg (İrem Naz Aytar) · Gecenin kanatları altında · Katmanlı Mimari & Tailwind CSS
         </p>
 
         <div class="flex items-center gap-6 pt-2 text-xs font-display tracking-[0.18em] uppercase text-amethyst-light">
-          <a href="#home" class="hover:text-amethyst-bright transition-colors">Yukarı Çık ↑</a>
+          <a href="#home" data-nav-link="home" class="hover:text-amethyst-bright transition-colors">Başlangıç'a Dön ↑</a>
+          <button
+            type="button"
+            data-action="open-architecture"
+            class="hover:text-amethyst-bright transition-colors"
+          >
+            Mimari Katmanlar
+          </button>
         </div>
       </div>
     </footer>
+  
   </div>
+
+  <!-- Doğrudan Çift Tıklama (file://) İçin Sekmeli Görünüm Yedek Betiği -->
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.addEventListener('DOMContentLoaded', function () {
+        function switchFileView(targetView) {
+          var panels = document.querySelectorAll('[data-view-panel]');
+          var matched = false;
+          panels.forEach(function (panel) {
+            if (panel.getAttribute('data-view-panel') === targetView) {
+              panel.classList.remove('hidden');
+              panel.classList.remove('view-fade-enter');
+              void panel.offsetWidth;
+              panel.classList.add('view-fade-enter');
+              matched = true;
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+          if (!matched) return;
+          document.querySelectorAll('header nav [data-nav-link]').forEach(function (link) {
+            var isCurrent = link.getAttribute('data-nav-link') === targetView;
+            var ind = link.querySelector('span:last-child');
+            if (isCurrent) {
+              link.classList.remove('text-parchment/75', 'hover:text-amethyst-light');
+              link.classList.add('text-amethyst-bright');
+              if (ind) {
+                ind.classList.remove('w-0', 'opacity-0');
+                ind.classList.add('w-full', 'opacity-100');
+              }
+            } else {
+              link.classList.remove('text-amethyst-bright');
+              link.classList.add('text-parchment/75', 'hover:text-amethyst-light');
+              if (ind) {
+                ind.classList.remove('w-full', 'opacity-100');
+                ind.classList.add('w-0', 'opacity-0');
+              }
+            }
+          });
+          window.scrollTo(0, 0);
+        }
+        document.addEventListener('click', function (e) {
+          var navEl = e.target.closest('[data-nav-link]');
+          if (navEl) {
+            e.preventDefault();
+            switchFileView(navEl.getAttribute('data-nav-link'));
+          }
+        });
+      });
+    }
+  </script>
 
   <!-- Katmanlı Uygulama Giriş Noktası (Relative Path) -->
 </body>

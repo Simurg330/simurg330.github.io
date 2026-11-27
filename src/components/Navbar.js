@@ -59,7 +59,7 @@ export function renderNavbar(state) {
       <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
         <!-- Marka & Katman Durumu -->
         <div class="flex items-center gap-3">
-          <a href="#home" class="group flex items-center gap-2.5 focus:outline-none">
+          <a href="#home" data-nav-link="home" class="group flex items-center gap-2.5 focus:outline-none">
             <span class="font-gothic text-3xl text-amethyst-light group-hover:text-amethyst-bright transition-colors">
               ${THEME_CONFIG.brand.name}
             </span>

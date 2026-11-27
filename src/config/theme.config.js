@@ -11,7 +11,7 @@ export const THEME_CONFIG = {
   },
   navigation: [
     { id: 'home', label: 'Başlangıç', numeral: '0' },
-    { id: 'about', label: 'Hakkımda', numeral: 'I' },
+    { id: 'skills', label: 'Yetkinlikler', numeral: 'I' },
     { id: 'projects', label: 'Projeler', numeral: 'II' },
     { id: 'writing', label: 'Yazılar', numeral: 'III' },
     { id: 'journey', label: 'Deneyim & Eğitim', numeral: 'IV' },

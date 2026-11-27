@@ -1,10 +1,10 @@
 import { PORTFOLIO_DATA } from '../data/portfolio.data.js';
 
 /**
- * @layer Presentation Layer - Writing & Journey Sections (Yazılar, Deneyim ve Eğitim Katmanı)
+ * @layer Presentation Layer - Desktop Writing & Journey Dedicated Views
  */
-export function renderWritingAndJourney() {
-  const { writing, journey } = PORTFOLIO_DATA;
+export function renderWritingView() {
+  const { writing } = PORTFOLIO_DATA;
 
   const topicsHtml = writing.featuredCard.topics
     .map(
@@ -15,6 +15,71 @@ export function renderWritingAndJourney() {
     `
     )
     .join('');
+
+  return `
+    <!-- III. YAZILAR BÖLÜMÜ -->
+    <section id="writing" class="pt-28 pb-24 px-5 sm:px-8 max-w-6xl mx-auto min-h-[calc(100vh-140px)] flex flex-col justify-center">
+      <div class="mb-10">
+        <div class="flex items-center gap-4">
+          <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
+            ${writing.numeral}
+          </span>
+          <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
+            ${writing.title}
+          </h2>
+          <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
+        </div>
+        <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
+          ${writing.subtitle}
+        </p>
+      </div>
+
+      <!-- Medium Vitrin Kartı -->
+      <div class="gothic-card p-8 sm:p-10 relative overflow-hidden">
+        <span class="absolute -bottom-6 right-6 font-gothic text-[120px] text-amethyst/10 select-none pointer-events-none">
+          M
+        </span>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-amethyst/15 border border-amethyst/35 text-xs font-display tracking-widest uppercase text-amethyst-light">
+              <span>✎ ${writing.featuredCard.badge}</span>
+              <span class="text-amethyst-muted">|</span>
+              <span class="font-sans normal-case">${writing.handle}</span>
+            </div>
+
+            <h3 class="font-display text-2xl sm:text-3xl text-amethyst-bright">
+              ${writing.featuredCard.title}
+            </h3>
+
+            <p class="font-sans text-sm sm:text-base text-parchment/85 leading-relaxed max-w-2xl">
+              ${writing.featuredCard.description}
+            </p>
+
+            <div class="pt-2 flex flex-wrap gap-2">
+              ${topicsHtml}
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <a
+              href="${writing.profileUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="gothic-btn-primary w-full sm:w-auto text-center"
+            >
+              <span>${writing.featuredCard.ctaLabel}</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+export function renderJourneyView() {
+  const { journey } = PORTFOLIO_DATA;
 
   const expHtml = journey.experience
     .map(
@@ -91,67 +156,8 @@ export function renderWritingAndJourney() {
     .join('');
 
   return `
-    <!-- III. YAZILAR BÖLÜMÜ -->
-    <section id="writing" class="py-20 px-5 sm:px-8 max-w-6xl mx-auto">
-      <div class="mb-10">
-        <div class="flex items-center gap-4">
-          <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
-            ${writing.numeral}
-          </span>
-          <h2 class="font-gothic text-4xl sm:text-5xl text-amethyst-bright font-normal">
-            ${writing.title}
-          </h2>
-          <div class="flex-1 h-[1px] bg-gradient-to-r from-amethyst-dark to-transparent"></div>
-        </div>
-        <p class="mt-3 font-serif italic text-lg sm:text-xl text-amethyst-muted">
-          ${writing.subtitle}
-        </p>
-      </div>
-
-      <!-- Medium Vitrin Kartı -->
-      <div class="gothic-card p-8 sm:p-10 relative overflow-hidden">
-        <span class="absolute -bottom-6 right-6 font-gothic text-[120px] text-amethyst/10 select-none pointer-events-none">
-          M
-        </span>
-
-        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-8 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-amethyst/15 border border-amethyst/35 text-xs font-display tracking-widest uppercase text-amethyst-light">
-              <span>✎ ${writing.featuredCard.badge}</span>
-              <span class="text-amethyst-muted">|</span>
-              <span class="font-sans normal-case">${writing.handle}</span>
-            </div>
-
-            <h3 class="font-display text-2xl sm:text-3xl text-amethyst-bright">
-              ${writing.featuredCard.title}
-            </h3>
-
-            <p class="font-sans text-sm sm:text-base text-parchment/85 leading-relaxed max-w-2xl">
-              ${writing.featuredCard.description}
-            </p>
-
-            <div class="pt-2 flex flex-wrap gap-2">
-              ${topicsHtml}
-            </div>
-          </div>
-
-          <div class="lg:col-span-4 flex lg:justify-end">
-            <a
-              href="${writing.profileUrl}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="gothic-btn-primary w-full sm:w-auto text-center"
-            >
-              <span>${writing.featuredCard.ctaLabel}</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- IV. DENEYİM & EĞİTİM ZAMAN ÇİZELGESİ -->
-    <section id="journey" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
+    <section id="journey" class="pt-28 pb-24 px-5 sm:px-8 max-w-6xl mx-auto min-h-[calc(100vh-140px)] flex flex-col justify-center">
       <div class="mb-12">
         <div class="flex items-center gap-4">
           <span class="font-display text-sm text-amethyst tracking-[0.25em] px-3 py-1 border border-amethyst/35 bg-sanctum/80">
@@ -195,5 +201,12 @@ export function renderWritingAndJourney() {
         </div>
       </div>
     </section>
+  `;
+}
+
+export function renderWritingAndJourney() {
+  return `
+    ${renderWritingView()}
+    ${renderJourneyView()}
   `;
 }

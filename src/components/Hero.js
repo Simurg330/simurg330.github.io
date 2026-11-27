@@ -50,11 +50,11 @@ export function renderHero() {
 
         <!-- Aksiyon Butonları -->
         <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <a href="${hero.primaryCta.href}" class="gothic-btn-primary">
+          <a href="${hero.primaryCta.href}" data-nav-link="projects" class="gothic-btn-primary">
             <span>${hero.primaryCta.label}</span>
             <span aria-hidden="true">→</span>
           </a>
-          <a href="${hero.secondaryCta.href}" class="gothic-btn-secondary">
+          <a href="${hero.secondaryCta.href}" data-nav-link="contact" class="gothic-btn-secondary">
             <span>${hero.secondaryCta.label}</span>
           </a>
         </div>

@@ -158,7 +158,7 @@ export function renderProjects(state) {
     .join('');
 
   return `
-    <section id="projects" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
+    <section id="projects" class="pt-28 pb-24 px-5 sm:px-8 max-w-6xl mx-auto min-h-[calc(100vh-140px)] flex flex-col justify-center">
       <!-- Başlık ve Filtreler -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div class="flex-1">
