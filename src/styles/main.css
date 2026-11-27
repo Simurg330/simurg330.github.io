@@ -200,6 +200,43 @@
   will-change: opacity, transform;
 }
 
+/* Arka Plan Yıldız Alanı (Twinkling Starfield) Animasyonları */
+@keyframes simurgStarTwinkle {
+  0% {
+    opacity: var(--star-min-op, 0.15);
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: var(--star-max-op, 0.85);
+    transform: scale(1.15);
+  }
+}
+
+.starfield-speck {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: opacity, transform;
+  animation-name: simurgStarTwinkle;
+  animation-duration: var(--star-dur, 4s);
+  animation-delay: var(--star-delay, -2s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.starfield-sparkle {
+  position: absolute;
+  pointer-events: none;
+  will-change: opacity, transform;
+  animation-name: simurgStarTwinkle;
+  animation-duration: var(--star-dur, 4.5s);
+  animation-delay: var(--star-delay, -1.5s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
 /* Tek Seferlik Soldan Sağa Kesintisiz (Linear + Sinüs Dalgası) Yarasa Uçuşu ve Akıcı Kanat Çırpma Animasyonları */
 @keyframes batFlyAcross {
   0% {

@@ -111,6 +111,42 @@
 
   <!-- Tek Seferlik Soldan Sağa Kesintisiz (Linear + Sinüs Dalgası) Yarasa Uçuşu ve Akıcı Kanat Çırpma Animasyonları -->
   <style id="simurg-bat-flight-styles">
+    @keyframes simurgStarTwinkle {
+      0% {
+        opacity: var(--star-min-op, 0.15);
+        transform: scale(0.85);
+      }
+      100% {
+        opacity: var(--star-max-op, 0.85);
+        transform: scale(1.15);
+      }
+    }
+
+    .starfield-speck {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      will-change: opacity, transform;
+      animation-name: simurgStarTwinkle;
+      animation-duration: var(--star-dur, 4s);
+      animation-delay: var(--star-delay, -2s);
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+    }
+
+    .starfield-sparkle {
+      position: absolute;
+      pointer-events: none;
+      will-change: opacity, transform;
+      animation-name: simurgStarTwinkle;
+      animation-duration: var(--star-dur, 4.5s);
+      animation-delay: var(--star-delay, -1.5s);
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+    }
+
     @keyframes batFlyAcross {
       0% {
         transform: translate3d(-240px, 0px, 0);
@@ -213,6 +249,7 @@
 <body class="bg-obsidian text-parchment min-h-screen relative selection:bg-amethyst/30 selection:text-amethyst-bright">
   <!-- Sabit Atmosferik Arka Plan Katmanları -->
   <div class="fixed inset-0 z-0 pointer-events-none ambient-backdrop"></div>
+  <div id="starfield" class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
   <canvas id="fog" class="fixed inset-0 z-[1] pointer-events-none opacity-60"></canvas>
   <div id="bats" class="fixed inset-0 z-[2] pointer-events-none overflow-hidden" aria-hidden="true"></div>
   <div class="fixed inset-0 z-[3] pointer-events-none vignette-overlay"></div>
@@ -1333,6 +1370,61 @@
   <script>
     if (window.location.protocol === 'file:') {
       document.addEventListener('DOMContentLoaded', function () {
+        var starContainer = document.getElementById('starfield');
+        if (starContainer && starContainer.dataset.starsReady !== 'true') {
+          starContainer.dataset.starsReady = 'true';
+          var palette = [
+            { color: '#f3e8ff', glow: 'rgba(243, 232, 255, 0.75)' },
+            { color: '#d8b4fe', glow: 'rgba(216, 180, 254, 0.7)' },
+            { color: '#a855f7', glow: 'rgba(168, 85, 247, 0.65)' }
+          ];
+          var frag = document.createDocumentFragment();
+          for (var i = 0; i < 76; i++) {
+            var isSparkle = i < 11;
+            var tone = palette[i % palette.length];
+            var leftPct = ((i * 37.8 + (i % 7) * 5.3 + Math.random() * 4) % 97) + 1.5;
+            var topPct = ((i * 23.4 + (i % 5) * 7.1 + Math.random() * 4) % 94) + 2;
+            var duration = (2.5 + ((i * 0.47) % 3.5)).toFixed(2);
+            var negDelay = (-0.15 - ((i * 0.63) % 5.8)).toFixed(2);
+            var minOp = (0.14 + ((i % 4) * 0.04)).toFixed(2);
+            var maxOp = (0.68 + ((i % 5) * 0.045)).toFixed(2);
+            if (isSparkle) {
+              var sz = 5 + (i % 3);
+              var sp = document.createElement('span');
+              sp.className = 'starfield-sparkle';
+              sp.style.left = leftPct.toFixed(2) + '%';
+              sp.style.top = topPct.toFixed(2) + '%';
+              sp.style.width = sz + 'px';
+              sp.style.height = sz + 'px';
+              sp.style.color = tone.color;
+              sp.style.filter = 'drop-shadow(0 0 4px ' + tone.glow + ')';
+              sp.style.setProperty('--star-dur', duration + 's');
+              sp.style.setProperty('--star-delay', negDelay + 's');
+              sp.style.setProperty('--star-min-op', minOp);
+              sp.style.setProperty('--star-max-op', maxOp);
+              sp.innerHTML = '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M12 1.5 C13.1 8.4, 15.6 10.9, 22.5 12 C15.6 13.1, 13.1 15.6, 12 22.5 C10.9 15.6, 8.4 13.1, 1.5 12 C8.4 10.9, 10.9 8.4, 12 1.5 Z"/></svg>';
+              frag.appendChild(sp);
+            } else {
+              var sizes = [1, 1.4, 1.8, 2.2, 2.5];
+              var s = sizes[i % sizes.length];
+              var dot = document.createElement('span');
+              dot.className = 'starfield-speck';
+              dot.style.left = leftPct.toFixed(2) + '%';
+              dot.style.top = topPct.toFixed(2) + '%';
+              dot.style.width = s + 'px';
+              dot.style.height = s + 'px';
+              dot.style.backgroundColor = tone.color;
+              dot.style.boxShadow = '0 0 ' + Math.round(s * 3) + 'px ' + tone.glow;
+              dot.style.setProperty('--star-dur', duration + 's');
+              dot.style.setProperty('--star-delay', negDelay + 's');
+              dot.style.setProperty('--star-min-op', minOp);
+              dot.style.setProperty('--star-max-op', maxOp);
+              frag.appendChild(dot);
+            }
+          }
+          starContainer.appendChild(frag);
+        }
+
         var batContainer = document.getElementById('bats');
         if (batContainer && batContainer.dataset.batsLaunched !== 'true') {
           batContainer.dataset.batsLaunched = 'true';
