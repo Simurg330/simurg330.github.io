@@ -181,72 +181,6 @@ export function renderModalsAndFooter(state) {
   `
     : '';
 
-  const architectureModalHtml = state.architectureModalOpen
-    ? `
-    <div
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md"
-      data-action="backdrop-close"
-    >
-      <div class="gothic-card max-w-2xl w-full p-7 sm:p-9 relative max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
-        <button
-          type="button"
-          data-action="close-modal"
-          aria-label="Kapat"
-          class="absolute top-5 right-5 w-9 h-9 rounded border border-amethyst/30 bg-obsidian text-amethyst-light hover:border-amethyst flex items-center justify-center"
-        >
-          ✕
-        </button>
-
-        <div class="inline-flex items-center gap-2 px-3 py-1 mb-3 rounded bg-amethyst/15 border border-amethyst/35 text-xs font-display tracking-widest uppercase text-amethyst-light">
-          <span>✦ Sistem Mimarisi & Node.js Katmanı</span>
-        </div>
-
-        <h3 class="font-display text-2xl text-amethyst-bright mb-2">
-          5 Katmanlı Frontend & Node.js Mimarisi
-        </h3>
-        <p class="font-sans text-xs sm:text-sm text-amethyst-muted mb-6">
-          Uygulama; sorumlulukların ayrılması (Separation of Concerns) prensibiyle aşağıdaki bağımsız katmanlardan oluşur:
-        </p>
-
-        <div class="space-y-3 mb-6">
-          ${THEME_CONFIG.architectureLayers
-            .map(
-              (layer, idx) => `
-            <div class="p-3.5 rounded bg-sanctum/80 border border-amethyst/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex items-center gap-3">
-                <span class="w-7 h-7 rounded bg-amethyst/20 border border-amethyst/40 font-display text-xs text-amethyst-bright flex items-center justify-center">
-                  0${idx + 1}
-                </span>
-                <div>
-                  <h4 class="font-display text-xs tracking-wider uppercase text-amethyst-bright">
-                    ${layer.name}
-                  </h4>
-                  <p class="font-sans text-xs text-parchment/75">${layer.tech}</p>
-                </div>
-              </div>
-              <code class="text-[11px] font-mono px-2.5 py-1 rounded bg-obsidian/80 border border-amethyst/20 text-amethyst-light">
-                ${layer.path}
-              </code>
-            </div>
-          `
-            )
-            .join('')}
-        </div>
-
-        <div class="p-4 rounded bg-obsidian/90 border border-amethyst/30 flex items-center justify-between text-xs font-sans">
-          <div class="flex items-center gap-2.5">
-            <span class="w-2.5 h-2.5 rounded-full ${
-              state.serverStatus.online ? 'bg-emerald-400' : 'bg-amethyst'
-            }"></span>
-            <span class="text-parchment">Çalışma Zamanı Durumu: <b>${state.serverStatus.label}</b></span>
-          </div>
-          <code class="text-amethyst-light">npm run dev</code>
-        </div>
-      </div>
-    </div>
-  `
-    : '';
-
   const toastHtml = state.toast
     ? `
     <div class="fixed bottom-6 right-6 z-50 gothic-card px-5 py-3.5 border-amethyst shadow-glow-lg flex items-center gap-3 max-w-sm">
@@ -258,7 +192,6 @@ export function renderModalsAndFooter(state) {
 
   return `
     ${projectModalHtml}
-    ${architectureModalHtml}
     ${toastHtml}
 
     <footer class="relative z-10 border-t border-amethyst/20 bg-obsidian/90 py-12 px-5 sm:px-8 text-center">
@@ -272,18 +205,11 @@ export function renderModalsAndFooter(state) {
         <p class="font-gothic text-2xl text-amethyst-light">Simurg</p>
 
         <p class="font-sans text-xs sm:text-sm text-amethyst-muted">
-          © 2026 Simurg (İrem Naz Aytar) · Gecenin kanatları altında · Katmanlı Mimari & Tailwind CSS
+          © 2026 Simurg (İrem Naz Aytar) · Gecenin kanatları altında
         </p>
 
         <div class="flex items-center gap-6 pt-2 text-xs font-display tracking-[0.18em] uppercase text-amethyst-light">
           <a href="#home" data-nav-link="home" class="hover:text-amethyst-bright transition-colors">Başlangıç'a Dön ↑</a>
-          <button
-            type="button"
-            data-action="open-architecture"
-            class="hover:text-amethyst-bright transition-colors"
-          >
-            Mimari Katmanlar
-          </button>
         </div>
       </div>
     </footer>

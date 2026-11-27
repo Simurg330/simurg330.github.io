@@ -137,7 +137,7 @@ export function renderNavbar(state) {
     <!-- Üst Navigasyon -->
     <header class="fixed top-0 inset-x-0 z-40 bg-obsidian/85 backdrop-blur-md border-b border-amethyst/20">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-        <!-- Marka & Katman Durumu -->
+        <!-- Marka -->
         <div class="flex items-center gap-3">
           <a href="#home" data-nav-link="home" class="group flex items-center gap-2.5 focus:outline-none">
             <span class="font-gothic text-3xl text-amethyst-light group-hover:text-amethyst-bright transition-colors">
@@ -147,19 +147,6 @@ export function renderNavbar(state) {
               İrem Naz Aytar
             </span>
           </a>
-
-          <!-- Katmanlı Mimari & Node.js Durum Rozeti -->
-          <button
-            type="button"
-            data-action="open-architecture"
-            title="Katmanlı Mimari ve Node.js Sistem Durumunu İncele"
-            class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sanctum/90 border border-amethyst/25 hover:border-amethyst/60 text-[11px] text-parchment/85 transition-all"
-          >
-            <span class="w-2 h-2 rounded-full ${
-              state.serverStatus.online ? 'bg-emerald-400 animate-pulse' : 'bg-amethyst'
-            }"></span>
-            <span class="font-sans text-[11px] font-medium">Mimari & Node.js</span>
-          </button>
         </div>
 
         <!-- Masaüstü Menü -->
@@ -209,16 +196,6 @@ export function renderNavbar(state) {
         <div class="lg:hidden bg-obsidian/95 backdrop-blur-xl border-b border-amethyst/30 px-5 pt-3 pb-6 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             ${mobileLinks}
-          </div>
-          <div class="pt-2 flex items-center justify-between border-t border-amethyst/15 text-xs text-amethyst-muted">
-            <span>${state.serverStatus.label}</span>
-            <button
-              type="button"
-              data-action="open-architecture"
-              class="text-amethyst-light underline font-display text-[11px] tracking-wider uppercase"
-            >
-              Katmanlı Mimariyi Gör →
-            </button>
           </div>
         </div>
       `
