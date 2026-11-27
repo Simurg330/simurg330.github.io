@@ -10,15 +10,17 @@ import { renderAbout } from './components/About.js';
 import { renderProjects } from './components/Projects.js';
 import { renderWritingAndJourney } from './components/WritingAndJourney.js';
 import { renderContact, renderModalsAndFooter } from './components/ContactAndModals.js';
+import { renderMobileLayout } from './mobile/MobileView.js';
 
 /**
  * @layer Application Orchestrator Layer (Uygulama Koordinasyon Katmanı)
- * Durum (State), Servisler ve Sunum (UI) katmanlarını birbirine bağlar.
+ * Durum (State), Servisler ve Sunum (Desktop / Mobile UI) katmanlarını birbirine bağlar.
  */
 export class SimurgApp {
   constructor(mountEl) {
     this.mountEl = mountEl;
     this.lastRenderSignature = '';
+    this.isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 768;
   }
 
   async init() {
@@ -27,7 +29,20 @@ export class SimurgApp {
     const batCanvas = document.getElementById('bats');
     atmosphereService.init(fogCanvas, batCanvas, appStore.getState().atmosphereEnabled);
 
-    // 2. Store Aboneliği ve İlk Render
+    // 2. Desktop / Mobile Görünüm Ayrımı Dinleyicisi
+    window.addEventListener(
+      'resize',
+      () => {
+        const nextMobile = window.innerWidth < 768;
+        if (nextMobile !== this.isMobileViewport) {
+          this.isMobileViewport = nextMobile;
+          this.render(appStore.getState());
+        }
+      },
+      { passive: true }
+    );
+
+    // 3. Store Aboneliği ve İlk Render
     appStore.subscribe((state) => {
       atmosphereService.setEnabled(state.atmosphereEnabled);
       this.render(state);
@@ -37,13 +52,14 @@ export class SimurgApp {
     this.bindEvents();
     this.bindScrollTelemetry();
 
-    // 3. Node.js API Katmanı Sağlık Kontrolü
+    // 4. Node.js API Katmanı Sağlık Kontrolü
     const health = await ApiService.checkHealth();
     appStore.setState({ serverStatus: health });
   }
 
   getRenderSignature(state) {
     return JSON.stringify({
+      viewport: this.isMobileViewport ? 'mobile' : 'desktop',
       activeSection: state.activeSection,
       projectCategory: state.projectCategory,
       skillCategory: state.skillCategory,
@@ -68,9 +84,14 @@ export class SimurgApp {
     if (sig === this.lastRenderSignature) return;
     this.lastRenderSignature = sig;
 
+    if (this.isMobileViewport) {
+      this.mountEl.innerHTML = renderMobileLayout(state);
+      return;
+    }
+
     this.mountEl.innerHTML = `
       ${renderNavbar(state)}
-      <main class="relative z-10">
+      <main class="relative z-10" data-viewport="desktop">
         ${renderHero(state)}
         ${renderAbout(state)}
         ${renderProjects(state)}

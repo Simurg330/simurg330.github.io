@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --p: #9d86c2;
+    --pl: #c4b3e0;
+    --pd: #4a3a68;
+    --bg: #07060a;
+    --card: #0e0c13;
+    --tx: #cfc8dc;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-obsidian text-parchment font-sans antialiased selection:bg-amethyst/30 selection:text-amethyst-bright overflow-x-hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #07060a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a1f3d;
+    border-radius: 4px;
+    border: 1px solid rgba(157, 134, 194, 0.25);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4a3a68;
+  }
+}
+
+@layer components {
+  .gothic-card {
+    @apply relative bg-gradient-to-br from-[#130f1c]/95 via-nocturne/95 to-[#09080d]/95 border border-amethyst/20 backdrop-blur-md transition-all duration-500;
+  }
+
+  .gothic-card::before,
+  .gothic-card::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #9d86c2;
+    transition: all 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    pointer-events: none;
+  }
+
+  .gothic-card::before {
+    top: -1px;
+    left: -1px;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  .gothic-card::after {
+    bottom: -1px;
+    right: -1px;
+    border-left: 0;
+    border-top: 0;
+  }
+
+  .gothic-card:hover {
+    @apply -translate-y-1.5 border-amethyst/50 shadow-glow;
+  }
+
+  .gothic-card:hover::before,
+  .gothic-card:hover::after {
+    width: 28px;
+    height: 28px;
+  }
+
+  .gothic-btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-amethyst/15 hover:bg-amethyst/25 border border-amethyst text-amethyst-bright font-display text-xs tracking-[0.22em] uppercase transition-all duration-300 hover:shadow-glow active:scale-[0.99];
+  }
+
+  .gothic-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-nocturne/80 hover:bg-amethyst/10 border border-amethyst/35 hover:border-amethyst/70 text-parchment hover:text-amethyst-bright font-display text-xs tracking-[0.2em] uppercase transition-all duration-300;
+  }
+
+  .filter-pill {
+    @apply px-4 py-2 text-xs font-display tracking-[0.15em] uppercase border transition-all duration-300;
+  }
+
+  .filter-pill-active {
+    @apply bg-amethyst/20 border-amethyst text-amethyst-bright shadow-glow;
+  }
+
+  .filter-pill-idle {
+    @apply bg-nocturne/70 border-amethyst/20 text-amethyst-muted hover:text-parchment hover:border-amethyst/45;
+  }
+}
+
+.ambient-backdrop {
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(56, 40, 84, 0.55) 0%, transparent 62%),
+    radial-gradient(ellipse at 85% 45%, rgba(42, 31, 61, 0.28) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 115%, rgba(35, 25, 54, 0.5) 0%, transparent 58%);
+}
+
+.vignette-overlay {
+  box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.92);
+}
+
+.gothic-moon {
+  width: min(44vw, 330px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #efe9f7, #b9aad2 55%, #7e6ca0);
+  opacity: 0.16;
+  box-shadow: 0 0 95px rgba(157, 134, 194, 0.35);
+  transition: transform 0.15s ease-out;
+}
+
+.gothic-moon::before {
+  content: "";
+  position: absolute;
+  width: 22%;
+  height: 22%;
+  left: 55%;
+  top: 25%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.gothic-moon::after {
+  content: "";
+  position: absolute;
+  width: 14%;
+  height: 14%;
+  left: 25%;
+  top: 60%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.gothic-arch {
+  width: min(90vw, 650px);
+  height: 80vh;
+  border: 1px solid rgba(157, 134, 194, 0.24);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+}
+
+.gothic-arch::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(157, 134, 194, 0.12);
+  border-bottom: 0;
+  border-radius: inherit;
+}
+
+.portrait-frame {
+  border-radius: 130px 130px 12px 12px;
+}
+
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(196, 179, 224, 0.28);
+  border-radius: 120px 120px 6px 6px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.rv {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.rv.in {
+  opacity: 1;
+  transform: translateY(0);
+}
