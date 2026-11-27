@@ -5,6 +5,105 @@ import { PORTFOLIO_DATA } from '../data/portfolio.data.js';
  * - renderAboutSection: Başlangıç (Home) görünümünde Hero'nun hemen altında yer alan Hakkımda (Biyografi, Portre & İstatistikler) bölümü.
  * - renderSkillsView: Üst menüden "Yetkinlikler" seçildiğinde bağımsız sayfa görünümü olarak açılan Yetkinlik & Teknoloji Matrisi.
  */
+function renderPortraitFiligree() {
+  return `
+    <!-- Üst Kemer Tacı Gotik Filigran İşlemesi -->
+    <svg
+      class="portrait-filigree portrait-filigree-crown"
+      viewBox="0 0 260 140"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        class="filigree-stroke-primary"
+        d="M12 134 C12 62 64 14 130 14 C196 14 248 62 248 134"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-linecap="round"
+      />
+      <path
+        class="filigree-stroke-secondary"
+        d="M84 18 C98 6 114 4 130 14 C146 4 162 6 176 18"
+        stroke="currentColor"
+        stroke-width="1.35"
+        stroke-linecap="round"
+      />
+      <path
+        class="filigree-stroke-secondary"
+        d="M52 40 C42 28 52 16 64 22 C72 26 68 36 60 35"
+        stroke="currentColor"
+        stroke-width="1.2"
+        stroke-linecap="round"
+      />
+      <path
+        class="filigree-stroke-secondary"
+        d="M208 40 C218 28 208 16 196 22 C188 26 192 36 200 35"
+        stroke="currentColor"
+        stroke-width="1.2"
+        stroke-linecap="round"
+      />
+      <path
+        class="filigree-fill-accent"
+        d="M130 1 L135 12 L130 22 L125 12 Z"
+        fill="currentColor"
+      />
+      <circle class="filigree-fill-accent" cx="102" cy="15" r="1.8" fill="currentColor" />
+      <circle class="filigree-fill-accent" cx="158" cy="15" r="1.8" fill="currentColor" />
+    </svg>
+
+    <!-- Sol Alt Köşe Gotik Filigran Kıvrımı -->
+    <svg
+      class="portrait-filigree portrait-filigree-bl"
+      viewBox="0 0 72 72"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        class="filigree-stroke-primary"
+        d="M4 10 V54 C4 63 9 68 18 68 H62"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+      <path
+        class="filigree-stroke-secondary"
+        d="M4 34 C14 34 20 42 20 50 C20 56 14 58 11 54 C8 50 12 44 18 45 C26 46 32 54 34 68"
+        stroke="currentColor"
+        stroke-width="1.25"
+        stroke-linecap="round"
+      />
+      <circle class="filigree-fill-accent" cx="24" cy="48" r="1.7" fill="currentColor" />
+    </svg>
+
+    <!-- Sağ Alt Köşe Gotik Filigran Kıvrımı -->
+    <svg
+      class="portrait-filigree portrait-filigree-br"
+      viewBox="0 0 72 72"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        class="filigree-stroke-primary"
+        d="M4 10 V54 C4 63 9 68 18 68 H62"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+      <path
+        class="filigree-stroke-secondary"
+        d="M4 34 C14 34 20 42 20 50 C20 56 14 58 11 54 C8 50 12 44 18 45 C26 46 32 54 34 68"
+        stroke="currentColor"
+        stroke-width="1.25"
+        stroke-linecap="round"
+      />
+      <circle class="filigree-fill-accent" cx="24" cy="48" r="1.7" fill="currentColor" />
+    </svg>
+  `;
+}
+
 export function renderAboutSection() {
   const { about } = PORTFOLIO_DATA;
 
@@ -63,17 +162,20 @@ export function renderAboutSection() {
 
       <!-- Biyografi & Portre Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <!-- Portre Çerçevesi -->
+        <!-- Portre Çerçevesi ve Gotik Filigran Hover Parlaması -->
         <div class="lg:col-span-4 flex flex-col items-center">
-          <div class="portrait-frame relative w-60 h-80 sm:w-64 sm:h-84 border border-amethyst bg-gradient-to-b from-sanctum to-obsidian overflow-hidden shadow-glow group">
-            <img
-              src="${about.avatar}"
-              alt="${about.avatarAlt}"
-              class="w-full h-full object-cover object-[47%_30%] saturate-[0.92] contrast-[1.04] group-hover:scale-105 transition-transform duration-700"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
-            />
-            <div class="hidden w-full h-full place-items-center font-gothic text-7xl text-amethyst">
-              S
+          <div class="portrait-wrapper relative p-2.5 flex items-center justify-center group">
+            ${renderPortraitFiligree()}
+            <div class="portrait-frame relative w-60 h-80 sm:w-64 sm:h-84 bg-gradient-to-b from-sanctum to-obsidian overflow-hidden">
+              <img
+                src="${about.avatar}"
+                alt="${about.avatarAlt}"
+                class="w-full h-full object-cover object-[47%_30%] saturate-[0.92] contrast-[1.04] group-hover:scale-105 transition-transform duration-700"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+              />
+              <div class="hidden w-full h-full place-items-center font-gothic text-7xl text-amethyst">
+                S
+              </div>
             </div>
           </div>
           <div class="mt-3 text-center">
