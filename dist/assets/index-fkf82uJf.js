@@ -1,23 +1,138 @@
-(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const r of document.querySelectorAll('link[rel="modulepreload"]'))a(r);new MutationObserver(r=>{for(const s of r)if(s.type==="childList")for(const l of s.addedNodes)l.tagName==="LINK"&&l.rel==="modulepreload"&&a(l)}).observe(document,{childList:!0,subtree:!0});function i(r){const s={};return r.integrity&&(s.integrity=r.integrity),r.referrerPolicy&&(s.referrerPolicy=r.referrerPolicy),r.crossOrigin==="use-credentials"?s.credentials="include":r.crossOrigin==="anonymous"?s.credentials="omit":s.credentials="same-origin",s}function a(r){if(r.ep)return;r.ep=!0;const s=i(r);fetch(r.href,s)}})();const u="simurg_ux_",b={get(e,t=null){try{const i=window.localStorage.getItem(u+e);return i!==null?JSON.parse(i):t}catch{return t}},set(e,t){try{window.localStorage.setItem(u+e,JSON.stringify(t))}catch{}}},m={brand:{name:"Simurg"},navigation:[{id:"home",label:"Başlangıç",numeral:"0"},{id:"skills",label:"Yetkinlikler",numeral:"I"},{id:"projects",label:"Projeler",numeral:"II"},{id:"writing",label:"Yazılar",numeral:"III"},{id:"journey",label:"Deneyim & Eğitim",numeral:"IV"},{id:"contact",label:"İletişim",numeral:"V"}],atmosphere:{defaultEnabled:!0,batCount:11,fogPuffCount:8,parallaxFactor:.22},architectureLayers:[{id:"presentation",name:"Sunum & UI Katmanı",tech:"Tailwind CSS + Modüler Bileşenler",path:"src/components/*"},{id:"state",name:"Durum (State) Katmanı",tech:"Reactive Pub/Sub Store",path:"src/state/store.js"},{id:"service",name:"Servis & İş Mantığı Katmanı",tech:"API, Storage & Canvas Atmosfer Motoru",path:"src/services/*"},{id:"data",name:"Veri & Konfigürasyon Katmanı",tech:"Yapılandırılmış Veri Modeli",path:"src/data/* & src/config/*"},{id:"server",name:"Sunucu & API Katmanı",tech:"Node.js HTTP / Vite Middleware",path:"server/api.js & server/index.js"}]};class v{constructor(){this.state={activeSection:"home",scrollProgress:0,projectCategory:"all",skillCategory:"all",selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1,atmosphereEnabled:b.get("atmosphere_enabled",m.atmosphere.defaultEnabled),serverStatus:{online:!1,checking:!0,label:"Node.js Katmanı Kontrol Ediliyor..."},contactForm:{submitting:!1,status:null,message:""},toast:null},this.listeners=new Set}getState(){return this.state}setState(t){const i=typeof t=="function"?t(this.state):t;this.state={...this.state,...i},"atmosphereEnabled"in i&&b.set("atmosphere_enabled",this.state.atmosphereEnabled),this.notify()}subscribe(t){return this.listeners.add(t),()=>this.listeners.delete(t)}notify(){for(const t of this.listeners)t(this.state)}showToast(t,i="info"){this.setState({toast:{id:Date.now(),message:t,type:i}}),this._toastTimer&&clearTimeout(this._toastTimer),this._toastTimer=setTimeout(()=>{this.setState({toast:null})},3600)}}const o=new v;class k{constructor(){this.fogCanvas=null,this.batCanvas=null,this.fx=null,this.bx=null,this.width=0,this.height=0,this.running=!1,this.rafId=null,this.puffs=[],this.bats=[],this.handleResize=this.resize.bind(this)}init(t,i,a=!0){if(this.fogCanvas=t,this.batCanvas=i,!this.fogCanvas||!this.batCanvas)return;this.fx=this.fogCanvas.getContext("2d"),this.bx=this.batCanvas.getContext("2d"),this.resize(),window.addEventListener("resize",this.handleResize,{passive:!0});const{fogPuffCount:r,batCount:s}=m.atmosphere;this.puffs=Array.from({length:r},()=>({x:Math.random(),y:.55+Math.random()*.45,r:220+Math.random()*260,s:7e-5+Math.random()*14e-5})),this.bats=Array.from({length:s},()=>({x:Math.random()*this.width,y:Math.random()*this.height*.85,s:.35+Math.random()*.75,v:.55+Math.random()*1.15,a:Math.random()*Math.PI*2,f:Math.random()*6})),this.setEnabled(a)}resize(){!this.fogCanvas||!this.batCanvas||(this.width=window.innerWidth,this.height=window.innerHeight,this.fogCanvas.width=this.width,this.fogCanvas.height=this.height,this.batCanvas.width=this.width,this.batCanvas.height=this.height)}setEnabled(t){t&&!this.running?(this.running=!0,this.rafId=requestAnimationFrame(i=>this.loop(i))):!t&&this.running?(this.running=!1,this.rafId&&cancelAnimationFrame(this.rafId),this.clear()):t||this.clear()}clear(){this.fx&&this.fx.clearRect(0,0,this.width,this.height),this.bx&&this.bx.clearRect(0,0,this.width,this.height)}drawBat(t,i){const a=this.bx,r=Math.sin(i*.012*t.v+t.f);a.save(),a.translate(t.x,t.y),a.rotate(Math.sin(t.a)*.28),a.scale(t.s,t.s),a.fillStyle="#0d0914",a.strokeStyle="rgba(157, 134, 194, 0.55)",a.lineWidth=1;for(const s of[1,-1])a.save(),a.scale(s,1),a.beginPath(),a.moveTo(0,0),a.quadraticCurveTo(15,-24*r-5,44,-14*r),a.quadraticCurveTo(37,-2,31,6*r+4),a.quadraticCurveTo(23,0,17,10),a.quadraticCurveTo(10,2,0,12),a.fill(),a.stroke(),a.restore();a.beginPath(),a.ellipse(0,3,5.5,10.5,0,0,Math.PI*2),a.fill(),a.stroke(),a.beginPath(),a.moveTo(-4.5,-6),a.lineTo(-3.5,-13),a.lineTo(0,-8),a.lineTo(3.5,-13),a.lineTo(4.5,-6),a.fill(),a.stroke(),a.fillStyle="#c4b3e0",a.fillRect(-2.8,-3,1.8,1.8),a.fillRect(1,-3,1.8,1.8),a.restore()}loop(t){if(this.running){this.clear();for(const i of this.puffs){i.x=(i.x+i.s)%1.3;const a=(i.x-.15)*this.width,r=i.y*this.height,s=this.fx.createRadialGradient(a,r,0,a,r,i.r);s.addColorStop(0,"rgba(120, 96, 168, 0.13)"),s.addColorStop(1,"transparent"),this.fx.fillStyle=s,this.fx.fillRect(a-i.r,r-i.r,i.r*2,i.r*2)}for(const i of this.bats)i.a+=.009,i.x+=Math.cos(i.a)*i.v*1.4+i.v*.55,i.y+=Math.sin(i.a*1.7)*i.v*.85,i.x>this.width+60&&(i.x=-60),i.y<-60&&(i.y=this.height+50),i.y>this.height+60&&(i.y=-50),this.drawBat(i,t);this.rafId=requestAnimationFrame(i=>this.loop(i))}}}const f=new k;function y(){return typeof window>"u"?!1:(window.location.hostname||"").endsWith("github.io")||window.location.protocol==="file:"}const w={async checkHealth(){if(y())return{online:!1,checking:!1,label:"Statik Mod (Yerel Veri Katmanı)"};try{const e=await fetch("./api/health",{headers:{Accept:"application/json"}});if(!e.ok)throw new Error("API yanıt vermedi");return{online:!0,checking:!1,label:"Node.js API Aktif",details:await e.json()}}catch{return{online:!1,checking:!1,label:"Statik Mod (Yerel Veri Katmanı)"}}},async sendContactMessage(e){if(y()){const a=`Gönderen: ${e.name} (${e.email})
+(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const i of document.querySelectorAll('link[rel="modulepreload"]'))s(i);new MutationObserver(i=>{for(const a of i)if(a.type==="childList")for(const n of a.addedNodes)n.tagName==="LINK"&&n.rel==="modulepreload"&&s(n)}).observe(document,{childList:!0,subtree:!0});function r(i){const a={};return i.integrity&&(a.integrity=i.integrity),i.referrerPolicy&&(a.referrerPolicy=i.referrerPolicy),i.crossOrigin==="use-credentials"?a.credentials="include":i.crossOrigin==="anonymous"?a.credentials="omit":a.credentials="same-origin",a}function s(i){if(i.ep)return;i.ep=!0;const a=r(i);fetch(i.href,a)}})();const b="simurg_ux_",y={get(e,t=null){try{const r=window.localStorage.getItem(b+e);return r!==null?JSON.parse(r):t}catch{return t}},set(e,t){try{window.localStorage.setItem(b+e,JSON.stringify(t))}catch{}}},m={brand:{name:"Simurg"},navigation:[{id:"home",label:"Başlangıç",numeral:"0"},{id:"skills",label:"Yetkinlikler",numeral:"I"},{id:"projects",label:"Projeler",numeral:"II"},{id:"writing",label:"Yazılar",numeral:"III"},{id:"journey",label:"Deneyim & Eğitim",numeral:"IV"},{id:"contact",label:"İletişim",numeral:"V"}],atmosphere:{defaultEnabled:!0,fogPuffCount:8,parallaxFactor:.22},architectureLayers:[{id:"presentation",name:"Sunum & UI Katmanı",tech:"Tailwind CSS + Modüler Bileşenler",path:"src/components/*"},{id:"state",name:"Durum (State) Katmanı",tech:"Reactive Pub/Sub Store",path:"src/state/store.js"},{id:"service",name:"Servis & İş Mantığı Katmanı",tech:"API, Storage & Canvas Atmosfer Motoru",path:"src/services/*"},{id:"data",name:"Veri & Konfigürasyon Katmanı",tech:"Yapılandırılmış Veri Modeli",path:"src/data/* & src/config/*"},{id:"server",name:"Sunucu & API Katmanı",tech:"Node.js HTTP / Vite Middleware",path:"server/api.js & server/index.js"}]};class k{constructor(){this.state={activeSection:"home",scrollProgress:0,projectCategory:"all",skillCategory:"all",selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1,atmosphereEnabled:y.get("atmosphere_enabled",m.atmosphere.defaultEnabled),serverStatus:{online:!1,checking:!0,label:"Node.js Katmanı Kontrol Ediliyor..."},contactForm:{submitting:!1,status:null,message:""},toast:null},this.listeners=new Set}getState(){return this.state}setState(t){const r=typeof t=="function"?t(this.state):t;this.state={...this.state,...r},"atmosphereEnabled"in r&&y.set("atmosphere_enabled",this.state.atmosphereEnabled),this.notify()}subscribe(t){return this.listeners.add(t),()=>this.listeners.delete(t)}notify(){for(const t of this.listeners)t(this.state)}showToast(t,r="info"){this.setState({toast:{id:Date.now(),message:t,type:r}}),this._toastTimer&&clearTimeout(this._toastTimer),this._toastTimer=setTimeout(()=>{this.setState({toast:null})},3600)}}const o=new k,g=[{top:"10%",width:78,duration:6.8,delay:.08,flap:.44,flapDelay:0,y25:"-36px",y50:"14px",y75:"-28px",y100:"-10px",rot0:"-6deg",rot25:"-8deg",rot50:"5deg",rot75:"-7deg",rot100:"-2deg",color:"#9b84c7",opacity:.78},{top:"18%",width:94,duration:6.4,delay:.45,flap:.41,flapDelay:.14,y25:"-44px",y50:"-12px",y75:"-48px",y100:"-22px",rot0:"-7deg",rot25:"-9deg",rot50:"4deg",rot75:"-8deg",rot100:"-3deg",color:"#b09be0",opacity:.85},{top:"26%",width:56,duration:8.6,delay:.22,flap:.52,flapDelay:.08,y25:"22px",y50:"-24px",y75:"16px",y100:"-8px",rot0:"4deg",rot25:"6deg",rot50:"-6deg",rot75:"5deg",rot100:"-2deg",color:"#6e5799",opacity:.52},{top:"33%",width:72,duration:7.4,delay:.85,flap:.46,flapDelay:.21,y25:"-28px",y50:"24px",y75:"-18px",y100:"8px",rot0:"-5deg",rot25:"-7deg",rot50:"6deg",rot75:"-5deg",rot100:"2deg",color:"#8871b5",opacity:.7},{top:"14%",width:62,duration:8.2,delay:1.25,flap:.49,flapDelay:.06,y25:"-22px",y50:"18px",y75:"-26px",y100:"-14px",rot0:"-4deg",rot25:"-6deg",rot50:"5deg",rot75:"-6deg",rot100:"-2deg",color:"#7a63a6",opacity:.62},{top:"42%",width:88,duration:6.7,delay:1.05,flap:.42,flapDelay:.18,y25:"-38px",y50:"16px",y75:"-32px",y100:"-16px",rot0:"-6deg",rot25:"-8deg",rot50:"5deg",rot75:"-7deg",rot100:"-3deg",color:"#a38cd1",opacity:.82},{top:"50%",width:54,duration:9.4,delay:.6,flap:.54,flapDelay:.27,y25:"26px",y50:"-18px",y75:"22px",y100:"6px",rot0:"3deg",rot25:"6deg",rot50:"-5deg",rot75:"4deg",rot100:"1deg",color:"#5f4987",opacity:.46},{top:"38%",width:68,duration:7.8,delay:1.55,flap:.47,flapDelay:.11,y25:"-30px",y50:"20px",y75:"-24px",y100:"-6px",rot0:"-5deg",rot25:"-7deg",rot50:"5deg",rot75:"-6deg",rot100:"-1deg",color:"#836cb0",opacity:.66},{top:"58%",width:82,duration:7.1,delay:1.35,flap:.43,flapDelay:.04,y25:"-34px",y50:"12px",y75:"-30px",y100:"-18px",rot0:"-6deg",rot25:"-8deg",rot50:"4deg",rot75:"-7deg",rot100:"-3deg",color:"#967fc4",opacity:.76},{top:"66%",width:60,duration:8.9,delay:.9,flap:.51,flapDelay:.23,y25:"-18px",y50:"26px",y75:"-14px",y100:"10px",rot0:"-3deg",rot25:"-5deg",rot50:"6deg",rot75:"-4deg",rot100:"2deg",color:"#725b9d",opacity:.56},{top:"22%",width:76,duration:7.3,delay:1.85,flap:.45,flapDelay:.15,y25:"-40px",y50:"10px",y75:"-34px",y100:"-14px",rot0:"-6deg",rot25:"-9deg",rot50:"4deg",rot75:"-7deg",rot100:"-2deg",color:"#917ab8",opacity:.73},{top:"74%",width:52,duration:9.7,delay:1.45,flap:.55,flapDelay:.09,y25:"20px",y50:"-22px",y75:"14px",y100:"-6px",rot0:"3deg",rot25:"5deg",rot50:"-6deg",rot75:"4deg",rot100:"-1deg",color:"#634d8c",opacity:.45},{top:"46%",width:96,duration:6.5,delay:2.1,flap:.4,flapDelay:.19,y25:"-46px",y50:"14px",y75:"-38px",y100:"-20px",rot0:"-7deg",rot25:"-9deg",rot50:"5deg",rot75:"-8deg",rot100:"-3deg",color:"#b5a0e6",opacity:.84},{top:"63%",width:66,duration:8.1,delay:2.4,flap:.48,flapDelay:.12,y25:"-26px",y50:"22px",y75:"-20px",y100:"-4px",rot0:"-4deg",rot25:"-6deg",rot50:"6deg",rot75:"-5deg",rot100:"-1deg",color:"#7e67ab",opacity:.64}];class w{constructor(){this.fogCanvas=null,this.batContainer=null,this.fx=null,this.width=0,this.height=0,this.running=!1,this.rafId=null,this.puffs=[],this.hasLaunchedBats=!1,this.handleResize=this.resize.bind(this)}injectBatStyles(){if(typeof document>"u")return;let t=document.getElementById("simurg-bat-flight-styles");t||(t=document.createElement("style"),t.id="simurg-bat-flight-styles",document.head.appendChild(t)),t.textContent=`
+      @keyframes batFlyAcross {
+        0% {
+          transform: translate3d(-220px, 0px, 0) rotate(var(--bat-rot-0, -6deg));
+          opacity: 0;
+        }
+        10% {
+          opacity: var(--bat-opacity, 0.72);
+        }
+        25% {
+          transform: translate3d(26vw, var(--bat-y-25, -34px), 0) rotate(var(--bat-rot-25, -8deg));
+          opacity: var(--bat-opacity, 0.72);
+        }
+        50% {
+          transform: translate3d(56vw, var(--bat-y-50, 18px), 0) rotate(var(--bat-rot-50, 5deg));
+          opacity: var(--bat-opacity, 0.72);
+        }
+        75% {
+          transform: translate3d(86vw, var(--bat-y-75, -28px), 0) rotate(var(--bat-rot-75, -7deg));
+          opacity: var(--bat-opacity, 0.72);
+        }
+        92% {
+          opacity: var(--bat-opacity, 0.72);
+        }
+        100% {
+          transform: translate3d(calc(114vw + 240px), var(--bat-y-100, -12px), 0) rotate(var(--bat-rot-100, -2deg));
+          opacity: 0;
+        }
+      }
+
+      @keyframes batWingFlapLeft {
+        0% {
+          transform: rotate(24deg) scaleY(0.74) skewY(-7deg);
+        }
+        50% {
+          transform: rotate(-2deg) scaleY(1.05) skewY(1deg);
+        }
+        100% {
+          transform: rotate(-26deg) scaleY(0.8) skewY(8deg);
+        }
+      }
+
+      @keyframes batWingFlapRight {
+        0% {
+          transform: rotate(-24deg) scaleY(0.74) skewY(7deg);
+        }
+        50% {
+          transform: rotate(2deg) scaleY(1.05) skewY(-1deg);
+        }
+        100% {
+          transform: rotate(26deg) scaleY(0.8) skewY(-8deg);
+        }
+      }
+
+      @keyframes batBodyBob {
+        0% {
+          transform: translateY(3.5px);
+        }
+        100% {
+          transform: translateY(-4.5px);
+        }
+      }
+
+      .bat-flyer {
+        position: absolute;
+        left: -12%;
+        pointer-events: none;
+        will-change: transform, opacity;
+        animation-name: batFlyAcross;
+        animation-duration: var(--bat-duration, 7.2s);
+        animation-delay: var(--bat-delay, 0s);
+        animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+        animation-iteration-count: 1;
+        animation-fill-mode: forwards;
+      }
+
+      .bat-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        filter: drop-shadow(0 0 12px rgba(157, 134, 194, 0.26));
+        animation: batBodyBob var(--bat-flap, 0.45s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
+      }
+
+      .bat-wing-left {
+        transform-origin: 56px 28px;
+        animation: batWingFlapLeft var(--bat-flap, 0.45s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
+      }
+
+      .bat-wing-right {
+        transform-origin: 64px 28px;
+        animation: batWingFlapRight var(--bat-flap, 0.45s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
+      }
+    `}init(t,r,s=!0){if(this.fogCanvas=t,this.batContainer=this.ensureBatContainer(r),this.injectBatStyles(),this.fogCanvas){this.fx=this.fogCanvas.getContext("2d"),this.resize(),window.addEventListener("resize",this.handleResize,{passive:!0});const{fogPuffCount:i}=m.atmosphere;this.puffs=Array.from({length:i},()=>({x:Math.random(),y:.55+Math.random()*.45,r:220+Math.random()*260,s:7e-5+Math.random()*14e-5}))}s&&!this.hasLaunchedBats&&this.launchOneTimeBats(),this.setEnabled(s)}ensureBatContainer(t){if(typeof document>"u")return null;const r=t||document.getElementById("bats");if(!r)return null;if(r.tagName&&r.tagName.toLowerCase()==="canvas"){const s=document.createElement("div");return s.id="bats",s.className="fixed inset-0 z-[2] pointer-events-none overflow-hidden",s.setAttribute("aria-hidden","true"),r.replaceWith(s),s}return r}createBatSvgMarkup(){return`
+      <svg class="bat-svg" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path
+          class="bat-wing-left"
+          fill="currentColor"
+          stroke="none"
+          d="M56 25 C43 11 23 7 3 14 C11 22 14 31 11 39 C22 31 31 34 36 43 C42 35 49 36 56 40 Z"
+        />
+        <path
+          class="bat-wing-right"
+          fill="currentColor"
+          stroke="none"
+          d="M64 25 C77 11 97 7 117 14 C109 22 106 31 109 39 C98 31 89 34 84 43 C78 35 71 36 64 40 Z"
+        />
+        <path
+          class="bat-body"
+          fill="currentColor"
+          stroke="none"
+          d="M60 22 L56 12 L54 24 C53 28 53 35 55 41 L60 49 L65 41 C67 35 67 28 66 24 L64 12 Z"
+        />
+      </svg>
+    `}launchOneTimeBats(){if(this.hasLaunchedBats||!this.batContainer||(this.hasLaunchedBats=!0,this.batContainer.dataset.batsLaunched==="true"))return;this.batContainer.dataset.batsLaunched="true",this.batContainer.innerHTML="";let t=g.length;const r=()=>{this.batContainer&&this.batContainer.parentNode&&(this.batContainer.style.display="none",this.batContainer.innerHTML="",this.batContainer.remove(),this.batContainer=null)};g.forEach(i=>{const a=document.createElement("div");a.className="bat-flyer",a.style.top=i.top,a.style.width=`${i.width}px`,a.style.color=i.color,a.style.setProperty("--bat-duration",`${i.duration}s`),a.style.setProperty("--bat-delay",`${i.delay}s`),a.style.setProperty("--bat-flap",`${i.flap}s`),a.style.setProperty("--bat-flap-delay",`${i.flapDelay}s`),a.style.setProperty("--bat-y-25",i.y25),a.style.setProperty("--bat-y-50",i.y50),a.style.setProperty("--bat-y-75",i.y75),a.style.setProperty("--bat-y-100",i.y100),a.style.setProperty("--bat-rot-0",i.rot0),a.style.setProperty("--bat-rot-25",i.rot25),a.style.setProperty("--bat-rot-50",i.rot50),a.style.setProperty("--bat-rot-75",i.rot75),a.style.setProperty("--bat-rot-100",i.rot100),a.style.setProperty("--bat-opacity",String(i.opacity)),a.innerHTML=this.createBatSvgMarkup(),a.addEventListener("animationend",n=>{n.animationName==="batFlyAcross"&&(a.remove(),t-=1,t<=0&&r())}),this.batContainer.appendChild(a)});const s=Math.max(...g.map(i=>(i.duration+i.delay)*1e3))+500;setTimeout(r,s)}resize(){this.fogCanvas&&(this.width=window.innerWidth,this.height=window.innerHeight,this.fogCanvas.width=this.width,this.fogCanvas.height=this.height)}setEnabled(t){t&&!this.running?(this.running=!0,this.rafId=requestAnimationFrame(()=>this.loop())):!t&&this.running?(this.running=!1,this.rafId&&cancelAnimationFrame(this.rafId),this.clear(),this.batContainer&&(this.batContainer.style.display="none")):t||(this.clear(),this.batContainer&&(this.batContainer.style.display="none"))}clear(){this.fx&&this.fx.clearRect(0,0,this.width,this.height)}loop(){if(this.running){if(this.clear(),this.fx)for(const t of this.puffs){t.x=(t.x+t.s)%1.3;const r=(t.x-.15)*this.width,s=t.y*this.height,i=this.fx.createRadialGradient(r,s,0,r,s,t.r);i.addColorStop(0,"rgba(120, 96, 168, 0.13)"),i.addColorStop(1,"transparent"),this.fx.fillStyle=i,this.fx.fillRect(r-t.r,s-t.r,t.r*2,t.r*2)}this.rafId=requestAnimationFrame(()=>this.loop())}}}const f=new w;function v(){return typeof window>"u"?!1:(window.location.hostname||"").endsWith("github.io")||window.location.protocol==="file:"}const $={async checkHealth(){if(v())return{online:!1,checking:!1,label:"Statik Mod (Yerel Veri Katmanı)"};try{const e=await fetch("./api/health",{headers:{Accept:"application/json"}});if(!e.ok)throw new Error("API yanıt vermedi");return{online:!0,checking:!1,label:"Node.js API Aktif",details:await e.json()}}catch{return{online:!1,checking:!1,label:"Statik Mod (Yerel Veri Katmanı)"}}},async sendContactMessage(e){if(v()){const s=`Gönderen: ${e.name} (${e.email})
 
 Mesaj:
-${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subject=${encodeURIComponent((e.subject||"Portfolyo İletişim")+" — "+e.name)}&body=${encodeURIComponent(a)}`,{success:!0,message:"Mesajınız e-posta istemcinize aktarıldı."}}const t=await fetch("./api/contact",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(e)}),i=await t.json();if(!t.ok||!i.success)throw new Error(i.error||"Mesaj gönderilirken bir hata oluştu.");return i}},d={hero:{badge:"Selçuk Üniversitesi · Bilgisayar Mühendisliği | HSD Core Team",subtitle:"YAZILIM GELİŞTİRİCİ",title:"Simurg",tagline:"Karanlığın içinden temiz, hızlı ve zarif dijital deneyimler çıkarıyorum.",primaryCta:{label:"Projelerimi İncele",href:"#projects"},secondaryCta:{label:"İletişime Geç",href:"#contact"}},about:{numeral:"I",title:"Hakkımda",subtitle:"Merakla başlayan, mühendislik disipliniyle büyüyen bir yolculuk.",avatar:"./profil.jpg",avatarAlt:"Simurg - İrem Naz Aytar",paragraphs:["Ben Simurg (İrem Naz Aytar). Çocukluğumdan beri bilgisayar ve kodlamayla ilgileniyorum. Kablolarla ve cıvatalarla oynamaktan Arduino kurslarına, oradan da Bilgisayar Mühendisliği bölümüne uzanan heyecan verici bir serüvenin içindeyim.","Henüz gelişimimin ve kariyerimdeki ilerlemenin başlarındayım; ancak yeni teknolojiler keşfetmeye, topluluklarda sorumluluk almaya ve her gün üzerine koyarak ilerlemeye tutkuyla bağlıyım. Mutlu yarınlara!"],highlights:[{label:"Akademik Odak",value:"Bilgisayar Mühendisliği @ Selçuk Üniversitesi"},{label:"Topluluk Rolü",value:"Huawei Student Developers — Core Team"},{label:"Tasarım Yaklaşımı",value:"Gotik Estetik & Modern UI/UX Dengesi"}],stats:[{value:"01+",label:"Ödüllü Proje",detail:"National Quality Label"},{value:"04+",label:"Temel Yetkinlik",detail:"Analitik & Sosyal Beceriler"},{value:"06+",label:"Yetkinlik & Odak",detail:"Mühendislik & İletişim"},{value:"2026",label:"Aktif Yolculuk",detail:"Mühendislik & Topluluk"}]},skills:{categories:[{id:"all",label:"Tümü"},{id:"core",label:"Temel Yetkinlikler"},{id:"tech",label:"Teknik Odak & Araçlar"}],items:[{id:"problem-solving",name:"Problem Çözme",category:"core",tag:"Analitik Düşünce"},{id:"leadership",name:"Liderlik & Organizasyon",category:"core",tag:"HSD Core Team"},{id:"creative-thinking",name:"Yaratıcı Düşünme",category:"core",tag:"UI / UX & Konsept"},{id:"teamwork",name:"Takım Çalışması",category:"core",tag:"Uluslararası İşbirliği"},{id:"arduino-hardware",name:"Arduino & Donanım Temelleri",category:"tech",tag:"Gömülü Sistem Merakı"},{id:"technical-writing",name:"Teknik Yazarlık & İletişim",category:"tech",tag:"Medium & İngilizce"}]},projects:{numeral:"II",title:"Projeler",subtitle:"Seçilmiş çalışmalar ve ödüllü topluluk projeleri.",categories:[],items:[{id:"online-speaking-cafe",numeral:"I",title:"Online Speaking Cafe",category:"community",categoryLabel:"eTwinning · Uluslararası Proje",badge:"National Quality Label Ödüllü",featured:!0,summary:"Öğrencilerin İngilizce konuşma yeteneklerini arttırmayı, dijital araçları öğrenmeyi ve okullar arası işbirliği yapmayı amaçlayan ödüllü bir eTwinning projesi.",description:"Online Speaking Cafe projesi kapsamında öğrencilerin belirlediği güncel konular üzerine İngilizce münazaralar ve etkileşimli konuşma oturumları düzenlendi. Dijital web araçlarının etkin kullanımı ve projeye sağladığım aktif katkılarla okuluma Avrupa standartlarında National Quality Label (Ulusal Kalite Etiketi) kazandırdım.",achievements:["Farklı okullardan öğrencilerle İngilizce münazara ve konuşma oturumları","Modern dijital web araçlarıyla interaktif içerik ve işbirliği üretimi","Aktif katılım ve liderlik ile kazanılan National Quality Label başarısı"],tags:["eTwinning","İngilizce","Web Araçları","Münazara","National Quality Label"],link:"https://school-education.ec.europa.eu/en/etwinning/projects/online-speaking-cafe?prefLang=tr",linkLabel:"eTwinning Sayfasını Aç"},{id:"upcoming-placeholder",numeral:"II",isPlaceholder:!0,title:"Gelecek Projeler",summary:"Şimdilik burada görülecek daha fazla bir şey yok, ama gelecekte niceleri eklenecek. Mutlu yarınlara!"}]},writing:{numeral:"III",title:"Yazılar & Düşünceler",subtitle:"Teknoloji, yazılım yolculuğum ve öğrendiklerim üzerine Medium notlarım.",profileUrl:"https://medium.com/@iremnaytar5115",handle:"@iremnaytar5115",featuredCard:{badge:"Medium Yayınlarım",title:"Simurg’un Kaleminden Teknoloji & Gelişim Notları",description:"Bilgisayar mühendisliği serüvenimde karşılaştığım kavramları, yazılım dünyasına dair gözlemlerimi ve öğrenme sürecimi Medium profilimde paylaşıyorum.",topics:["Yazılım Geliştirme","Bilgisayar Mühendisliği","Teknoloji Notları","Kişisel Gelişim"],ctaLabel:"Medium Profilimde Yazıları Oku"}},journey:{numeral:"IV",title:"Deneyim & Eğitim",subtitle:"Akademik temel ve teknoloji topluluklarındaki aktif sorumluluklarım.",experience:[{id:"hsd-core-team",role:"Teknik Etkinlik Komite Üyesi",organization:"Huawei Student Developers (HSD)",period:"2026 – Günümüz",badge:"Core Team Member",description:"Geliştirici ekosistemine yönelik teknik etkinliklerin, atölyelerin ve seminerlerin kurgulanması, konuşmacı ve içerik koordinasyonunun sağlanması süreçlerinde aktif Core Team üyesi olarak görev alıyorum.",skills:["Etkinlik Yönetimi","Teknik Topluluk","Takım Çalışması","Liderlik"]}],education:[{id:"selcuk-ce",degree:"Bilgisayar Mühendisliği (Lisans)",institution:"Selçuk Üniversitesi",period:"2026 – Günümüz",badge:"Mühendislik Fakültesi",description:"Algoritma ve programlama, bilgisayar bilimleri, yazılım tasarımı ve donanım temelleri üzerine kapsamlı mühendislik eğitimi.",skills:["Algoritmalar","Yazılım Mühendisliği","Bilgisayar Mimarisi","Problem Çözme"]}]},contact:{numeral:"V",title:"İletişim",subtitle:"Birlikte üretmek, projeler üzerine konuşmak veya tanışmak için bana ulaşabilirsiniz.",email:"iremnaytar5115@gmail.com",availability:"Projeler, topluluk işbirlikleri ve staj/öğrenci programları için iletişime açık.",channels:[{id:"email",label:"E-posta",value:"iremnaytar5115@gmail.com",href:"mailto:iremnaytar5115@gmail.com",actionLabel:"E-posta Gönder",icon:"mail"},{id:"github",label:"GitHub",value:"github.com/Simurg330",href:"https://github.com/Simurg330",actionLabel:"Repoları Gör",icon:"github"},{id:"linkedin",label:"LinkedIn",value:"İrem Naz Aytar",href:"https://www.linkedin.com/in/irem-naz-aytar-099982439",actionLabel:"Bağlantı Kur",icon:"linkedin"},{id:"medium",label:"Medium",value:"@iremnaytar5115",href:"https://medium.com/@iremnaytar5115",actionLabel:"Yazıları Oku",icon:"book"}]}};function $(e){const t=m.navigation.map(a=>{const r=e.activeSection===a.id;return`
+${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subject=${encodeURIComponent((e.subject||"Portfolyo İletişim")+" — "+e.name)}&body=${encodeURIComponent(s)}`,{success:!0,message:"Mesajınız e-posta istemcinize aktarıldı."}}const t=await fetch("./api/contact",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(e)}),r=await t.json();if(!t.ok||!r.success)throw new Error(r.error||"Mesaj gönderilirken bir hata oluştu.");return r}},c={hero:{badge:"Selçuk Üniversitesi · Bilgisayar Mühendisliği | HSD Core Team",subtitle:"YAZILIM GELİŞTİRİCİ",title:"Simurg",tagline:"Karanlığın içinden temiz, hızlı ve zarif dijital deneyimler çıkarıyorum.",primaryCta:{label:"Projelerimi İncele",href:"#projects"},secondaryCta:{label:"İletişime Geç",href:"#contact"}},about:{numeral:"I",title:"Hakkımda",subtitle:"Merakla başlayan, mühendislik disipliniyle büyüyen bir yolculuk.",avatar:"./profil.jpg",avatarAlt:"Simurg - İrem Naz Aytar",paragraphs:["Ben Simurg (İrem Naz Aytar). Çocukluğumdan beri bilgisayar ve kodlamayla ilgileniyorum. Kablolarla ve cıvatalarla oynamaktan Arduino kurslarına, oradan da Bilgisayar Mühendisliği bölümüne uzanan heyecan verici bir serüvenin içindeyim.","Henüz gelişimimin ve kariyerimdeki ilerlemenin başlarındayım; ancak yeni teknolojiler keşfetmeye, topluluklarda sorumluluk almaya ve her gün üzerine koyarak ilerlemeye tutkuyla bağlıyım. Mutlu yarınlara!"],highlights:[{label:"Akademik Odak",value:"Bilgisayar Mühendisliği @ Selçuk Üniversitesi"},{label:"Topluluk Rolü",value:"Huawei Student Developers — Core Team"},{label:"Tasarım Yaklaşımı",value:"Gotik Estetik & Modern UI/UX Dengesi"}],stats:[{value:"01+",label:"Ödüllü Proje",detail:"National Quality Label"},{value:"04+",label:"Temel Yetkinlik",detail:"Analitik & Sosyal Beceriler"},{value:"06+",label:"Yetkinlik & Odak",detail:"Mühendislik & İletişim"},{value:"2026",label:"Aktif Yolculuk",detail:"Mühendislik & Topluluk"}]},skills:{categories:[{id:"all",label:"Tümü"},{id:"core",label:"Temel Yetkinlikler"},{id:"tech",label:"Teknik Odak & Araçlar"}],items:[{id:"problem-solving",name:"Problem Çözme",category:"core",tag:"Analitik Düşünce"},{id:"leadership",name:"Liderlik & Organizasyon",category:"core",tag:"HSD Core Team"},{id:"creative-thinking",name:"Yaratıcı Düşünme",category:"core",tag:"UI / UX & Konsept"},{id:"teamwork",name:"Takım Çalışması",category:"core",tag:"Uluslararası İşbirliği"},{id:"arduino-hardware",name:"Arduino & Donanım Temelleri",category:"tech",tag:"Gömülü Sistem Merakı"},{id:"technical-writing",name:"Teknik Yazarlık & İletişim",category:"tech",tag:"Medium & İngilizce"}]},projects:{numeral:"II",title:"Projeler",subtitle:"Seçilmiş çalışmalar ve ödüllü topluluk projeleri.",categories:[],items:[{id:"online-speaking-cafe",numeral:"I",title:"Online Speaking Cafe",category:"community",categoryLabel:"eTwinning · Uluslararası Proje",badge:"National Quality Label Ödüllü",featured:!0,summary:"Öğrencilerin İngilizce konuşma yeteneklerini arttırmayı, dijital araçları öğrenmeyi ve okullar arası işbirliği yapmayı amaçlayan ödüllü bir eTwinning projesi.",description:"Online Speaking Cafe projesi kapsamında öğrencilerin belirlediği güncel konular üzerine İngilizce münazaralar ve etkileşimli konuşma oturumları düzenlendi. Dijital web araçlarının etkin kullanımı ve projeye sağladığım aktif katkılarla okuluma Avrupa standartlarında National Quality Label (Ulusal Kalite Etiketi) kazandırdım.",achievements:["Farklı okullardan öğrencilerle İngilizce münazara ve konuşma oturumları","Modern dijital web araçlarıyla interaktif içerik ve işbirliği üretimi","Aktif katılım ve liderlik ile kazanılan National Quality Label başarısı"],tags:["eTwinning","İngilizce","Web Araçları","Münazara","National Quality Label"],link:"https://school-education.ec.europa.eu/en/etwinning/projects/online-speaking-cafe?prefLang=tr",linkLabel:"eTwinning Sayfasını Aç"},{id:"upcoming-placeholder",numeral:"II",isPlaceholder:!0,title:"Gelecek Projeler",summary:"Şimdilik burada görülecek daha fazla bir şey yok, ama gelecekte niceleri eklenecek. Mutlu yarınlara!"}]},writing:{numeral:"III",title:"Yazılar & Düşünceler",subtitle:"Teknoloji, yazılım yolculuğum ve öğrendiklerim üzerine Medium notlarım.",profileUrl:"https://medium.com/@iremnaytar5115",handle:"@iremnaytar5115",featuredCard:{badge:"Medium Yayınlarım",title:"Simurg’un Kaleminden Teknoloji & Gelişim Notları",description:"Bilgisayar mühendisliği serüvenimde karşılaştığım kavramları, yazılım dünyasına dair gözlemlerimi ve öğrenme sürecimi Medium profilimde paylaşıyorum.",topics:["Yazılım Geliştirme","Bilgisayar Mühendisliği","Teknoloji Notları","Kişisel Gelişim"],ctaLabel:"Medium Profilimde Yazıları Oku"}},journey:{numeral:"IV",title:"Deneyim & Eğitim",subtitle:"Akademik temel ve teknoloji topluluklarındaki aktif sorumluluklarım.",experience:[{id:"hsd-core-team",role:"Teknik Etkinlik Komite Üyesi",organization:"Huawei Student Developers (HSD)",period:"2026 – Günümüz",badge:"Core Team Member",description:"Geliştirici ekosistemine yönelik teknik etkinliklerin, atölyelerin ve seminerlerin kurgulanması, konuşmacı ve içerik koordinasyonunun sağlanması süreçlerinde aktif Core Team üyesi olarak görev alıyorum.",skills:["Etkinlik Yönetimi","Teknik Topluluk","Takım Çalışması","Liderlik"]}],education:[{id:"selcuk-ce",degree:"Bilgisayar Mühendisliği (Lisans)",institution:"Selçuk Üniversitesi",period:"2026 – Günümüz",badge:"Mühendislik Fakültesi",description:"Algoritma ve programlama, bilgisayar bilimleri, yazılım tasarımı ve donanım temelleri üzerine kapsamlı mühendislik eğitimi.",skills:["Algoritmalar","Yazılım Mühendisliği","Bilgisayar Mimarisi","Problem Çözme"]}]},contact:{numeral:"V",title:"İletişim",subtitle:"Birlikte üretmek, projeler üzerine konuşmak veya tanışmak için bana ulaşabilirsiniz.",email:"iremnaytar5115@gmail.com",availability:"Projeler, topluluk işbirlikleri ve staj/öğrenci programları için iletişime açık.",channels:[{id:"email",label:"E-posta",value:"iremnaytar5115@gmail.com",href:"mailto:iremnaytar5115@gmail.com",actionLabel:"E-posta Gönder",icon:"mail"},{id:"github",label:"GitHub",value:"github.com/Simurg330",href:"https://github.com/Simurg330",actionLabel:"Repoları Gör",icon:"github"},{id:"linkedin",label:"LinkedIn",value:"İrem Naz Aytar",href:"https://www.linkedin.com/in/irem-naz-aytar-099982439",actionLabel:"Bağlantı Kur",icon:"linkedin"},{id:"medium",label:"Medium",value:"@iremnaytar5115",href:"https://medium.com/@iremnaytar5115",actionLabel:"Yazıları Oku",icon:"book"}]}};function j(e){const t=m.navigation.map(s=>{const i=e.activeSection===s.id;return`
         <a
-          href="#${a.id}"
-          data-nav-link="${a.id}"
-          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 ${r?"text-amethyst-bright":"text-parchment/75 hover:text-amethyst-light"}"
+          href="#${s.id}"
+          data-nav-link="${s.id}"
+          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 ${i?"text-amethyst-bright":"text-parchment/75 hover:text-amethyst-light"}"
         >
-          <span class="text-amethyst/70 mr-1 text-[10px]">${a.numeral}.</span>${a.label}
-          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 ${r?"w-full opacity-100":"w-0 opacity-0"}"></span>
+          <span class="text-amethyst/70 mr-1 text-[10px]">${s.numeral}.</span>${s.label}
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 ${i?"w-full opacity-100":"w-0 opacity-0"}"></span>
         </a>
-      `}).join(""),i=m.navigation.map(a=>{const r=e.activeSection===a.id;return`
+      `}).join(""),r=m.navigation.map(s=>{const i=e.activeSection===s.id;return`
         <a
-          href="#${a.id}"
-          data-mobile-nav="${a.id}"
-          class="flex items-center justify-between px-4 py-3 rounded border transition-all ${r?"bg-amethyst/20 border-amethyst/60 text-amethyst-bright":"bg-nocturne/60 border-amethyst/15 text-parchment/80 hover:border-amethyst/40"}"
+          href="#${s.id}"
+          data-mobile-nav="${s.id}"
+          class="flex items-center justify-between px-4 py-3 rounded border transition-all ${i?"bg-amethyst/20 border-amethyst/60 text-amethyst-bright":"bg-nocturne/60 border-amethyst/15 text-parchment/80 hover:border-amethyst/40"}"
         >
-          <span class="font-display text-xs tracking-[0.2em] uppercase">${a.label}</span>
-          <span class="font-gothic text-lg text-amethyst">${a.numeral}</span>
+          <span class="font-display text-xs tracking-[0.2em] uppercase">${s.label}</span>
+          <span class="font-gothic text-lg text-amethyst">${s.numeral}</span>
         </a>
       `}).join("");return`
     <!-- Okuma İlerleme Çubuğu -->
@@ -91,7 +206,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
       ${e.mobileMenuOpen?`
         <div class="lg:hidden bg-obsidian/95 backdrop-blur-xl border-b border-amethyst/30 px-5 pt-3 pb-6 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            ${i}
+            ${r}
           </div>
           <div class="pt-2 flex items-center justify-between border-t border-amethyst/15 text-xs text-amethyst-muted">
             <span>${e.serverStatus.label}</span>
@@ -106,7 +221,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       `:""}
     </header>
-  `}function j(){const{hero:e}=d;return`
+  `}function M(){const{hero:e}=c;return`
     <section
       id="home"
       class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 overflow-hidden"
@@ -184,22 +299,22 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         Keşfet ▾
       </a>
     </section>
-  `}function M(){const{about:e}=d,t=e.paragraphs.map(r=>`
+  `}function S(){const{about:e}=c,t=e.paragraphs.map(i=>`
       <p class="text-parchment/90 font-sans text-base sm:text-[17px] leading-relaxed">
-        ${r}
+        ${i}
       </p>
-    `).join(""),i=e.highlights.map(r=>`
+    `).join(""),r=e.highlights.map(i=>`
       <div class="p-3.5 rounded bg-sanctum/70 border border-amethyst/20 flex flex-col justify-between">
-        <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst">${r.label}</span>
-        <span class="mt-1 font-sans text-xs sm:text-sm font-medium text-amethyst-bright">${r.value}</span>
+        <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst">${i.label}</span>
+        <span class="mt-1 font-sans text-xs sm:text-sm font-medium text-amethyst-bright">${i.value}</span>
       </div>
-    `).join(""),a=e.stats.map(r=>`
+    `).join(""),s=e.stats.map(i=>`
       <div class="gothic-card p-5 text-center">
-        <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">${r.value}</b>
+        <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">${i.value}</b>
         <span class="mt-1 block font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-bright">
-          ${r.label}
+          ${i.label}
         </span>
-        <span class="mt-1 block font-sans text-xs text-amethyst-muted">${r.detail}</span>
+        <span class="mt-1 block font-sans text-xs text-amethyst-muted">${i.detail}</span>
       </div>
     `).join("");return`
     <section id="about" class="py-20 px-5 sm:px-8 max-w-6xl mx-auto border-t border-amethyst/15">
@@ -246,33 +361,33 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
           <div class="gothic-card p-6 sm:p-8 space-y-4">
             ${t}
             <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-amethyst/15">
-              ${i}
+              ${r}
             </div>
           </div>
 
           <!-- İstatistik Kartları -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            ${a}
+            ${s}
           </div>
         </div>
       </div>
     </section>
-  `}function S(e){const{skills:t}=d,i=e.skillCategory==="all"?t.items:t.items.filter(s=>s.category===e.skillCategory),a=t.categories.map(s=>{const l=e.skillCategory===s.id;return`
+  `}function C(e){const{skills:t}=c,r=e.skillCategory==="all"?t.items:t.items.filter(a=>a.category===e.skillCategory),s=t.categories.map(a=>{const n=e.skillCategory===a.id;return`
         <button
           type="button"
-          data-skill-filter="${s.id}"
-          class="filter-pill ${l?"filter-pill-active":"filter-pill-idle"}"
+          data-skill-filter="${a.id}"
+          class="filter-pill ${n?"filter-pill-active":"filter-pill-idle"}"
         >
-          ${s.label}
+          ${a.label}
         </button>
-      `}).join(""),r=i.map(s=>`
+      `}).join(""),i=r.map(a=>`
       <div class="gothic-card p-5 flex items-center justify-between gap-3">
         <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
           <span class="text-amethyst text-xs">◆</span>
-          <span>${s.name}</span>
+          <span>${a.name}</span>
         </h4>
         <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
-          ${s.tag}
+          ${a.tag}
         </span>
       </div>
     `).join("");return`
@@ -294,27 +409,27 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
 
         <div class="flex flex-wrap gap-2">
-          ${a}
+          ${s}
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        ${r}
+        ${i}
       </div>
     </section>
-  `}function C(e){const{projects:t}=d,i=!e.projectCategory||e.projectCategory==="all"?t.items:t.items.filter(s=>s.category===e.projectCategory),a=(t.categories||[]).map(s=>{const l=e.projectCategory===s.id;return`
+  `}function z(e){const{projects:t}=c,r=!e.projectCategory||e.projectCategory==="all"?t.items:t.items.filter(a=>a.category===e.projectCategory),s=(t.categories||[]).map(a=>{const n=e.projectCategory===a.id;return`
         <button
           type="button"
-          data-project-filter="${s.id}"
-          class="filter-pill ${l?"filter-pill-active":"filter-pill-idle"}"
+          data-project-filter="${a.id}"
+          class="filter-pill ${n?"filter-pill-active":"filter-pill-idle"}"
         >
-          ${s.label}
+          ${a.label}
         </button>
-      `}).join(""),r=i.map(s=>{if(s.isPlaceholder)return`
+      `}).join(""),i=r.map(a=>{if(a.isPlaceholder)return`
           <article class="gothic-card h-full p-7 sm:p-9 flex flex-col items-center justify-center text-center border-dashed border-amethyst/30 hover:translate-y-0 hover:shadow-none select-none">
             <!-- Arka Plan Romen Rakamı -->
             <span class="absolute top-4 right-6 font-gothic text-5xl text-amethyst/15 select-none">
-              ${s.numeral}
+              ${a.numeral}
             </span>
 
             <div class="max-w-md mx-auto py-8 flex flex-col items-center">
@@ -327,7 +442,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
               </span>
 
               <p class="font-serif italic text-xl sm:text-2xl text-amethyst-bright leading-relaxed">
-                "${s.summary}"
+                "${a.summary}"
               </p>
 
               <div class="mt-6 flex items-center justify-center gap-3 text-amethyst/40">
@@ -337,43 +452,43 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
               </div>
             </div>
           </article>
-        `;const l=(s.tags||[]).map(c=>`
+        `;const n=(a.tags||[]).map(d=>`
           <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">
-            ${c}
+            ${d}
           </span>
-        `).join(""),p=(s.achievements||[]).map(c=>`
+        `).join(""),p=(a.achievements||[]).map(d=>`
           <li class="flex items-start gap-2 text-xs sm:text-sm text-parchment/80 font-sans">
             <span class="text-amethyst mt-0.5">✦</span>
-            <span>${c}</span>
+            <span>${d}</span>
           </li>
         `).join("");return`
         <article class="gothic-card h-full p-7 flex flex-col justify-between group">
           <!-- Arka Plan Romen Rakamı -->
           <span class="absolute top-4 right-6 font-gothic text-5xl text-amethyst/15 group-hover:text-amethyst/30 transition-colors select-none">
-            ${s.numeral}
+            ${a.numeral}
           </span>
 
           <div>
             <!-- Üst Kategori & Ödül Rozeti -->
             <div class="flex flex-wrap items-center gap-2 mb-3 pr-10">
               <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst-muted">
-                ${s.categoryLabel}
+                ${a.categoryLabel}
               </span>
-              ${s.badge?`
+              ${a.badge?`
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-sans font-medium bg-amethyst/20 border border-amethyst/45 text-amethyst-bright">
-                  ★ ${s.badge}
+                  ★ ${a.badge}
                 </span>
               `:""}
             </div>
 
             <!-- Proje Başlığı -->
             <h3 class="font-display text-xl sm:text-2xl text-amethyst-bright tracking-wide mb-3 group-hover:text-amethyst-light transition-colors">
-              ${s.title}
+              ${a.title}
             </h3>
 
             <!-- Özet -->
             <p class="font-sans text-sm sm:text-[15px] text-parchment/85 leading-relaxed mb-4">
-              ${s.summary}
+              ${a.summary}
             </p>
 
             <!-- Kazanımlar Listesi -->
@@ -385,27 +500,27 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
           <div>
             <!-- Etiketler -->
             <div class="flex flex-wrap gap-2 mb-6">
-              ${l}
+              ${n}
             </div>
 
             <!-- Aksiyon Çubuğu -->
             <div class="pt-4 border-t border-amethyst/15 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
-                data-open-project="${s.id}"
+                data-open-project="${a.id}"
                 class="font-display text-xs tracking-[0.18em] uppercase text-amethyst-light hover:text-amethyst-bright inline-flex items-center gap-1.5 transition-colors"
               >
                 <span>Detayları İncele</span>
                 <span>✦</span>
               </button>
 
-              ${s.link?`
+              ${a.link?`
                 <a
-                  href="${s.link}"
-                  ${s.link.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
+                  href="${a.link}"
+                  ${a.link.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
                   class="px-3.5 py-1.5 bg-amethyst/15 hover:bg-amethyst/30 border border-amethyst/40 text-amethyst-bright font-display text-[11px] tracking-[0.16em] uppercase transition-all"
                 >
-                  ${s.linkLabel||"Projeyi Gör"} →
+                  ${a.linkLabel||"Projeyi Gör"} →
                 </a>
               `:""}
             </div>
@@ -430,22 +545,22 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
           </p>
         </div>
 
-        ${a?`
+        ${s?`
           <!-- Kategori Sekmeleri -->
           <div class="flex flex-wrap gap-2">
-            ${a}
+            ${s}
           </div>
         `:""}
       </div>
 
       <!-- Proje Kartları Grid (2 Kart Ortalı & Simetrik Düzen) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch max-w-5xl mx-auto">
-        ${r}
+        ${i}
       </div>
     </section>
-  `}function z(){const{writing:e}=d,t=e.featuredCard.topics.map(i=>`
+  `}function A(){const{writing:e}=c,t=e.featuredCard.topics.map(r=>`
       <span class="px-3 py-1 text-xs font-display tracking-wider border border-amethyst/30 bg-obsidian/60 text-amethyst-light">
-        ◆ ${i}
+        ◆ ${r}
       </span>
     `).join("");return`
     <!-- III. YAZILAR BÖLÜMÜ -->
@@ -506,55 +621,55 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </section>
-  `}function A(){const{journey:e}=d,t=e.experience.map(a=>`
+  `}function E(){const{journey:e}=c,t=e.experience.map(s=>`
       <div class="relative pl-8 pb-4">
         <span class="absolute left-0 top-6 w-3.5 h-3.5 rotate-45 bg-obsidian border-2 border-amethyst shadow-glow"></span>
         <div class="gothic-card p-6 sm:p-7">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="font-display text-xs tracking-[0.18em] uppercase text-amethyst">
-              ${a.period}
+              ${s.period}
             </span>
             <span class="px-2.5 py-0.5 rounded text-xs font-sans font-medium bg-amethyst/20 border border-amethyst/40 text-amethyst-bright">
-              ${a.badge}
+              ${s.badge}
             </span>
           </div>
           <h4 class="font-display text-lg sm:text-xl text-amethyst-bright mb-1">
-            ${a.role}
+            ${s.role}
           </h4>
           <p class="font-serif italic text-base sm:text-lg text-amethyst-light mb-3">
-            ${a.organization}
+            ${s.organization}
           </p>
           <p class="font-sans text-sm text-parchment/80 leading-relaxed mb-4">
-            ${a.description}
+            ${s.description}
           </p>
           <div class="flex flex-wrap gap-2">
-            ${a.skills.map(r=>`<span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">${r}</span>`).join("")}
+            ${s.skills.map(i=>`<span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">${i}</span>`).join("")}
           </div>
         </div>
       </div>
-    `).join(""),i=e.education.map(a=>`
+    `).join(""),r=e.education.map(s=>`
       <div class="relative pl-8 pb-4">
         <span class="absolute left-0 top-6 w-3.5 h-3.5 rotate-45 bg-obsidian border-2 border-amethyst-light shadow-glow"></span>
         <div class="gothic-card p-6 sm:p-7">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="font-display text-xs tracking-[0.18em] uppercase text-amethyst">
-              ${a.period}
+              ${s.period}
             </span>
             <span class="px-2.5 py-0.5 rounded text-xs font-sans font-medium bg-sanctum border border-amethyst/35 text-amethyst-light">
-              ${a.badge}
+              ${s.badge}
             </span>
           </div>
           <h4 class="font-display text-lg sm:text-xl text-amethyst-bright mb-1">
-            ${a.degree}
+            ${s.degree}
           </h4>
           <p class="font-serif italic text-base sm:text-lg text-amethyst-light mb-3">
-            ${a.institution}
+            ${s.institution}
           </p>
           <p class="font-sans text-sm text-parchment/80 leading-relaxed mb-4">
-            ${a.description}
+            ${s.description}
           </p>
           <div class="flex flex-wrap gap-2">
-            ${a.skills.map(r=>`<span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">${r}</span>`).join("")}
+            ${s.skills.map(i=>`<span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">${i}</span>`).join("")}
           </div>
         </div>
       </div>
@@ -599,27 +714,27 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
             </h3>
           </div>
           <div class="relative before:content-[''] before:absolute before:left-[6px] before:top-6 before:bottom-4 before:w-[1px] before:bg-gradient-to-b before:from-amethyst-light before:to-transparent">
-            ${i}
+            ${r}
           </div>
         </div>
       </div>
     </section>
-  `}function E(e){switch(e){case"mail":return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';case"github":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>';case"linkedin":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>';default:return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'}}function P(e){const{contact:t}=d,i=t.channels.map(a=>`
+  `}function B(e){switch(e){case"mail":return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';case"github":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>';case"linkedin":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>';default:return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'}}function L(e){const{contact:t}=c,r=t.channels.map(s=>`
       <a
-        href="${a.href}"
-        ${a.href.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
+        href="${s.href}"
+        ${s.href.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
         class="gothic-card p-5 flex items-center justify-between gap-4 group"
       >
         <div class="flex items-center gap-3.5 min-w-0">
           <div class="w-10 h-10 rounded bg-sanctum border border-amethyst/30 flex items-center justify-center text-amethyst-light group-hover:text-amethyst-bright group-hover:border-amethyst transition-colors shrink-0">
-            ${E(a.icon)}
+            ${B(s.icon)}
           </div>
           <div class="min-w-0">
             <span class="block font-display text-xs tracking-[0.16em] uppercase text-amethyst-muted">
-              ${a.label}
+              ${s.label}
             </span>
             <span class="block font-sans text-sm text-amethyst-bright truncate">
-              ${a.value}
+              ${s.value}
             </span>
           </div>
         </div>
@@ -663,11 +778,11 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          ${i}
+          ${r}
         </div>
       </div>
     </section>
-  `}function T(e){const t=e.selectedProject,i=t?`
+  `}function P(e){const t=e.selectedProject,r=t?`
     <div
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md"
       data-action="backdrop-close"
@@ -705,17 +820,17 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
             Öne Çıkan Kazanımlar & Detaylar
           </h4>
           <ul class="space-y-2 border-l-2 border-amethyst/40 pl-4">
-            ${(t.achievements||[]).map(s=>`
+            ${(t.achievements||[]).map(a=>`
               <li class="font-sans text-xs sm:text-sm text-parchment/85 flex items-start gap-2">
                 <span class="text-amethyst">✦</span>
-                <span>${s}</span>
+                <span>${a}</span>
               </li>
             `).join("")}
           </ul>
         </div>
 
         <div class="flex flex-wrap gap-2 mb-7">
-          ${(t.tags||[]).map(s=>`<span class="px-3 py-1 text-xs font-display border border-amethyst/30 bg-sanctum text-amethyst-light">${s}</span>`).join("")}
+          ${(t.tags||[]).map(a=>`<span class="px-3 py-1 text-xs font-display border border-amethyst/30 bg-sanctum text-amethyst-light">${a}</span>`).join("")}
         </div>
 
         <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-amethyst/20">
@@ -736,7 +851,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </div>
-  `:"",a=e.architectureModalOpen?`
+  `:"",s=e.architectureModalOpen?`
     <div
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md"
       data-action="backdrop-close"
@@ -763,21 +878,21 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </p>
 
         <div class="space-y-3 mb-6">
-          ${m.architectureLayers.map((s,l)=>`
+          ${m.architectureLayers.map((a,n)=>`
             <div class="p-3.5 rounded bg-sanctum/80 border border-amethyst/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="flex items-center gap-3">
                 <span class="w-7 h-7 rounded bg-amethyst/20 border border-amethyst/40 font-display text-xs text-amethyst-bright flex items-center justify-center">
-                  0${l+1}
+                  0${n+1}
                 </span>
                 <div>
                   <h4 class="font-display text-xs tracking-wider uppercase text-amethyst-bright">
-                    ${s.name}
+                    ${a.name}
                   </h4>
-                  <p class="font-sans text-xs text-parchment/75">${s.tech}</p>
+                  <p class="font-sans text-xs text-parchment/75">${a.tech}</p>
                 </div>
               </div>
               <code class="text-[11px] font-mono px-2.5 py-1 rounded bg-obsidian/80 border border-amethyst/20 text-amethyst-light">
-                ${s.path}
+                ${a.path}
               </code>
             </div>
           `).join("")}
@@ -792,15 +907,15 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </div>
-  `:"",r=e.toast?`
+  `:"",i=e.toast?`
     <div class="fixed bottom-6 right-6 z-50 gothic-card px-5 py-3.5 border-amethyst shadow-glow-lg flex items-center gap-3 max-w-sm">
       <span class="text-amethyst-light text-lg">✦</span>
       <p class="font-sans text-xs sm:text-sm text-amethyst-bright">${e.toast.message}</p>
     </div>
   `:"";return`
-    ${i}
-    ${a}
     ${r}
+    ${s}
+    ${i}
 
     <footer class="relative z-10 border-t border-amethyst/20 bg-obsidian/90 py-12 px-5 sm:px-8 text-center">
       <div class="max-w-6xl mx-auto flex flex-col items-center gap-4">
@@ -828,23 +943,23 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </footer>
-  `}function K(e){const t=m.navigation.map(a=>{const r=e.activeSection===a.id;return`
+  `}function K(e){const t=m.navigation.map(s=>{const i=e.activeSection===s.id;return`
         <a
-          href="#${a.id}"
-          data-nav-link="${a.id}"
-          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 ${r?"text-amethyst-bright":"text-parchment/75 hover:text-amethyst-light"}"
+          href="#${s.id}"
+          data-nav-link="${s.id}"
+          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 ${i?"text-amethyst-bright":"text-parchment/75 hover:text-amethyst-light"}"
         >
-          <span class="text-amethyst/70 mr-1 text-[10px]">${a.numeral}.</span>${a.label}
-          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 ${r?"w-full opacity-100":"w-0 opacity-0"}"></span>
+          <span class="text-amethyst/70 mr-1 text-[10px]">${s.numeral}.</span>${s.label}
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 ${i?"w-full opacity-100":"w-0 opacity-0"}"></span>
         </a>
-      `}).join(""),i=m.navigation.map(a=>{const r=e.activeSection===a.id;return`
+      `}).join(""),r=m.navigation.map(s=>{const i=e.activeSection===s.id;return`
         <a
-          href="#${a.id}"
-          data-mobile-nav="${a.id}"
-          class="flex items-center justify-between px-4 py-3 rounded border transition-all ${r?"bg-amethyst/20 border-amethyst/60 text-amethyst-bright":"bg-nocturne/60 border-amethyst/15 text-parchment/80 hover:border-amethyst/40"}"
+          href="#${s.id}"
+          data-mobile-nav="${s.id}"
+          class="flex items-center justify-between px-4 py-3 rounded border transition-all ${i?"bg-amethyst/20 border-amethyst/60 text-amethyst-bright":"bg-nocturne/60 border-amethyst/15 text-parchment/80 hover:border-amethyst/40"}"
         >
-          <span class="font-display text-xs tracking-[0.2em] uppercase">${a.label}</span>
-          <span class="font-gothic text-lg text-amethyst">${a.numeral}</span>
+          <span class="font-display text-xs tracking-[0.2em] uppercase">${s.label}</span>
+          <span class="font-gothic text-lg text-amethyst">${s.numeral}</span>
         </a>
       `}).join("");return`
     <!-- Okuma İlerleme Çubuğu -->
@@ -918,7 +1033,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
       ${e.mobileMenuOpen?`
         <div class="lg:hidden bg-obsidian/95 backdrop-blur-xl border-b border-amethyst/30 px-5 pt-3 pb-6 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            ${i}
+            ${r}
           </div>
           <div class="pt-2 flex items-center justify-between border-t border-amethyst/15 text-xs text-amethyst-muted">
             <span>${e.serverStatus.label}</span>
@@ -933,7 +1048,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       `:""}
     </header>
-  `}function B(){const{hero:e}=d;return`
+  `}function T(){const{hero:e}=c;return`
     <section
       id="home"
       class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 overflow-hidden"
@@ -1011,39 +1126,39 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         Keşfet ▾
       </a>
     </section>
-  `}function L(e){const{about:t,skills:i}=d,a=e.skillCategory==="all"?i.items:i.items.filter(n=>n.category===e.skillCategory),r=t.paragraphs.map(n=>`
+  `}function I(e){const{about:t,skills:r}=c,s=e.skillCategory==="all"?r.items:r.items.filter(l=>l.category===e.skillCategory),i=t.paragraphs.map(l=>`
       <p class="text-parchment/90 font-sans text-base sm:text-[17px] leading-relaxed">
-        ${n}
+        ${l}
       </p>
-    `).join(""),s=t.highlights.map(n=>`
+    `).join(""),a=t.highlights.map(l=>`
       <div class="p-3.5 rounded bg-sanctum/70 border border-amethyst/20 flex flex-col justify-between">
-        <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst">${n.label}</span>
-        <span class="mt-1 font-sans text-xs sm:text-sm font-medium text-amethyst-bright">${n.value}</span>
+        <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst">${l.label}</span>
+        <span class="mt-1 font-sans text-xs sm:text-sm font-medium text-amethyst-bright">${l.value}</span>
       </div>
-    `).join(""),l=t.stats.map(n=>`
+    `).join(""),n=t.stats.map(l=>`
       <div class="gothic-card p-5 text-center">
-        <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">${n.value}</b>
+        <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">${l.value}</b>
         <span class="mt-1 block font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-bright">
-          ${n.label}
+          ${l.label}
         </span>
-        <span class="mt-1 block font-sans text-xs text-amethyst-muted">${n.detail}</span>
+        <span class="mt-1 block font-sans text-xs text-amethyst-muted">${l.detail}</span>
       </div>
-    `).join(""),p=i.categories.map(n=>{const h=e.skillCategory===n.id;return`
+    `).join(""),p=r.categories.map(l=>{const h=e.skillCategory===l.id;return`
         <button
           type="button"
-          data-skill-filter="${n.id}"
+          data-skill-filter="${l.id}"
           class="filter-pill ${h?"filter-pill-active":"filter-pill-idle"}"
         >
-          ${n.label}
+          ${l.label}
         </button>
-      `}).join(""),c=a.map(n=>`
+      `}).join(""),d=s.map(l=>`
       <div class="gothic-card p-5 flex items-center justify-between gap-3">
         <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
           <span class="text-amethyst text-xs">◆</span>
-          <span>${n.name}</span>
+          <span>${l.name}</span>
         </h4>
         <span class="px-3 py-1 text-[11px] font-sans rounded bg-amethyst/15 border border-amethyst/30 text-amethyst-light shrink-0">
-          ${n.tag}
+          ${l.tag}
         </span>
       </div>
     `).join("");return`
@@ -1089,15 +1204,15 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         <!-- Hikaye ve Öne Çıkanlar -->
         <div class="lg:col-span-8 space-y-6">
           <div class="gothic-card p-6 sm:p-8 space-y-4">
-            ${r}
+            ${i}
             <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-amethyst/15">
-              ${s}
+              ${a}
             </div>
           </div>
 
           <!-- İstatistik Kartları -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            ${l}
+            ${n}
           </div>
         </div>
       </div>
@@ -1119,23 +1234,23 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          ${c}
+          ${d}
         </div>
       </div>
     </section>
-  `}function I(e){const{projects:t}=d,i=!e.projectCategory||e.projectCategory==="all"?t.items:t.items.filter(s=>s.category===e.projectCategory),a=(t.categories||[]).map(s=>{const l=e.projectCategory===s.id;return`
+  `}function H(e){const{projects:t}=c,r=!e.projectCategory||e.projectCategory==="all"?t.items:t.items.filter(a=>a.category===e.projectCategory),s=(t.categories||[]).map(a=>{const n=e.projectCategory===a.id;return`
         <button
           type="button"
-          data-project-filter="${s.id}"
-          class="filter-pill ${l?"filter-pill-active":"filter-pill-idle"}"
+          data-project-filter="${a.id}"
+          class="filter-pill ${n?"filter-pill-active":"filter-pill-idle"}"
         >
-          ${s.label}
+          ${a.label}
         </button>
-      `}).join(""),r=i.map(s=>{if(s.isPlaceholder)return`
+      `}).join(""),i=r.map(a=>{if(a.isPlaceholder)return`
           <article class="gothic-card h-full p-7 sm:p-9 flex flex-col items-center justify-center text-center border-dashed border-amethyst/30 hover:translate-y-0 hover:shadow-none select-none">
             <!-- Arka Plan Romen Rakamı -->
             <span class="absolute top-4 right-6 font-gothic text-5xl text-amethyst/15 select-none">
-              ${s.numeral}
+              ${a.numeral}
             </span>
 
             <div class="max-w-md mx-auto py-8 flex flex-col items-center">
@@ -1148,7 +1263,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
               </span>
 
               <p class="font-serif italic text-xl sm:text-2xl text-amethyst-bright leading-relaxed">
-                "${s.summary}"
+                "${a.summary}"
               </p>
 
               <div class="mt-6 flex items-center justify-center gap-3 text-amethyst/40">
@@ -1158,43 +1273,43 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
               </div>
             </div>
           </article>
-        `;const l=(s.tags||[]).map(c=>`
+        `;const n=(a.tags||[]).map(d=>`
           <span class="px-2.5 py-1 text-[11px] font-display tracking-wider border border-amethyst/30 bg-sanctum/70 text-amethyst-light">
-            ${c}
+            ${d}
           </span>
-        `).join(""),p=(s.achievements||[]).map(c=>`
+        `).join(""),p=(a.achievements||[]).map(d=>`
           <li class="flex items-start gap-2 text-xs sm:text-sm text-parchment/80 font-sans">
             <span class="text-amethyst mt-0.5">✦</span>
-            <span>${c}</span>
+            <span>${d}</span>
           </li>
         `).join("");return`
         <article class="gothic-card h-full p-7 flex flex-col justify-between group">
           <!-- Arka Plan Romen Rakamı -->
           <span class="absolute top-4 right-6 font-gothic text-5xl text-amethyst/15 group-hover:text-amethyst/30 transition-colors select-none">
-            ${s.numeral}
+            ${a.numeral}
           </span>
 
           <div>
             <!-- Üst Kategori & Ödül Rozeti -->
             <div class="flex flex-wrap items-center gap-2 mb-3 pr-10">
               <span class="font-display text-[10px] tracking-[0.18em] uppercase text-amethyst-muted">
-                ${s.categoryLabel}
+                ${a.categoryLabel}
               </span>
-              ${s.badge?`
+              ${a.badge?`
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-sans font-medium bg-amethyst/20 border border-amethyst/45 text-amethyst-bright">
-                  ★ ${s.badge}
+                  ★ ${a.badge}
                 </span>
               `:""}
             </div>
 
             <!-- Proje Başlığı -->
             <h3 class="font-display text-xl sm:text-2xl text-amethyst-bright tracking-wide mb-3 group-hover:text-amethyst-light transition-colors">
-              ${s.title}
+              ${a.title}
             </h3>
 
             <!-- Özet -->
             <p class="font-sans text-sm sm:text-[15px] text-parchment/85 leading-relaxed mb-4">
-              ${s.summary}
+              ${a.summary}
             </p>
 
             <!-- Kazanımlar Listesi -->
@@ -1206,27 +1321,27 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
           <div>
             <!-- Etiketler -->
             <div class="flex flex-wrap gap-2 mb-6">
-              ${l}
+              ${n}
             </div>
 
             <!-- Aksiyon Çubuğu -->
             <div class="pt-4 border-t border-amethyst/15 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
-                data-open-project="${s.id}"
+                data-open-project="${a.id}"
                 class="font-display text-xs tracking-[0.18em] uppercase text-amethyst-light hover:text-amethyst-bright inline-flex items-center gap-1.5 transition-colors"
               >
                 <span>Detayları İncele</span>
                 <span>✦</span>
               </button>
 
-              ${s.link?`
+              ${a.link?`
                 <a
-                  href="${s.link}"
-                  ${s.link.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
+                  href="${a.link}"
+                  ${a.link.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
                   class="px-3.5 py-1.5 bg-amethyst/15 hover:bg-amethyst/30 border border-amethyst/40 text-amethyst-bright font-display text-[11px] tracking-[0.16em] uppercase transition-all"
                 >
-                  ${s.linkLabel||"Projeyi Gör"} →
+                  ${a.linkLabel||"Projeyi Gör"} →
                 </a>
               `:""}
             </div>
@@ -1251,72 +1366,72 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
           </p>
         </div>
 
-        ${a?`
+        ${s?`
           <!-- Kategori Sekmeleri -->
           <div class="flex flex-wrap gap-2">
-            ${a}
+            ${s}
           </div>
         `:""}
       </div>
 
       <!-- Proje Kartları Grid (2 Kart Ortalı & Simetrik Düzen) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch max-w-5xl mx-auto">
-        ${r}
+        ${i}
       </div>
     </section>
-  `}function H(){const{writing:e,journey:t}=d,i=e.featuredCard.topics.map(s=>`
+  `}function D(){const{writing:e,journey:t}=c,r=e.featuredCard.topics.map(a=>`
       <span class="px-3 py-1 text-xs font-display tracking-wider border border-amethyst/30 bg-obsidian/60 text-amethyst-light">
-        ◆ ${s}
+        ◆ ${a}
       </span>
-    `).join(""),a=t.experience.map(s=>`
+    `).join(""),s=t.experience.map(a=>`
       <div class="relative pl-8 pb-4">
         <span class="absolute left-0 top-6 w-3.5 h-3.5 rotate-45 bg-obsidian border-2 border-amethyst shadow-glow"></span>
         <div class="gothic-card p-6 sm:p-7">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="font-display text-xs tracking-[0.18em] uppercase text-amethyst">
-              ${s.period}
+              ${a.period}
             </span>
             <span class="px-2.5 py-0.5 rounded text-xs font-sans font-medium bg-amethyst/20 border border-amethyst/40 text-amethyst-bright">
-              ${s.badge}
+              ${a.badge}
             </span>
           </div>
           <h4 class="font-display text-lg sm:text-xl text-amethyst-bright mb-1">
-            ${s.role}
+            ${a.role}
           </h4>
           <p class="font-serif italic text-base sm:text-lg text-amethyst-light mb-3">
-            ${s.organization}
+            ${a.organization}
           </p>
           <p class="font-sans text-sm text-parchment/80 leading-relaxed mb-4">
-            ${s.description}
+            ${a.description}
           </p>
           <div class="flex flex-wrap gap-2">
-            ${s.skills.map(l=>`<span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">${l}</span>`).join("")}
+            ${a.skills.map(n=>`<span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">${n}</span>`).join("")}
           </div>
         </div>
       </div>
-    `).join(""),r=t.education.map(s=>`
+    `).join(""),i=t.education.map(a=>`
       <div class="relative pl-8 pb-4">
         <span class="absolute left-0 top-6 w-3.5 h-3.5 rotate-45 bg-obsidian border-2 border-amethyst-light shadow-glow"></span>
         <div class="gothic-card p-6 sm:p-7">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="font-display text-xs tracking-[0.18em] uppercase text-amethyst">
-              ${s.period}
+              ${a.period}
             </span>
             <span class="px-2.5 py-0.5 rounded text-xs font-sans font-medium bg-sanctum border border-amethyst/35 text-amethyst-light">
-              ${s.badge}
+              ${a.badge}
             </span>
           </div>
           <h4 class="font-display text-lg sm:text-xl text-amethyst-bright mb-1">
-            ${s.degree}
+            ${a.degree}
           </h4>
           <p class="font-serif italic text-base sm:text-lg text-amethyst-light mb-3">
-            ${s.institution}
+            ${a.institution}
           </p>
           <p class="font-sans text-sm text-parchment/80 leading-relaxed mb-4">
-            ${s.description}
+            ${a.description}
           </p>
           <div class="flex flex-wrap gap-2">
-            ${s.skills.map(l=>`<span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">${l}</span>`).join("")}
+            ${a.skills.map(n=>`<span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">${n}</span>`).join("")}
           </div>
         </div>
       </div>
@@ -1361,7 +1476,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
             </p>
 
             <div class="pt-2 flex flex-wrap gap-2">
-              ${i}
+              ${r}
             </div>
           </div>
 
@@ -1407,7 +1522,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
             </h3>
           </div>
           <div class="relative before:content-[''] before:absolute before:left-[6px] before:top-6 before:bottom-4 before:w-[1px] before:bg-gradient-to-b before:from-amethyst before:to-transparent">
-            ${a}
+            ${s}
           </div>
         </div>
 
@@ -1420,27 +1535,27 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
             </h3>
           </div>
           <div class="relative before:content-[''] before:absolute before:left-[6px] before:top-6 before:bottom-4 before:w-[1px] before:bg-gradient-to-b before:from-amethyst-light before:to-transparent">
-            ${r}
+            ${i}
           </div>
         </div>
       </div>
     </section>
-  `}function O(e){switch(e){case"mail":return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';case"github":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>';case"linkedin":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>';default:return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'}}function N(e){const{contact:t}=d,i=t.channels.map(a=>`
+  `}function N(e){switch(e){case"mail":return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';case"github":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>';case"linkedin":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>';default:return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'}}function O(e){const{contact:t}=c,r=t.channels.map(s=>`
       <a
-        href="${a.href}"
-        ${a.href.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
+        href="${s.href}"
+        ${s.href.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
         class="gothic-card p-5 flex items-center justify-between gap-4 group"
       >
         <div class="flex items-center gap-3.5 min-w-0">
           <div class="w-10 h-10 rounded bg-sanctum border border-amethyst/30 flex items-center justify-center text-amethyst-light group-hover:text-amethyst-bright group-hover:border-amethyst transition-colors shrink-0">
-            ${O(a.icon)}
+            ${N(s.icon)}
           </div>
           <div class="min-w-0">
             <span class="block font-display text-xs tracking-[0.16em] uppercase text-amethyst-muted">
-              ${a.label}
+              ${s.label}
             </span>
             <span class="block font-sans text-sm text-amethyst-bright truncate">
-              ${a.value}
+              ${s.value}
             </span>
           </div>
         </div>
@@ -1484,11 +1599,11 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          ${i}
+          ${r}
         </div>
       </div>
     </section>
-  `}function D(e){const t=e.selectedProject,i=t?`
+  `}function Y(e){const t=e.selectedProject,r=t?`
     <div
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md"
       data-action="backdrop-close"
@@ -1526,17 +1641,17 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
             Öne Çıkan Kazanımlar & Detaylar
           </h4>
           <ul class="space-y-2 border-l-2 border-amethyst/40 pl-4">
-            ${(t.achievements||[]).map(s=>`
+            ${(t.achievements||[]).map(a=>`
               <li class="font-sans text-xs sm:text-sm text-parchment/85 flex items-start gap-2">
                 <span class="text-amethyst">✦</span>
-                <span>${s}</span>
+                <span>${a}</span>
               </li>
             `).join("")}
           </ul>
         </div>
 
         <div class="flex flex-wrap gap-2 mb-7">
-          ${(t.tags||[]).map(s=>`<span class="px-3 py-1 text-xs font-display border border-amethyst/30 bg-sanctum text-amethyst-light">${s}</span>`).join("")}
+          ${(t.tags||[]).map(a=>`<span class="px-3 py-1 text-xs font-display border border-amethyst/30 bg-sanctum text-amethyst-light">${a}</span>`).join("")}
         </div>
 
         <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-amethyst/20">
@@ -1557,7 +1672,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </div>
-  `:"",a=e.architectureModalOpen?`
+  `:"",s=e.architectureModalOpen?`
     <div
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md"
       data-action="backdrop-close"
@@ -1584,21 +1699,21 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </p>
 
         <div class="space-y-3 mb-6">
-          ${m.architectureLayers.map((s,l)=>`
+          ${m.architectureLayers.map((a,n)=>`
             <div class="p-3.5 rounded bg-sanctum/80 border border-amethyst/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="flex items-center gap-3">
                 <span class="w-7 h-7 rounded bg-amethyst/20 border border-amethyst/40 font-display text-xs text-amethyst-bright flex items-center justify-center">
-                  0${l+1}
+                  0${n+1}
                 </span>
                 <div>
                   <h4 class="font-display text-xs tracking-wider uppercase text-amethyst-bright">
-                    ${s.name}
+                    ${a.name}
                   </h4>
-                  <p class="font-sans text-xs text-parchment/75">${s.tech}</p>
+                  <p class="font-sans text-xs text-parchment/75">${a.tech}</p>
                 </div>
               </div>
               <code class="text-[11px] font-mono px-2.5 py-1 rounded bg-obsidian/80 border border-amethyst/20 text-amethyst-light">
-                ${s.path}
+                ${a.path}
               </code>
             </div>
           `).join("")}
@@ -1613,15 +1728,15 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </div>
-  `:"",r=e.toast?`
+  `:"",i=e.toast?`
     <div class="fixed bottom-6 right-6 z-50 gothic-card px-5 py-3.5 border-amethyst shadow-glow-lg flex items-center gap-3 max-w-sm">
       <span class="text-amethyst-light text-lg">✦</span>
       <p class="font-sans text-xs sm:text-sm text-amethyst-bright">${e.toast.message}</p>
     </div>
   `:"";return`
-    ${i}
-    ${a}
     ${r}
+    ${s}
+    ${i}
 
     <footer class="relative z-10 border-t border-amethyst/20 bg-obsidian/90 py-12 px-5 sm:px-8 text-center">
       <div class="max-w-6xl mx-auto flex flex-col items-center gap-4">
@@ -1652,14 +1767,14 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
   `}function V(e){return`
     ${K(e)}
     <main class="relative z-10" data-viewport="mobile">
-      ${B()}
-      ${L(e)}
+      ${T()}
       ${I(e)}
-      ${H()}
-      ${N()}
+      ${H(e)}
+      ${D()}
+      ${O()}
     </main>
-    ${D(e)}
-  `}class R{constructor(t){this.mountEl=t,this.lastRenderSignature="",this.lastRenderedView="",this.isMobileViewport=typeof window<"u"&&window.innerWidth<768}injectTransitionStyles(){if(typeof document>"u"||document.getElementById("simurg-view-transitions"))return;const t=document.createElement("style");t.id="simurg-view-transitions",t.textContent=`
+    ${Y(e)}
+  `}class G{constructor(t){this.mountEl=t,this.lastRenderSignature="",this.lastRenderedView="",this.isMobileViewport=typeof window<"u"&&window.innerWidth<768}injectTransitionStyles(){if(typeof document>"u"||document.getElementById("simurg-view-transitions"))return;const t=document.createElement("style");t.id="simurg-view-transitions",t.textContent=`
       @keyframes simurgViewFadeIn {
         0% {
           opacity: 0;
@@ -1674,20 +1789,20 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         animation: simurgViewFadeIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
         will-change: opacity, transform;
       }
-    `,document.head.appendChild(t)}async init(){this.injectTransitionStyles();const t=document.getElementById("fog"),i=document.getElementById("bats");f.init(t,i,o.getState().atmosphereEnabled),window.addEventListener("resize",()=>{const r=window.innerWidth<768;r!==this.isMobileViewport&&(this.isMobileViewport=r,this.render(o.getState()))},{passive:!0}),o.subscribe(r=>{f.setEnabled(r.atmosphereEnabled),this.render(r)}),this.render(o.getState()),this.bindEvents(),this.bindScrollTelemetry();const a=await w.checkHealth();o.setState({serverStatus:a})}getRenderSignature(t){var i,a;return JSON.stringify({viewport:this.isMobileViewport?"mobile":"desktop",activeSection:t.activeSection,projectCategory:t.projectCategory,skillCategory:t.skillCategory,selectedProject:((i=t.selectedProject)==null?void 0:i.id)||null,architectureModalOpen:t.architectureModalOpen,mobileMenuOpen:t.mobileMenuOpen,atmosphereEnabled:t.atmosphereEnabled,serverOnline:t.serverStatus.online,serverLabel:t.serverStatus.label,contactForm:t.contactForm,toastId:((a=t.toast)==null?void 0:a.id)||null})}renderActiveDesktopView(t){switch(t.activeSection){case"skills":return S(t);case"projects":return C(t);case"writing":return z();case"journey":return A();case"contact":return P();case"home":default:return`
-          ${j()}
+    `,document.head.appendChild(t)}async init(){this.injectTransitionStyles();const t=document.getElementById("fog"),r=document.getElementById("bats");f.init(t,r,o.getState().atmosphereEnabled),window.addEventListener("resize",()=>{const i=window.innerWidth<768;i!==this.isMobileViewport&&(this.isMobileViewport=i,this.render(o.getState()))},{passive:!0}),o.subscribe(i=>{f.setEnabled(i.atmosphereEnabled),this.render(i)}),this.render(o.getState()),this.bindEvents(),this.bindScrollTelemetry();const s=await $.checkHealth();o.setState({serverStatus:s})}getRenderSignature(t){var r,s;return JSON.stringify({viewport:this.isMobileViewport?"mobile":"desktop",activeSection:t.activeSection,projectCategory:t.projectCategory,skillCategory:t.skillCategory,selectedProject:((r=t.selectedProject)==null?void 0:r.id)||null,architectureModalOpen:t.architectureModalOpen,mobileMenuOpen:t.mobileMenuOpen,atmosphereEnabled:t.atmosphereEnabled,serverOnline:t.serverStatus.online,serverLabel:t.serverStatus.label,contactForm:t.contactForm,toastId:((s=t.toast)==null?void 0:s.id)||null})}renderActiveDesktopView(t){switch(t.activeSection){case"skills":return C(t);case"projects":return z(t);case"writing":return A();case"journey":return E();case"contact":return L();case"home":default:return`
           ${M()}
-        `}}render(t){const i=document.getElementById("scroll-progress-bar");i&&(i.style.width=`${t.scrollProgress}%`);const a=this.getRenderSignature(t);if(a===this.lastRenderSignature)return;if(this.lastRenderSignature=a,this.isMobileViewport){this.mountEl.innerHTML=V(t);return}const r=this.lastRenderedView!==t.activeSection;this.lastRenderedView=t.activeSection,this.mountEl.innerHTML=`
-      ${$(t)}
+          ${S()}
+        `}}render(t){const r=document.getElementById("scroll-progress-bar");r&&(r.style.width=`${t.scrollProgress}%`);const s=this.getRenderSignature(t);if(s===this.lastRenderSignature)return;if(this.lastRenderSignature=s,this.isMobileViewport){this.mountEl.innerHTML=V(t);return}const i=this.lastRenderedView!==t.activeSection;this.lastRenderedView=t.activeSection,this.mountEl.innerHTML=`
+      ${j(t)}
       <main class="relative z-10 min-h-[calc(100vh-80px)]" data-viewport="desktop">
         <div
           id="desktop-view-stage"
           data-active-view="${t.activeSection}"
-          class="${r?"view-fade-enter":""}"
-          style="${r?"animation: simurgViewFadeIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;":""}"
+          class="${i?"view-fade-enter":""}"
+          style="${i?"animation: simurgViewFadeIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;":""}"
         >
           ${this.renderActiveDesktopView(t)}
         </div>
       </main>
-      ${T(t)}
-    `}switchView(t){const a=new Set(m.navigation.map(r=>r.id)).has(t)?t:"home";this.lastRenderedView="",this.lastRenderSignature="",o.setState({activeSection:a,mobileMenuOpen:!1,scrollProgress:0}),window.scrollTo({top:0,behavior:"instant"})}bindEvents(){this.mountEl.addEventListener("click",async t=>{const i=t.target.closest("[data-nav-link]");if(i&&!this.isMobileViewport){t.preventDefault();const n=i.dataset.navLink;this.switchView(n);return}const a=t.target.closest("[data-mobile-nav]");if(a){if(this.isMobileViewport)o.setState({mobileMenuOpen:!1});else{t.preventDefault();const n=a.dataset.mobileNav;this.switchView(n)}return}const r=t.target.closest("[data-skill-filter]");if(r){o.setState({skillCategory:r.dataset.skillFilter});return}const s=t.target.closest("[data-project-filter]");if(s){o.setState({projectCategory:s.dataset.projectFilter});return}const l=t.target.closest("[data-open-project]");if(l){const n=l.dataset.openProject,h=d.projects.items.find(x=>x.id===n);h&&!h.isPlaceholder&&o.setState({selectedProject:h});return}const p=t.target.closest("[data-action]");if(!p)return;const c=p.dataset.action;if(c==="toggle-atmosphere"){const n=!o.getState().atmosphereEnabled;o.setState({atmosphereEnabled:n}),o.showToast(n?"Gotik atmosfer efektleri (sis ve yarasalar) etkinleştirildi.":"Sakin okuma modu: Atmosfer animasyonları duraklatıldı.")}else if(c==="toggle-mobile-menu")o.setState(n=>({mobileMenuOpen:!n.mobileMenuOpen}));else if(c==="open-architecture")o.setState({architectureModalOpen:!0,mobileMenuOpen:!1});else if(c==="close-modal"||c==="backdrop-close")o.setState({selectedProject:null,architectureModalOpen:!1});else if(c==="copy-email")try{await navigator.clipboard.writeText(d.contact.email),o.showToast(`E-posta kopyalandı: ${d.contact.email}`)}catch{o.showToast(`E-posta: ${d.contact.email}`)}}),window.addEventListener("keydown",t=>{if(t.key==="Escape"){const{selectedProject:i,architectureModalOpen:a,mobileMenuOpen:r}=o.getState();(i||a||r)&&o.setState({selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1})}})}bindScrollTelemetry(){const t=m.navigation.map(a=>a.id),i=()=>{const a=document.documentElement,r=Math.max(1,a.scrollHeight-window.innerHeight),s=Math.min(100,Math.max(0,window.scrollY/r*100)),l=document.getElementById("moon");l&&(l.style.transform=`translateY(${window.scrollY*m.atmosphere.parallaxFactor}px)`);const p=document.getElementById("scroll-progress-bar");if(p&&(p.style.width=`${s}%`),!this.isMobileViewport){o.state.scrollProgress=s;return}let c=o.getState().activeSection;const n=window.innerHeight*.38;for(const h of t){const x=document.getElementById(h);if(!x)continue;const g=x.getBoundingClientRect();if(g.top<=n&&g.bottom>=n){c=h;break}}c!==o.getState().activeSection?o.setState({activeSection:c,scrollProgress:s}):o.state.scrollProgress=s};window.addEventListener("scroll",i,{passive:!0})}}document.addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("app");e&&new R(e).init()});
+      ${P(t)}
+    `}switchView(t){const s=new Set(m.navigation.map(i=>i.id)).has(t)?t:"home";this.lastRenderedView="",this.lastRenderSignature="",o.setState({activeSection:s,mobileMenuOpen:!1,scrollProgress:0}),window.scrollTo({top:0,behavior:"instant"})}bindEvents(){this.mountEl.addEventListener("click",async t=>{const r=t.target.closest("[data-nav-link]");if(r&&!this.isMobileViewport){t.preventDefault();const l=r.dataset.navLink;this.switchView(l);return}const s=t.target.closest("[data-mobile-nav]");if(s){if(this.isMobileViewport)o.setState({mobileMenuOpen:!1});else{t.preventDefault();const l=s.dataset.mobileNav;this.switchView(l)}return}const i=t.target.closest("[data-skill-filter]");if(i){o.setState({skillCategory:i.dataset.skillFilter});return}const a=t.target.closest("[data-project-filter]");if(a){o.setState({projectCategory:a.dataset.projectFilter});return}const n=t.target.closest("[data-open-project]");if(n){const l=n.dataset.openProject,h=c.projects.items.find(x=>x.id===l);h&&!h.isPlaceholder&&o.setState({selectedProject:h});return}const p=t.target.closest("[data-action]");if(!p)return;const d=p.dataset.action;if(d==="toggle-atmosphere"){const l=!o.getState().atmosphereEnabled;o.setState({atmosphereEnabled:l}),o.showToast(l?"Gotik atmosfer efektleri (sis ve yarasalar) etkinleştirildi.":"Sakin okuma modu: Atmosfer animasyonları duraklatıldı.")}else if(d==="toggle-mobile-menu")o.setState(l=>({mobileMenuOpen:!l.mobileMenuOpen}));else if(d==="open-architecture")o.setState({architectureModalOpen:!0,mobileMenuOpen:!1});else if(d==="close-modal"||d==="backdrop-close")o.setState({selectedProject:null,architectureModalOpen:!1});else if(d==="copy-email")try{await navigator.clipboard.writeText(c.contact.email),o.showToast(`E-posta kopyalandı: ${c.contact.email}`)}catch{o.showToast(`E-posta: ${c.contact.email}`)}}),window.addEventListener("keydown",t=>{if(t.key==="Escape"){const{selectedProject:r,architectureModalOpen:s,mobileMenuOpen:i}=o.getState();(r||s||i)&&o.setState({selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1})}})}bindScrollTelemetry(){const t=m.navigation.map(s=>s.id),r=()=>{const s=document.documentElement,i=Math.max(1,s.scrollHeight-window.innerHeight),a=Math.min(100,Math.max(0,window.scrollY/i*100)),n=document.getElementById("moon");n&&(n.style.transform=`translateY(${window.scrollY*m.atmosphere.parallaxFactor}px)`);const p=document.getElementById("scroll-progress-bar");if(p&&(p.style.width=`${a}%`),!this.isMobileViewport){o.state.scrollProgress=a;return}let d=o.getState().activeSection;const l=window.innerHeight*.38;for(const h of t){const x=document.getElementById(h);if(!x)continue;const u=x.getBoundingClientRect();if(u.top<=l&&u.bottom>=l){d=h;break}}d!==o.getState().activeSection?o.setState({activeSection:d,scrollProgress:a}):o.state.scrollProgress=a};window.addEventListener("scroll",r,{passive:!0})}}document.addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("app");e&&new G(e).init()});
