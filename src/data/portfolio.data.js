@@ -4,7 +4,7 @@
  */
 export const PORTFOLIO_DATA = {
   hero: {
-    badge: 'Selçuk Üniversitesi · Bilgisayar Mühendisliği | HSD Core Team',
+    badge: 'Selçuk Üniversitesi · Bilgisayar Mühendisliği | HSD Selçuk Core Team Member',
     subtitle: 'YAZILIM GELİŞTİRİCİ',
     title: 'Simurg',
     tagline: 'Karanlığın içinden temiz, hızlı ve zarif dijital deneyimler çıkarıyorum.',

@@ -17,12 +17,6 @@ export function renderHero() {
 
       <!-- İçerik Katmanı -->
       <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
-        <!-- Durum Rozeti -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-sanctum/80 border border-amethyst/30 backdrop-blur-md">
-          <span class="w-1.5 h-1.5 rounded-full bg-amethyst-light animate-ping"></span>
-          <span class="text-xs font-sans text-parchment/90 tracking-wide">${hero.badge}</span>
-        </div>
-
         <!-- Üst Başlık -->
         <p class="font-display text-xs sm:text-sm text-amethyst tracking-[0.45em] uppercase mb-2">
           ${hero.subtitle}
@@ -59,24 +53,13 @@ export function renderHero() {
           </a>
         </div>
 
-        <!-- Hızlı Erişim Etiketleri -->
-        <div class="mt-10 grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-amethyst/15 text-center">
-          <div>
-            <span class="block font-display text-xs text-amethyst-light tracking-widest uppercase">Mimari</span>
-            <span class="text-xs text-amethyst-muted">Katmanlı Yapı & Tailwind</span>
-          </div>
-          <div>
-            <span class="block font-display text-xs text-amethyst-light tracking-widest uppercase">Topluluk</span>
-            <span class="text-xs text-amethyst-muted">HSD Core Team Üyesi</span>
-          </div>
-          <div>
-            <span class="block font-display text-xs text-amethyst-light tracking-widest uppercase">Başarı</span>
-            <span class="text-xs text-amethyst-muted">National Quality Label</span>
-          </div>
-        </div>
+        <!-- Kutusuz, Zarif Akademik & Topluluk Alt Başlığı -->
+        <p class="mt-10 pt-6 border-t border-amethyst/20 font-display text-xs sm:text-[13px] tracking-[0.2em] uppercase text-amethyst-light/90 leading-relaxed max-w-2xl">
+          ${hero.badge}
+        </p>
 
         <!-- Yükseltilmiş Gotik "Keşfet" CTA Butonu (Hakkımda Görünümüne Doğrudan Geçiş) -->
-        <div class="mt-10">
+        <div class="mt-8">
           <a
             href="#about"
             data-nav-link="about"
