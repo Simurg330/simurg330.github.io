@@ -1,4 +1,4 @@
-(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const r of document.querySelectorAll('link[rel="modulepreload"]'))s(r);new MutationObserver(r=>{for(const a of r)if(a.type==="childList")for(const n of a.addedNodes)n.tagName==="LINK"&&n.rel==="modulepreload"&&s(n)}).observe(document,{childList:!0,subtree:!0});function i(r){const a={};return r.integrity&&(a.integrity=r.integrity),r.referrerPolicy&&(a.referrerPolicy=r.referrerPolicy),r.crossOrigin==="use-credentials"?a.credentials="include":r.crossOrigin==="anonymous"?a.credentials="omit":a.credentials="same-origin",a}function s(r){if(r.ep)return;r.ep=!0;const a=i(r);fetch(r.href,a)}})();const w="simurg_ux_",k={get(e,t=null){try{const i=window.localStorage.getItem(w+e);return i!==null?JSON.parse(i):t}catch{return t}},set(e,t){try{window.localStorage.setItem(w+e,JSON.stringify(t))}catch{}}},h={brand:{name:"Simurg"},navigation:[{id:"home",label:"Başlangıç",numeral:"0"},{id:"about",label:"Hakkımda",numeral:"I"},{id:"skills",label:"Yetkinlikler",numeral:"II"},{id:"projects",label:"Projeler",numeral:"III"},{id:"writing",label:"Yazılar",numeral:"IV"},{id:"journey",label:"Deneyim & Eğitim",numeral:"V"},{id:"contact",label:"İletişim",numeral:"VI"}],atmosphere:{defaultEnabled:!0,fogPuffCount:8,parallaxFactor:.22},architectureLayers:[{id:"presentation",name:"Sunum & UI Katmanı",tech:"Tailwind CSS + Modüler Bileşenler",path:"src/components/*"},{id:"state",name:"Durum (State) Katmanı",tech:"Reactive Pub/Sub Store",path:"src/state/store.js"},{id:"service",name:"Servis & İş Mantığı Katmanı",tech:"API, Storage & Canvas Atmosfer Motoru",path:"src/services/*"},{id:"data",name:"Veri & Konfigürasyon Katmanı",tech:"Yapılandırılmış Veri Modeli",path:"src/data/* & src/config/*"},{id:"server",name:"Sunucu & API Katmanı",tech:"Node.js HTTP / Vite Middleware",path:"server/api.js & server/index.js"}]};class A{constructor(){this.state={activeSection:"home",scrollProgress:0,projectCategory:"all",skillCategory:"all",selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1,atmosphereEnabled:k.get("atmosphere_enabled",h.atmosphere.defaultEnabled),serverStatus:{online:!1,checking:!0,label:"Node.js Katmanı Kontrol Ediliyor..."},contactForm:{submitting:!1,status:null,message:""},toast:null},this.listeners=new Set}getState(){return this.state}setState(t){const i=typeof t=="function"?t(this.state):t;this.state={...this.state,...i},"atmosphereEnabled"in i&&k.set("atmosphere_enabled",this.state.atmosphereEnabled),this.notify()}subscribe(t){return this.listeners.add(t),()=>this.listeners.delete(t)}notify(){for(const t of this.listeners)t(this.state)}showToast(t,i="info"){this.setState({toast:{id:Date.now(),message:t,type:i}}),this._toastTimer&&clearTimeout(this._toastTimer),this._toastTimer=setTimeout(()=>{this.setState({toast:null})},3600)}}const c=new A,v=[{top:"10%",width:78,duration:10.2,delay:.1,waveDuration:3.4,flap:.48,flapDelay:0,endY:"-24px",waveUp:"-28px",waveDown:"22px",rotUp:"-7deg",rotDown:"5deg",color:"#783F97",opacity:.8},{top:"18%",width:94,duration:9.6,delay:.65,waveDuration:3.1,flap:.45,flapDelay:.16,endY:"-32px",waveUp:"-34px",waveDown:"24px",rotUp:"-8deg",rotDown:"5deg",color:"#9e66bd",opacity:.85},{top:"26%",width:56,duration:12.9,delay:.35,waveDuration:4.2,flap:.56,flapDelay:.09,endY:"-14px",waveUp:"22px",waveDown:"-24px",rotUp:"5deg",rotDown:"-6deg",color:"#5c2e75",opacity:.54},{top:"33%",width:72,duration:11.1,delay:1.25,waveDuration:3.6,flap:.5,flapDelay:.24,endY:"12px",waveUp:"-26px",waveDown:"24px",rotUp:"-6deg",rotDown:"6deg",color:"#783F97",opacity:.72},{top:"14%",width:62,duration:12.3,delay:1.85,waveDuration:3.9,flap:.53,flapDelay:.07,endY:"-18px",waveUp:"-22px",waveDown:"20px",rotUp:"-6deg",rotDown:"4deg",color:"#6b3687",opacity:.64},{top:"42%",width:88,duration:10,delay:1.55,waveDuration:3.2,flap:.46,flapDelay:.2,endY:"-22px",waveUp:"-32px",waveDown:"22px",rotUp:"-8deg",rotDown:"5deg",color:"#8d52ad",opacity:.82},{top:"50%",width:54,duration:14.1,delay:.9,waveDuration:4.5,flap:.58,flapDelay:.3,endY:"10px",waveUp:"24px",waveDown:"-20px",rotUp:"5deg",rotDown:"-5deg",color:"#522769",opacity:.48},{top:"38%",width:68,duration:11.7,delay:2.3,waveDuration:3.7,flap:.51,flapDelay:.13,endY:"-12px",waveUp:"-26px",waveDown:"22px",rotUp:"-7deg",rotDown:"5deg",color:"#783F97",opacity:.68},{top:"58%",width:82,duration:10.6,delay:2,waveDuration:3.4,flap:.47,flapDelay:.05,endY:"-24px",waveUp:"-30px",waveDown:"20px",rotUp:"-7deg",rotDown:"4deg",color:"#864ba6",opacity:.76},{top:"66%",width:60,duration:13.4,delay:1.35,waveDuration:4.1,flap:.55,flapDelay:.26,endY:"14px",waveUp:"-20px",waveDown:"24px",rotUp:"-5deg",rotDown:"6deg",color:"#63317d",opacity:.58},{top:"22%",width:76,duration:11,delay:2.75,waveDuration:3.5,flap:.49,flapDelay:.17,endY:"-20px",waveUp:"-32px",waveDown:"18px",rotUp:"-8deg",rotDown:"4deg",color:"#783F97",opacity:.74},{top:"74%",width:52,duration:14.6,delay:2.15,waveDuration:4.6,flap:.6,flapDelay:.11,endY:"-10px",waveUp:"20px",waveDown:"-22px",rotUp:"4deg",rotDown:"-6deg",color:"#572a6e",opacity:.46},{top:"46%",width:96,duration:9.8,delay:3.1,waveDuration:3.2,flap:.45,flapDelay:.22,endY:"-28px",waveUp:"-36px",waveDown:"22px",rotUp:"-8deg",rotDown:"5deg",color:"#a874c7",opacity:.85},{top:"63%",width:66,duration:12.2,delay:3.5,waveDuration:3.8,flap:.52,flapDelay:.14,endY:"-8px",waveUp:"-24px",waveDown:"22px",rotUp:"-6deg",rotDown:"5deg",color:"#783F97",opacity:.66}];class D{constructor(){this.fogCanvas=null,this.batContainer=null,this.starContainer=null,this.fx=null,this.width=0,this.height=0,this.running=!1,this.rafId=null,this.puffs=[],this.hasLaunchedBats=!1,this.hasInitializedStars=!1,this.handleResize=this.resize.bind(this)}injectBatStyles(){if(typeof document>"u")return;let t=document.getElementById("simurg-bat-flight-styles");t||(t=document.createElement("style"),t.id="simurg-bat-flight-styles",document.head.appendChild(t)),t.textContent=`
+(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const i of document.querySelectorAll('link[rel="modulepreload"]'))s(i);new MutationObserver(i=>{for(const a of i)if(a.type==="childList")for(const n of a.addedNodes)n.tagName==="LINK"&&n.rel==="modulepreload"&&s(n)}).observe(document,{childList:!0,subtree:!0});function r(i){const a={};return i.integrity&&(a.integrity=i.integrity),i.referrerPolicy&&(a.referrerPolicy=i.referrerPolicy),i.crossOrigin==="use-credentials"?a.credentials="include":i.crossOrigin==="anonymous"?a.credentials="omit":a.credentials="same-origin",a}function s(i){if(i.ep)return;i.ep=!0;const a=r(i);fetch(i.href,a)}})();const w="simurg_ux_",k={get(e,t=null){try{const r=window.localStorage.getItem(w+e);return r!==null?JSON.parse(r):t}catch{return t}},set(e,t){try{window.localStorage.setItem(w+e,JSON.stringify(t))}catch{}}},h={brand:{name:"Simurg"},navigation:[{id:"home",label:"Başlangıç",numeral:"0"},{id:"about",label:"Hakkımda",numeral:"I"},{id:"skills",label:"Yetkinlikler",numeral:"II"},{id:"projects",label:"Projeler",numeral:"III"},{id:"writing",label:"Yazılar",numeral:"IV"},{id:"journey",label:"Deneyim & Eğitim",numeral:"V"},{id:"contact",label:"İletişim",numeral:"VI"}],atmosphere:{defaultEnabled:!0,fogPuffCount:8,parallaxFactor:.22},architectureLayers:[{id:"presentation",name:"Sunum & UI Katmanı",tech:"Tailwind CSS + Modüler Bileşenler",path:"src/components/*"},{id:"state",name:"Durum (State) Katmanı",tech:"Reactive Pub/Sub Store",path:"src/state/store.js"},{id:"service",name:"Servis & İş Mantığı Katmanı",tech:"API, Storage & Canvas Atmosfer Motoru",path:"src/services/*"},{id:"data",name:"Veri & Konfigürasyon Katmanı",tech:"Yapılandırılmış Veri Modeli",path:"src/data/* & src/config/*"},{id:"server",name:"Sunucu & API Katmanı",tech:"Node.js HTTP / Vite Middleware",path:"server/api.js & server/index.js"}]};class A{constructor(){this.state={activeSection:"home",scrollProgress:0,projectCategory:"all",skillCategory:"all",selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1,atmosphereEnabled:k.get("atmosphere_enabled",h.atmosphere.defaultEnabled),serverStatus:{online:!1,checking:!0,label:"Node.js Katmanı Kontrol Ediliyor..."},contactForm:{submitting:!1,status:null,message:""},toast:null},this.listeners=new Set}getState(){return this.state}setState(t){const r=typeof t=="function"?t(this.state):t;this.state={...this.state,...r},"atmosphereEnabled"in r&&k.set("atmosphere_enabled",this.state.atmosphereEnabled),this.notify()}subscribe(t){return this.listeners.add(t),()=>this.listeners.delete(t)}notify(){for(const t of this.listeners)t(this.state)}showToast(t,r="info"){this.setState({toast:{id:Date.now(),message:t,type:r}}),this._toastTimer&&clearTimeout(this._toastTimer),this._toastTimer=setTimeout(()=>{this.setState({toast:null})},3600)}}const c=new A,v=[{top:"10%",width:78,duration:10.2,delay:.1,waveDuration:3.4,flap:.48,flapDelay:0,endY:"-24px",waveUp:"-28px",waveDown:"22px",rotUp:"-7deg",rotDown:"5deg",color:"#783F97",opacity:.8},{top:"18%",width:94,duration:9.6,delay:.65,waveDuration:3.1,flap:.45,flapDelay:.16,endY:"-32px",waveUp:"-34px",waveDown:"24px",rotUp:"-8deg",rotDown:"5deg",color:"#9e66bd",opacity:.85},{top:"26%",width:56,duration:12.9,delay:.35,waveDuration:4.2,flap:.56,flapDelay:.09,endY:"-14px",waveUp:"22px",waveDown:"-24px",rotUp:"5deg",rotDown:"-6deg",color:"#5c2e75",opacity:.54},{top:"33%",width:72,duration:11.1,delay:1.25,waveDuration:3.6,flap:.5,flapDelay:.24,endY:"12px",waveUp:"-26px",waveDown:"24px",rotUp:"-6deg",rotDown:"6deg",color:"#783F97",opacity:.72},{top:"14%",width:62,duration:12.3,delay:1.85,waveDuration:3.9,flap:.53,flapDelay:.07,endY:"-18px",waveUp:"-22px",waveDown:"20px",rotUp:"-6deg",rotDown:"4deg",color:"#6b3687",opacity:.64},{top:"42%",width:88,duration:10,delay:1.55,waveDuration:3.2,flap:.46,flapDelay:.2,endY:"-22px",waveUp:"-32px",waveDown:"22px",rotUp:"-8deg",rotDown:"5deg",color:"#8d52ad",opacity:.82},{top:"50%",width:54,duration:14.1,delay:.9,waveDuration:4.5,flap:.58,flapDelay:.3,endY:"10px",waveUp:"24px",waveDown:"-20px",rotUp:"5deg",rotDown:"-5deg",color:"#522769",opacity:.48},{top:"38%",width:68,duration:11.7,delay:2.3,waveDuration:3.7,flap:.51,flapDelay:.13,endY:"-12px",waveUp:"-26px",waveDown:"22px",rotUp:"-7deg",rotDown:"5deg",color:"#783F97",opacity:.68},{top:"58%",width:82,duration:10.6,delay:2,waveDuration:3.4,flap:.47,flapDelay:.05,endY:"-24px",waveUp:"-30px",waveDown:"20px",rotUp:"-7deg",rotDown:"4deg",color:"#864ba6",opacity:.76},{top:"66%",width:60,duration:13.4,delay:1.35,waveDuration:4.1,flap:.55,flapDelay:.26,endY:"14px",waveUp:"-20px",waveDown:"24px",rotUp:"-5deg",rotDown:"6deg",color:"#63317d",opacity:.58},{top:"22%",width:76,duration:11,delay:2.75,waveDuration:3.5,flap:.49,flapDelay:.17,endY:"-20px",waveUp:"-32px",waveDown:"18px",rotUp:"-8deg",rotDown:"4deg",color:"#783F97",opacity:.74},{top:"74%",width:52,duration:14.6,delay:2.15,waveDuration:4.6,flap:.6,flapDelay:.11,endY:"-10px",waveUp:"20px",waveDown:"-22px",rotUp:"4deg",rotDown:"-6deg",color:"#572a6e",opacity:.46},{top:"46%",width:96,duration:9.8,delay:3.1,waveDuration:3.2,flap:.45,flapDelay:.22,endY:"-28px",waveUp:"-36px",waveDown:"22px",rotUp:"-8deg",rotDown:"5deg",color:"#a874c7",opacity:.85},{top:"63%",width:66,duration:12.2,delay:3.5,waveDuration:3.8,flap:.52,flapDelay:.14,endY:"-8px",waveUp:"-24px",waveDown:"22px",rotUp:"-6deg",rotDown:"5deg",color:"#783F97",opacity:.66}];class D{constructor(){this.fogCanvas=null,this.batContainer=null,this.starContainer=null,this.fx=null,this.width=0,this.height=0,this.running=!1,this.rafId=null,this.puffs=[],this.hasLaunchedBats=!1,this.hasInitializedStars=!1,this.handleResize=this.resize.bind(this)}injectBatStyles(){if(typeof document>"u")return;let t=document.getElementById("simurg-bat-flight-styles");t||(t=document.createElement("style"),t.id="simurg-bat-flight-styles",document.head.appendChild(t)),t.textContent=`
       @keyframes simurgStarLifecycle {
         0% {
           opacity: 0;
@@ -138,7 +138,7 @@
         transform-origin: 64px 28px;
         animation: batWingFlapRight var(--bat-flap, 0.5s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
       }
-    `}init(t,i,s=!0){if(this.fogCanvas=t,this.batContainer=this.ensureBatContainer(i),this.injectBatStyles(),this.initStarfield(),this.fogCanvas){this.fx=this.fogCanvas.getContext("2d"),this.resize(),window.addEventListener("resize",this.handleResize,{passive:!0});const{fogPuffCount:r}=h.atmosphere;this.puffs=Array.from({length:r},()=>({x:Math.random(),y:.55+Math.random()*.45,r:220+Math.random()*260,s:7e-5+Math.random()*14e-5}))}s&&!this.hasLaunchedBats&&this.launchOneTimeBats(),this.setEnabled(s)}initStarfield(){if(typeof document>"u"||this.hasInitializedStars)return;this.hasInitializedStars=!0;let t=document.getElementById("starfield");if(!t){t=document.createElement("div"),t.id="starfield",t.className="fixed inset-0 z-0 pointer-events-none overflow-hidden",t.setAttribute("aria-hidden","true");const o=document.querySelector(".ambient-backdrop");o&&o.parentNode?o.insertAdjacentElement("afterend",t):document.body.prepend(t)}if(this.starContainer=t,t.dataset.starsReady==="true"&&t.children.length>0)return;t.dataset.starsReady="true",t.innerHTML="";const i=[{color:"#f3e8ff",glow:"rgba(243, 232, 255, 0.78)"},{color:"#c49bd8",glow:"rgba(196, 155, 216, 0.72)"},{color:"#783F97",glow:"rgba(120, 63, 151, 0.85)"}],s=76,r=11,a=document.createDocumentFragment(),n=o=>{const d=(1.5+Math.random()*97).toFixed(2),l=(2+Math.random()*95).toFixed(2);o.style.left=`${d}%`,o.style.top=`${l}%`};for(let o=0;o<s;o++){const d=o<r,l=i[o%i.length],x=(1.5+Math.random()*97).toFixed(2),u=(2+Math.random()*95).toFixed(2),b=4+(o*.53+Math.random()*.8)%4,M=b.toFixed(2),S=(-.1-Math.random()*b).toFixed(2),z=(.75+o%4*.05).toFixed(2);let p;if(d){const g=5+o%3;p=document.createElement("span"),p.className="starfield-sparkle",p.style.width=`${g}px`,p.style.height=`${g}px`,p.style.color=l.color,p.style.filter=`drop-shadow(0 0 4px ${l.glow})`,p.innerHTML=`<svg width="${g}" height="${g}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M12 1.5 C13.1 8.4, 15.6 10.9, 22.5 12 C15.6 13.1, 13.1 15.6, 12 22.5 C10.9 15.6, 8.4 13.1, 1.5 12 C8.4 10.9, 10.9 8.4, 12 1.5 Z"/></svg>`}else{const g=[1.5,1.8,2,2.2,2.5],y=g[o%g.length];p=document.createElement("span"),p.className="starfield-speck",p.style.width=`${y}px`,p.style.height=`${y}px`,p.style.backgroundColor=l.color,p.style.boxShadow=`0 0 ${Math.round(y*3.2)}px ${l.glow}`}p.style.left=`${x}%`,p.style.top=`${u}%`,p.style.setProperty("--star-dur",`${M}s`),p.style.setProperty("--star-delay",`${S}s`),p.style.setProperty("--star-max-op",z),p.addEventListener("animationiteration",()=>{n(p)}),a.appendChild(p)}t.appendChild(a)}ensureBatContainer(t){if(typeof document>"u")return null;const i=t||document.getElementById("bats");if(!i)return null;if(i.tagName&&i.tagName.toLowerCase()==="canvas"){const s=document.createElement("div");return s.id="bats",s.className="fixed inset-0 z-[2] pointer-events-none overflow-hidden",s.setAttribute("aria-hidden","true"),i.replaceWith(s),s}return i}createBatSvgMarkup(){return`
+    `}init(t,r,s=!0){if(this.fogCanvas=t,this.batContainer=this.ensureBatContainer(r),this.injectBatStyles(),this.initStarfield(),this.fogCanvas){this.fx=this.fogCanvas.getContext("2d"),this.resize(),window.addEventListener("resize",this.handleResize,{passive:!0});const{fogPuffCount:i}=h.atmosphere;this.puffs=Array.from({length:i},()=>({x:Math.random(),y:.55+Math.random()*.45,r:220+Math.random()*260,s:7e-5+Math.random()*14e-5}))}s&&!this.hasLaunchedBats&&this.launchOneTimeBats(),this.setEnabled(s)}initStarfield(){if(typeof document>"u"||this.hasInitializedStars)return;this.hasInitializedStars=!0;let t=document.getElementById("starfield");if(!t){t=document.createElement("div"),t.id="starfield",t.className="fixed inset-0 z-0 pointer-events-none overflow-hidden",t.setAttribute("aria-hidden","true");const o=document.querySelector(".ambient-backdrop");o&&o.parentNode?o.insertAdjacentElement("afterend",t):document.body.prepend(t)}if(this.starContainer=t,t.dataset.starsReady==="true"&&t.children.length>0)return;t.dataset.starsReady="true",t.innerHTML="";const r=[{color:"#f3e8ff",glow:"rgba(243, 232, 255, 0.78)"},{color:"#c49bd8",glow:"rgba(196, 155, 216, 0.72)"},{color:"#783F97",glow:"rgba(120, 63, 151, 0.85)"}],s=76,i=11,a=document.createDocumentFragment(),n=o=>{const d=(1.5+Math.random()*97).toFixed(2),l=(2+Math.random()*95).toFixed(2);o.style.left=`${d}%`,o.style.top=`${l}%`};for(let o=0;o<s;o++){const d=o<i,l=r[o%r.length],x=(1.5+Math.random()*97).toFixed(2),u=(2+Math.random()*95).toFixed(2),b=4+(o*.53+Math.random()*.8)%4,M=b.toFixed(2),S=(-.1-Math.random()*b).toFixed(2),z=(.75+o%4*.05).toFixed(2);let p;if(d){const g=5+o%3;p=document.createElement("span"),p.className="starfield-sparkle",p.style.width=`${g}px`,p.style.height=`${g}px`,p.style.color=l.color,p.style.filter=`drop-shadow(0 0 4px ${l.glow})`,p.innerHTML=`<svg width="${g}" height="${g}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M12 1.5 C13.1 8.4, 15.6 10.9, 22.5 12 C15.6 13.1, 13.1 15.6, 12 22.5 C10.9 15.6, 8.4 13.1, 1.5 12 C8.4 10.9, 10.9 8.4, 12 1.5 Z"/></svg>`}else{const g=[1.5,1.8,2,2.2,2.5],y=g[o%g.length];p=document.createElement("span"),p.className="starfield-speck",p.style.width=`${y}px`,p.style.height=`${y}px`,p.style.backgroundColor=l.color,p.style.boxShadow=`0 0 ${Math.round(y*3.2)}px ${l.glow}`}p.style.left=`${x}%`,p.style.top=`${u}%`,p.style.setProperty("--star-dur",`${M}s`),p.style.setProperty("--star-delay",`${S}s`),p.style.setProperty("--star-max-op",z),p.addEventListener("animationiteration",()=>{n(p)}),a.appendChild(p)}t.appendChild(a)}ensureBatContainer(t){if(typeof document>"u")return null;const r=t||document.getElementById("bats");if(!r)return null;if(r.tagName&&r.tagName.toLowerCase()==="canvas"){const s=document.createElement("div");return s.id="bats",s.className="fixed inset-0 z-[2] pointer-events-none overflow-hidden",s.setAttribute("aria-hidden","true"),r.replaceWith(s),s}return r}createBatSvgMarkup(){return`
       <div class="bat-glide-arc">
         <svg class="bat-svg" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path
@@ -161,10 +161,10 @@
           />
         </svg>
       </div>
-    `}launchOneTimeBats(){if(this.hasLaunchedBats||!this.batContainer||(this.hasLaunchedBats=!0,this.batContainer.dataset.batsLaunched==="true"))return;this.batContainer.dataset.batsLaunched="true",this.batContainer.innerHTML="";let t=v.length;const i=()=>{this.batContainer&&this.batContainer.parentNode&&(this.batContainer.style.display="none",this.batContainer.innerHTML="",this.batContainer.remove(),this.batContainer=null)};v.forEach(r=>{const a=document.createElement("div");a.className="bat-flyer",a.style.top=r.top,a.style.width=`${r.width}px`,a.style.color=r.color,a.style.setProperty("--bat-duration",`${r.duration}s`),a.style.setProperty("--bat-delay",`${r.delay}s`),a.style.setProperty("--bat-wave-duration",`${r.waveDuration}s`),a.style.setProperty("--bat-flap",`${r.flap}s`),a.style.setProperty("--bat-flap-delay",`${r.flapDelay}s`),a.style.setProperty("--bat-end-y",r.endY),a.style.setProperty("--bat-wave-up",r.waveUp),a.style.setProperty("--bat-wave-down",r.waveDown),a.style.setProperty("--bat-rot-up",r.rotUp),a.style.setProperty("--bat-rot-down",r.rotDown),a.style.setProperty("--bat-opacity",String(r.opacity)),a.innerHTML=this.createBatSvgMarkup(),a.addEventListener("animationend",n=>{n.animationName==="batFlyAcross"&&(a.remove(),t-=1,t<=0&&i())}),this.batContainer.appendChild(a)});const s=Math.max(...v.map(r=>(r.duration+r.delay)*1e3))+600;setTimeout(i,s)}resize(){this.fogCanvas&&(this.width=window.innerWidth,this.height=window.innerHeight,this.fogCanvas.width=this.width,this.fogCanvas.height=this.height)}setEnabled(t){t&&!this.running?(this.running=!0,this.rafId=requestAnimationFrame(()=>this.loop())):!t&&this.running?(this.running=!1,this.rafId&&cancelAnimationFrame(this.rafId),this.clear(),this.batContainer&&(this.batContainer.style.display="none")):t||(this.clear(),this.batContainer&&(this.batContainer.style.display="none"))}clear(){this.fx&&this.fx.clearRect(0,0,this.width,this.height)}loop(){if(this.running){if(this.clear(),this.fx)for(const t of this.puffs){t.x=(t.x+t.s)%1.3;const i=(t.x-.15)*this.width,s=t.y*this.height,r=this.fx.createRadialGradient(i,s,0,i,s,t.r);r.addColorStop(0,"rgba(120, 63, 151, 0.14)"),r.addColorStop(1,"transparent"),this.fx.fillStyle=r,this.fx.fillRect(i-t.r,s-t.r,t.r*2,t.r*2)}this.rafId=requestAnimationFrame(()=>this.loop())}}}const $=new D;function C(){return typeof window>"u"?!1:(window.location.hostname||"").endsWith("github.io")||window.location.protocol==="file:"}const E={async checkHealth(){if(C())return{online:!1,checking:!1,label:"Statik Mod (Yerel Veri Katmanı)"};try{const e=await fetch("./api/health",{headers:{Accept:"application/json"}});if(!e.ok)throw new Error("API yanıt vermedi");return{online:!0,checking:!1,label:"Node.js API Aktif",details:await e.json()}}catch{return{online:!1,checking:!1,label:"Statik Mod (Yerel Veri Katmanı)"}}},async sendContactMessage(e){if(C()){const s=`Gönderen: ${e.name} (${e.email})
+    `}launchOneTimeBats(){if(this.hasLaunchedBats||!this.batContainer||(this.hasLaunchedBats=!0,this.batContainer.dataset.batsLaunched==="true"))return;this.batContainer.dataset.batsLaunched="true",this.batContainer.innerHTML="";let t=v.length;const r=()=>{this.batContainer&&this.batContainer.parentNode&&(this.batContainer.style.display="none",this.batContainer.innerHTML="",this.batContainer.remove(),this.batContainer=null)};v.forEach(i=>{const a=document.createElement("div");a.className="bat-flyer",a.style.top=i.top,a.style.width=`${i.width}px`,a.style.color=i.color,a.style.setProperty("--bat-duration",`${i.duration}s`),a.style.setProperty("--bat-delay",`${i.delay}s`),a.style.setProperty("--bat-wave-duration",`${i.waveDuration}s`),a.style.setProperty("--bat-flap",`${i.flap}s`),a.style.setProperty("--bat-flap-delay",`${i.flapDelay}s`),a.style.setProperty("--bat-end-y",i.endY),a.style.setProperty("--bat-wave-up",i.waveUp),a.style.setProperty("--bat-wave-down",i.waveDown),a.style.setProperty("--bat-rot-up",i.rotUp),a.style.setProperty("--bat-rot-down",i.rotDown),a.style.setProperty("--bat-opacity",String(i.opacity)),a.innerHTML=this.createBatSvgMarkup(),a.addEventListener("animationend",n=>{n.animationName==="batFlyAcross"&&(a.remove(),t-=1,t<=0&&r())}),this.batContainer.appendChild(a)});const s=Math.max(...v.map(i=>(i.duration+i.delay)*1e3))+600;setTimeout(r,s)}resize(){this.fogCanvas&&(this.width=window.innerWidth,this.height=window.innerHeight,this.fogCanvas.width=this.width,this.fogCanvas.height=this.height)}setEnabled(t){t&&!this.running?(this.running=!0,this.rafId=requestAnimationFrame(()=>this.loop())):!t&&this.running?(this.running=!1,this.rafId&&cancelAnimationFrame(this.rafId),this.clear(),this.batContainer&&(this.batContainer.style.display="none")):t||(this.clear(),this.batContainer&&(this.batContainer.style.display="none"))}clear(){this.fx&&this.fx.clearRect(0,0,this.width,this.height)}loop(){if(this.running){if(this.clear(),this.fx)for(const t of this.puffs){t.x=(t.x+t.s)%1.3;const r=(t.x-.15)*this.width,s=t.y*this.height,i=this.fx.createRadialGradient(r,s,0,r,s,t.r);i.addColorStop(0,"rgba(120, 63, 151, 0.14)"),i.addColorStop(1,"transparent"),this.fx.fillStyle=i,this.fx.fillRect(r-t.r,s-t.r,t.r*2,t.r*2)}this.rafId=requestAnimationFrame(()=>this.loop())}}}const $=new D;function C(){return typeof window>"u"?!1:(window.location.hostname||"").endsWith("github.io")||window.location.protocol==="file:"}const E={async checkHealth(){if(C())return{online:!1,checking:!1,label:"Statik Mod (Yerel Veri Katmanı)"};try{const e=await fetch("./api/health",{headers:{Accept:"application/json"}});if(!e.ok)throw new Error("API yanıt vermedi");return{online:!0,checking:!1,label:"Node.js API Aktif",details:await e.json()}}catch{return{online:!1,checking:!1,label:"Statik Mod (Yerel Veri Katmanı)"}}},async sendContactMessage(e){if(C()){const s=`Gönderen: ${e.name} (${e.email})
 
 Mesaj:
-${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subject=${encodeURIComponent((e.subject||"Portfolyo İletişim")+" — "+e.name)}&body=${encodeURIComponent(s)}`,{success:!0,message:"Mesajınız e-posta istemcinize aktarıldı."}}const t=await fetch("./api/contact",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(e)}),i=await t.json();if(!t.ok||!i.success)throw new Error(i.error||"Mesaj gönderilirken bir hata oluştu.");return i}},m={hero:{badge:"Selçuk Üniversitesi · Bilgisayar Mühendisliği | HSD Selçuk Core Team Member",subtitle:"YAZILIM GELİŞTİRİCİ",title:"Simurg",tagline:"Karanlığın içinden temiz, hızlı ve zarif dijital deneyimler çıkarıyorum.",primaryCta:{label:"Projelerimi İncele",href:"#projects"},secondaryCta:{label:"İletişime Geç",href:"#contact"}},about:{numeral:"I",title:"Hakkımda",subtitle:"Merakla başlayan, mühendislik disipliniyle büyüyen bir yolculuk.",avatar:"./profil.jpg",avatarAlt:"Simurg - İrem Naz Aytar",paragraphs:["Ben İrem Naz Aytar. Çocukluğumdan beri bilgisayar ve kodlamayla ilgileniyorum. Kablolarla ve civatalarla oynamaktan Arduino kurslarına, oradan da bilgisayar mühendisliği bölümüne... Henüz gelişimin ve kariyerimdeki ilerlemenin çok başlarındayım, ama ilerlemeye ve öğrenmeye hevesliyim. Mutlu yarınlara!"],highlights:[],stats:[{value:"6+",label:"Yetenekler"}]},skills:{categories:[{id:"all",label:"Tümü"},{id:"core",label:"Temel Yetkinlikler"},{id:"tech",label:"Teknik Odak & Araçlar"}],items:[{id:"problem-solving",name:"Problem Çözme",category:"core",tag:"Analitik Düşünce"},{id:"leadership",name:"Liderlik & Organizasyon",category:"core",tag:"HSD Core Team"},{id:"creative-thinking",name:"Yaratıcı Düşünme",category:"core",tag:"UI / UX & Konsept"},{id:"teamwork",name:"Takım Çalışması",category:"core",tag:"Uluslararası İşbirliği"},{id:"arduino-hardware",name:"Arduino & Donanım Temelleri",category:"tech",tag:"Gömülü Sistem Merakı"},{id:"technical-writing",name:"Teknik Yazarlık & İletişim",category:"tech",tag:"Medium & İngilizce"}]},projects:{numeral:"III",title:"Projeler",subtitle:"Seçilmiş çalışmalar ve ödüllü topluluk projeleri.",categories:[],items:[{id:"online-speaking-cafe",numeral:"I",title:"Online Speaking Cafe",category:"community",categoryLabel:"eTwinning · Uluslararası Proje",badge:"National Quality Label Ödüllü",featured:!0,summary:"Öğrencilerin İngilizce konuşma yeteneklerini arttırmayı, dijital araçları öğrenmeyi ve okullar arası işbirliği yapmayı amaçlayan ödüllü bir eTwinning projesi.",description:"Online Speaking Cafe projesi kapsamında öğrencilerin belirlediği güncel konular üzerine İngilizce münazaralar ve etkileşimli konuşma oturumları düzenlendi. Dijital web araçlarının etkin kullanımı ve projeye sağladığım aktif katkılarla okuluma Avrupa standartlarında National Quality Label (Ulusal Kalite Etiketi) kazandırdım.",achievements:["Farklı okullardan öğrencilerle İngilizce münazara ve konuşma oturumları","Modern dijital web araçlarıyla interaktif içerik ve işbirliği üretimi","Aktif katılım ve liderlik ile kazanılan National Quality Label başarısı"],tags:["eTwinning","İngilizce","Web Araçları","Münazara","National Quality Label"],link:"https://school-education.ec.europa.eu/en/etwinning/projects/online-speaking-cafe?prefLang=tr",linkLabel:"eTwinning Sayfasını Aç"},{id:"upcoming-placeholder",numeral:"II",isPlaceholder:!0,title:"Gelecek Projeler",summary:"Şimdilik burada görülecek daha fazla bir şey yok, ama gelecekte niceleri eklenecek. Mutlu yarınlara!"}]},writing:{numeral:"IV",title:"Yazılar & Düşünceler",subtitle:"Teknoloji, yazılım yolculuğum ve öğrendiklerim üzerine Medium notlarım.",profileUrl:"https://medium.com/@iremnaytar5115",handle:"@iremnaytar5115",featuredCard:{badge:"Medium Yayınlarım",title:"Simurg’un Kaleminden Teknoloji & Gelişim Notları",description:"Bilgisayar mühendisliği serüvenimde karşılaştığım kavramları, yazılım dünyasına dair gözlemlerimi ve öğrenme sürecimi Medium profilimde paylaşıyorum.",topics:["Yazılım Geliştirme","Bilgisayar Mühendisliği","Teknoloji Notları","Kişisel Gelişim"],ctaLabel:"Medium Profilimde Yazıları Oku"}},journey:{numeral:"V",title:"Deneyim & Eğitim",subtitle:"Akademik temel ve teknoloji topluluklarındaki aktif sorumluluklarım.",experience:[{id:"hsd-core-team",role:"Teknik Etkinlik Komite Üyesi",organization:"Huawei Student Developers (HSD)",period:"2026 – Günümüz",badge:"Core Team Member",description:"Geliştirici ekosistemine yönelik teknik etkinliklerin, atölyelerin ve seminerlerin kurgulanması, konuşmacı ve içerik koordinasyonunun sağlanması süreçlerinde aktif Core Team üyesi olarak görev alıyorum.",skills:["Etkinlik Yönetimi","Teknik Topluluk","Takım Çalışması","Liderlik"]}],education:[{id:"selcuk-ce",degree:"Bilgisayar Mühendisliği (Lisans)",institution:"Selçuk Üniversitesi",period:"2026 – Günümüz",badge:"Mühendislik Fakültesi",description:"Algoritma ve programlama, bilgisayar bilimleri, yazılım tasarımı ve donanım temelleri üzerine kapsamlı mühendislik eğitimi.",skills:["Algoritmalar","Yazılım Mühendisliği","Bilgisayar Mimarisi","Problem Çözme"]}]},contact:{numeral:"VI",title:"İletişim",subtitle:"Birlikte üretmek, projeler üzerine konuşmak veya tanışmak için bana ulaşabilirsiniz.",email:"iremnaytar5115@gmail.com",availability:"Projeler, topluluk işbirlikleri ve staj/öğrenci programları için iletişime açık.",channels:[{id:"email",label:"E-posta",value:"iremnaytar5115@gmail.com",href:"mailto:iremnaytar5115@gmail.com",actionLabel:"E-posta Gönder",icon:"mail"},{id:"github",label:"GitHub",value:"github.com/Simurg330",href:"https://github.com/Simurg330",actionLabel:"Repoları Gör",icon:"github"},{id:"linkedin",label:"LinkedIn",value:"İrem Naz Aytar",href:"https://www.linkedin.com/in/irem-naz-aytar-099982439",actionLabel:"Bağlantı Kur",icon:"linkedin"},{id:"medium",label:"Medium",value:"@iremnaytar5115",href:"https://medium.com/@iremnaytar5115",actionLabel:"Yazıları Oku",icon:"book"}]}};function B(e){const t=h.navigation,i=Math.max(0,t.findIndex(n=>n.id===e.activeSection)),s=i>0?t[i-1]:null,r=i<t.length-1?t[i+1]:null,a=t.map((n,o)=>{const d=o===i;return`
+${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subject=${encodeURIComponent((e.subject||"Portfolyo İletişim")+" — "+e.name)}&body=${encodeURIComponent(s)}`,{success:!0,message:"Mesajınız e-posta istemcinize aktarıldı."}}const t=await fetch("./api/contact",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(e)}),r=await t.json();if(!t.ok||!r.success)throw new Error(r.error||"Mesaj gönderilirken bir hata oluştu.");return r}},m={hero:{badge:"Selçuk Üniversitesi · Bilgisayar Mühendisliği | HSD Selçuk Core Team Member",subtitle:"YAZILIM GELİŞTİRİCİ",title:"Simurg",tagline:"Karanlığın içinden temiz, hızlı ve zarif dijital deneyimler çıkarıyorum.",primaryCta:{label:"Projelerimi İncele",href:"#projects"},secondaryCta:{label:"İletişime Geç",href:"#contact"}},about:{numeral:"I",title:"Hakkımda",subtitle:"Merakla başlayan, mühendislik disipliniyle büyüyen bir yolculuk.",avatar:"./profil.jpg",avatarAlt:"Simurg - İrem Naz Aytar",paragraphs:["Ben İrem Naz Aytar. Çocukluğumdan beri bilgisayar ve kodlamayla ilgileniyorum. Kablolarla ve civatalarla oynamaktan Arduino kurslarına, oradan da bilgisayar mühendisliği bölümüne... Henüz gelişimin ve kariyerimdeki ilerlemenin çok başlarındayım, ama ilerlemeye ve öğrenmeye hevesliyim. Mutlu yarınlara!"],highlights:[],stats:[{value:"01+",label:"Ödüllü Proje",detail:"National Quality Label"},{value:"6+",label:"Yetkinlikler",detail:"Analitik & Teknik Odak"},{value:"2026",label:"Topluluk Rolü",detail:"HSD Core Team & Mühendislik"}]},skills:{categories:[{id:"all",label:"Tümü"},{id:"core",label:"Temel Yetkinlikler"},{id:"tech",label:"Teknik Odak & Araçlar"}],items:[{id:"problem-solving",name:"Problem Çözme",category:"core",tag:"Analitik Düşünce"},{id:"leadership",name:"Liderlik & Organizasyon",category:"core",tag:"HSD Core Team"},{id:"creative-thinking",name:"Yaratıcı Düşünme",category:"core",tag:"UI / UX & Konsept"},{id:"teamwork",name:"Takım Çalışması",category:"core",tag:"Uluslararası İşbirliği"},{id:"arduino-hardware",name:"Arduino & Donanım Temelleri",category:"tech",tag:"Gömülü Sistem Merakı"},{id:"technical-writing",name:"Teknik Yazarlık & İletişim",category:"tech",tag:"Medium & İngilizce"}]},projects:{numeral:"III",title:"Projeler",subtitle:"Seçilmiş çalışmalar ve ödüllü topluluk projeleri.",categories:[],items:[{id:"online-speaking-cafe",numeral:"I",title:"Online Speaking Cafe",category:"community",categoryLabel:"eTwinning · Uluslararası Proje",badge:"National Quality Label Ödüllü",featured:!0,summary:"Öğrencilerin İngilizce konuşma yeteneklerini arttırmayı, dijital araçları öğrenmeyi ve okullar arası işbirliği yapmayı amaçlayan ödüllü bir eTwinning projesi.",description:"Online Speaking Cafe projesi kapsamında öğrencilerin belirlediği güncel konular üzerine İngilizce münazaralar ve etkileşimli konuşma oturumları düzenlendi. Dijital web araçlarının etkin kullanımı ve projeye sağladığım aktif katkılarla okuluma Avrupa standartlarında National Quality Label (Ulusal Kalite Etiketi) kazandırdım.",achievements:["Farklı okullardan öğrencilerle İngilizce münazara ve konuşma oturumları","Modern dijital web araçlarıyla interaktif içerik ve işbirliği üretimi","Aktif katılım ve liderlik ile kazanılan National Quality Label başarısı"],tags:["eTwinning","İngilizce","Web Araçları","Münazara","National Quality Label"],link:"https://school-education.ec.europa.eu/en/etwinning/projects/online-speaking-cafe?prefLang=tr",linkLabel:"eTwinning Sayfasını Aç"},{id:"upcoming-placeholder",numeral:"II",isPlaceholder:!0,title:"Gelecek Projeler",summary:"Şimdilik burada görülecek daha fazla bir şey yok, ama gelecekte niceleri eklenecek. Mutlu yarınlara!"}]},writing:{numeral:"IV",title:"Yazılar & Düşünceler",subtitle:"Teknoloji, yazılım yolculuğum ve öğrendiklerim üzerine Medium notlarım.",profileUrl:"https://medium.com/@iremnaytar5115",handle:"@iremnaytar5115",featuredCard:{badge:"Medium Yayınlarım",title:"Simurg’un Kaleminden Teknoloji & Gelişim Notları",description:"Bilgisayar mühendisliği serüvenimde karşılaştığım kavramları, yazılım dünyasına dair gözlemlerimi ve öğrenme sürecimi Medium profilimde paylaşıyorum.",topics:["Yazılım Geliştirme","Bilgisayar Mühendisliği","Teknoloji Notları","Kişisel Gelişim"],ctaLabel:"Medium Profilimde Yazıları Oku"}},journey:{numeral:"V",title:"Deneyim & Eğitim",subtitle:"Akademik temel ve teknoloji topluluklarındaki aktif sorumluluklarım.",experience:[{id:"hsd-core-team",role:"Teknik Etkinlik Komite Üyesi",organization:"Huawei Student Developers (HSD)",period:"2026 – Günümüz",badge:"Core Team Member",description:"Geliştirici ekosistemine yönelik teknik etkinliklerin, atölyelerin ve seminerlerin kurgulanması, konuşmacı ve içerik koordinasyonunun sağlanması süreçlerinde aktif Core Team üyesi olarak görev alıyorum.",skills:["Etkinlik Yönetimi","Teknik Topluluk","Takım Çalışması","Liderlik"]}],education:[{id:"selcuk-ce",degree:"Bilgisayar Mühendisliği (Lisans)",institution:"Selçuk Üniversitesi",period:"2026 – Günümüz",badge:"Mühendislik Fakültesi",description:"Algoritma ve programlama, bilgisayar bilimleri, yazılım tasarımı ve donanım temelleri üzerine kapsamlı mühendislik eğitimi.",skills:["Algoritmalar","Yazılım Mühendisliği","Bilgisayar Mimarisi","Problem Çözme"]}]},contact:{numeral:"VI",title:"İletişim",subtitle:"Birlikte üretmek, projeler üzerine konuşmak veya tanışmak için bana ulaşabilirsiniz.",email:"iremnaytar5115@gmail.com",availability:"Projeler, topluluk işbirlikleri ve staj/öğrenci programları için iletişime açık.",channels:[{id:"email",label:"E-posta",value:"iremnaytar5115@gmail.com",href:"mailto:iremnaytar5115@gmail.com",actionLabel:"E-posta Gönder",icon:"mail"},{id:"github",label:"GitHub",value:"github.com/Simurg330",href:"https://github.com/Simurg330",actionLabel:"Repoları Gör",icon:"github"},{id:"linkedin",label:"LinkedIn",value:"İrem Naz Aytar",href:"https://www.linkedin.com/in/irem-naz-aytar-099982439",actionLabel:"Bağlantı Kur",icon:"linkedin"},{id:"medium",label:"Medium",value:"@iremnaytar5115",href:"https://medium.com/@iremnaytar5115",actionLabel:"Yazıları Oku",icon:"book"}]}};function B(e){const t=h.navigation,r=Math.max(0,t.findIndex(n=>n.id===e.activeSection)),s=r>0?t[r-1]:null,i=r<t.length-1?t[r+1]:null,a=t.map((n,o)=>{const d=o===r;return`
         <button
           type="button"
           data-nav-link="${n.id}"
@@ -213,9 +213,9 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         type="button"
         id="side-nav-next"
         data-step-dir="next"
-        ${r?`data-nav-link="${r.id}"`:'disabled aria-disabled="true"'}
-        aria-label="${r?r.label:"Son görünüm"}"
-        class="side-nav-crescent ${r?"":"side-nav-crescent-hidden"}"
+        ${i?`data-nav-link="${i.id}"`:'disabled aria-disabled="true"'}
+        aria-label="${i?i.label:"Son görünüm"}"
+        class="side-nav-crescent ${i?"":"side-nav-crescent-hidden"}"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
@@ -225,20 +225,20 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </svg>
       </button>
     </aside>
-  `}function L(e){const t=h.navigation.map(s=>{const r=e.activeSection===s.id;return`
+  `}function L(e){const t=h.navigation.map(s=>{const i=e.activeSection===s.id;return`
         <a
           href="#${s.id}"
           data-nav-link="${s.id}"
-          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 ${r?"text-amethyst-bright":"text-parchment/75 hover:text-amethyst-light"}"
+          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 ${i?"text-amethyst-bright":"text-parchment/75 hover:text-amethyst-light"}"
         >
           <span class="text-amethyst/70 mr-1 text-[10px]">${s.numeral}.</span>${s.label}
-          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 ${r?"w-full opacity-100":"w-0 opacity-0"}"></span>
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 ${i?"w-full opacity-100":"w-0 opacity-0"}"></span>
         </a>
-      `}).join(""),i=h.navigation.map(s=>{const r=e.activeSection===s.id;return`
+      `}).join(""),r=h.navigation.map(s=>{const i=e.activeSection===s.id;return`
         <a
           href="#${s.id}"
           data-mobile-nav="${s.id}"
-          class="flex items-center justify-between px-4 py-3 rounded border transition-all ${r?"bg-amethyst/20 border-amethyst/60 text-amethyst-bright":"bg-nocturne/60 border-amethyst/15 text-parchment/80 hover:border-amethyst/40"}"
+          class="flex items-center justify-between px-4 py-3 rounded border transition-all ${i?"bg-amethyst/20 border-amethyst/60 text-amethyst-bright":"bg-nocturne/60 border-amethyst/15 text-parchment/80 hover:border-amethyst/40"}"
         >
           <span class="font-display text-xs tracking-[0.2em] uppercase">${s.label}</span>
           <span class="font-gothic text-lg text-amethyst">${s.numeral}</span>
@@ -315,7 +315,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
       ${e.mobileMenuOpen?`
         <div class="lg:hidden bg-obsidian/95 backdrop-blur-xl border-b border-amethyst/30 px-5 pt-3 pb-6 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            ${i}
+            ${r}
           </div>
           <div class="pt-2 flex items-center justify-between border-t border-amethyst/15 text-xs text-amethyst-muted">
             <span>${e.serverStatus.label}</span>
@@ -588,10 +588,18 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
       />
       <circle class="filigree-fill-accent" cx="24" cy="48" r="1.7" fill="currentColor" />
     </svg>
-  `}function I(){const{about:e}=m,t=e.paragraphs.map(i=>`
+  `}function H(){const{about:e}=m,t=e.paragraphs.map(s=>`
       <p class="text-parchment/90 font-sans text-base sm:text-[17px] leading-relaxed">
-        ${i}
+        ${s}
       </p>
+    `).join(""),r=e.stats.map(s=>`
+      <div class="gothic-card p-5 text-center">
+        <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">${s.value}</b>
+        <span class="mt-1 block font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-bright">
+          ${s.label}
+        </span>
+        <span class="mt-1 block font-sans text-xs text-amethyst-muted">${s.detail}</span>
+      </div>
     `).join("");return`
     <section id="about" class="pt-28 pb-24 px-5 sm:px-8 max-w-6xl mx-auto min-h-[calc(100vh-140px)] flex flex-col justify-center">
       <!-- Bölüm Başlığı -->
@@ -635,31 +643,20 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
           </div>
         </div>
 
-        <!-- Hikaye ve Tekil "6+ Yetenekler" Vurgu Kartı -->
-        <div class="lg:col-span-8 flex flex-col items-center lg:items-stretch space-y-6">
-          <div class="gothic-card w-full p-7 sm:p-9 space-y-4">
+        <!-- Hikaye ve 3'lü Dengeli Vurgu Kartları (Ödüllü Proje | 6+ Yetenekler | Topluluk Rolü) -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="gothic-card p-6 sm:p-8 space-y-4">
             ${t}
           </div>
 
-          <!-- Tekil Ortalı "6+ Yetenekler" Vurgu Kartı -->
-          <div class="w-full flex justify-center">
-            <div
-              data-nav-link="skills"
-              role="button"
-              tabindex="0"
-              class="gothic-card cursor-pointer px-12 py-6 sm:px-16 sm:py-7 text-center flex flex-col items-center justify-center min-w-[240px] sm:min-w-[280px]"
-              style="border: 1px solid rgba(120, 63, 151, 0.55); box-shadow: 0 0 28px rgba(120, 63, 151, 0.18), inset 0 0 16px rgba(120, 63, 151, 0.08);"
-            >
-              <b class="block font-display text-3xl sm:text-4xl text-amethyst-light tracking-wider">6+</b>
-              <span class="mt-2 block font-display text-xs sm:text-sm tracking-[0.24em] uppercase text-amethyst-bright">
-                Yetenekler
-              </span>
-            </div>
+          <!-- İstatistik Kartları (3 Sütunlu Simetrik Grid) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${r}
           </div>
         </div>
       </div>
     </section>
-  `}function H(e){const{skills:t}=m,i=e.skillCategory==="all"?t.items:t.items.filter(a=>a.category===e.skillCategory),s=t.categories.map(a=>{const n=e.skillCategory===a.id;return`
+  `}function I(e){const{skills:t}=m,r=e.skillCategory==="all"?t.items:t.items.filter(a=>a.category===e.skillCategory),s=t.categories.map(a=>{const n=e.skillCategory===a.id;return`
         <button
           type="button"
           data-skill-filter="${a.id}"
@@ -667,7 +664,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         >
           ${a.label}
         </button>
-      `}).join(""),r=i.map(a=>`
+      `}).join(""),i=r.map(a=>`
       <div class="gothic-card p-5 flex items-center justify-between gap-3">
         <h4 class="font-display text-sm tracking-[0.1em] uppercase text-amethyst-bright flex items-center gap-2.5">
           <span class="text-amethyst text-xs">◆</span>
@@ -701,10 +698,10 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        ${r}
+        ${i}
       </div>
     </section>
-  `}function T(e){const{projects:t}=m,i=!e.projectCategory||e.projectCategory==="all"?t.items:t.items.filter(a=>a.category===e.projectCategory),s=(t.categories||[]).map(a=>{const n=e.projectCategory===a.id;return`
+  `}function T(e){const{projects:t}=m,r=!e.projectCategory||e.projectCategory==="all"?t.items:t.items.filter(a=>a.category===e.projectCategory),s=(t.categories||[]).map(a=>{const n=e.projectCategory===a.id;return`
         <button
           type="button"
           data-project-filter="${a.id}"
@@ -712,7 +709,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         >
           ${a.label}
         </button>
-      `}).join(""),r=i.map(a=>{if(a.isPlaceholder)return`
+      `}).join(""),i=r.map(a=>{if(a.isPlaceholder)return`
           <article class="gothic-card h-full p-7 sm:p-9 flex flex-col items-center justify-center text-center border-dashed border-amethyst/30 hover:translate-y-0 hover:shadow-none select-none">
             <!-- Arka Plan Romen Rakamı -->
             <span class="absolute top-4 right-6 font-gothic text-5xl text-amethyst/15 select-none">
@@ -842,12 +839,12 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
 
       <!-- Proje Kartları Grid (2 Kart Ortalı & Simetrik Düzen) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch max-w-5xl mx-auto">
-        ${r}
+        ${i}
       </div>
     </section>
-  `}function Y(){const{writing:e}=m,t=e.featuredCard.topics.map(i=>`
+  `}function Y(){const{writing:e}=m,t=e.featuredCard.topics.map(r=>`
       <span class="px-3 py-1 text-xs font-display tracking-wider border border-amethyst/30 bg-obsidian/60 text-amethyst-light">
-        ◆ ${i}
+        ◆ ${r}
       </span>
     `).join("");return`
     <!-- III. YAZILAR BÖLÜMÜ -->
@@ -930,11 +927,11 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
             ${s.description}
           </p>
           <div class="flex flex-wrap gap-2">
-            ${s.skills.map(r=>`<span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">${r}</span>`).join("")}
+            ${s.skills.map(i=>`<span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">${i}</span>`).join("")}
           </div>
         </div>
       </div>
-    `).join(""),i=e.education.map(s=>`
+    `).join(""),r=e.education.map(s=>`
       <div class="relative pl-8 pb-4">
         <span class="absolute left-0 top-6 w-3.5 h-3.5 rotate-45 bg-obsidian border-2 border-amethyst-light shadow-glow"></span>
         <div class="gothic-card p-6 sm:p-7">
@@ -956,7 +953,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
             ${s.description}
           </p>
           <div class="flex flex-wrap gap-2">
-            ${s.skills.map(r=>`<span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">${r}</span>`).join("")}
+            ${s.skills.map(i=>`<span class="px-2.5 py-0.5 text-[11px] font-sans bg-sanctum border border-amethyst/25 text-amethyst-muted">${i}</span>`).join("")}
           </div>
         </div>
       </div>
@@ -1001,12 +998,12 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
             </h3>
           </div>
           <div class="relative before:content-[''] before:absolute before:left-[6px] before:top-6 before:bottom-4 before:w-[1px] before:bg-gradient-to-b before:from-amethyst-light before:to-transparent">
-            ${i}
+            ${r}
           </div>
         </div>
       </div>
     </section>
-  `}function F(e){switch(e){case"mail":return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';case"github":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>';case"linkedin":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>';default:return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'}}function N(e){const{contact:t}=m,i=t.channels.map(s=>`
+  `}function N(e){switch(e){case"mail":return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';case"github":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>';case"linkedin":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>';default:return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'}}function F(e){const{contact:t}=m,r=t.channels.map(s=>`
       <a
         href="${s.href}"
         ${s.href.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
@@ -1014,7 +1011,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
       >
         <div class="flex items-center gap-3.5 min-w-0">
           <div class="w-10 h-10 rounded bg-sanctum border border-amethyst/30 flex items-center justify-center text-amethyst-light group-hover:text-amethyst-bright group-hover:border-amethyst transition-colors shrink-0">
-            ${F(s.icon)}
+            ${N(s.icon)}
           </div>
           <div class="min-w-0">
             <span class="block font-display text-xs tracking-[0.16em] uppercase text-amethyst-muted">
@@ -1065,11 +1062,11 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          ${i}
+          ${r}
         </div>
       </div>
     </section>
-  `}function O(e){const t=e.selectedProject,i=t?`
+  `}function O(e){const t=e.selectedProject,r=t?`
     <div
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md"
       data-action="backdrop-close"
@@ -1194,15 +1191,15 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </div>
-  `:"",r=e.toast?`
+  `:"",i=e.toast?`
     <div class="fixed bottom-6 right-6 z-50 gothic-card px-5 py-3.5 border-amethyst shadow-glow-lg flex items-center gap-3 max-w-sm">
       <span class="text-amethyst-light text-lg">✦</span>
       <p class="font-sans text-xs sm:text-sm text-amethyst-bright">${e.toast.message}</p>
     </div>
   `:"";return`
-    ${i}
-    ${s}
     ${r}
+    ${s}
+    ${i}
 
     <footer class="relative z-10 border-t border-amethyst/20 bg-obsidian/90 py-12 px-5 sm:px-8 text-center">
       <div class="max-w-6xl mx-auto flex flex-col items-center gap-4">
@@ -1230,20 +1227,20 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </footer>
-  `}function V(e){const t=h.navigation.map(s=>{const r=e.activeSection===s.id;return`
+  `}function V(e){const t=h.navigation.map(s=>{const i=e.activeSection===s.id;return`
         <a
           href="#${s.id}"
           data-nav-link="${s.id}"
-          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 ${r?"text-amethyst-bright":"text-parchment/75 hover:text-amethyst-light"}"
+          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 ${i?"text-amethyst-bright":"text-parchment/75 hover:text-amethyst-light"}"
         >
           <span class="text-amethyst/70 mr-1 text-[10px]">${s.numeral}.</span>${s.label}
-          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 ${r?"w-full opacity-100":"w-0 opacity-0"}"></span>
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 ${i?"w-full opacity-100":"w-0 opacity-0"}"></span>
         </a>
-      `}).join(""),i=h.navigation.map(s=>{const r=e.activeSection===s.id;return`
+      `}).join(""),r=h.navigation.map(s=>{const i=e.activeSection===s.id;return`
         <a
           href="#${s.id}"
           data-mobile-nav="${s.id}"
-          class="flex items-center justify-between px-4 py-3 rounded border transition-all ${r?"bg-amethyst/20 border-amethyst/60 text-amethyst-bright":"bg-nocturne/60 border-amethyst/15 text-parchment/80 hover:border-amethyst/40"}"
+          class="flex items-center justify-between px-4 py-3 rounded border transition-all ${i?"bg-amethyst/20 border-amethyst/60 text-amethyst-bright":"bg-nocturne/60 border-amethyst/15 text-parchment/80 hover:border-amethyst/40"}"
         >
           <span class="font-display text-xs tracking-[0.2em] uppercase">${s.label}</span>
           <span class="font-gothic text-lg text-amethyst">${s.numeral}</span>
@@ -1320,7 +1317,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
       ${e.mobileMenuOpen?`
         <div class="lg:hidden bg-obsidian/95 backdrop-blur-xl border-b border-amethyst/30 px-5 pt-3 pb-6 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            ${i}
+            ${r}
           </div>
           <div class="pt-2 flex items-center justify-between border-t border-amethyst/15 text-xs text-amethyst-muted">
             <span>${e.serverStatus.label}</span>
@@ -1335,7 +1332,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       `:""}
     </header>
-  `}function U(){const{hero:e}=m;return`
+  `}function R(){const{hero:e}=m;return`
     <section
       id="home"
       class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 overflow-hidden"
@@ -1413,7 +1410,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         Keşfet ▾
       </a>
     </section>
-  `}function R(e){const{about:t,skills:i}=m,s=e.skillCategory==="all"?i.items:i.items.filter(l=>l.category===e.skillCategory),r=t.paragraphs.map(l=>`
+  `}function U(e){const{about:t,skills:r}=m,s=e.skillCategory==="all"?r.items:r.items.filter(l=>l.category===e.skillCategory),i=t.paragraphs.map(l=>`
       <p class="text-parchment/90 font-sans text-base sm:text-[17px] leading-relaxed">
         ${l}
       </p>
@@ -1430,7 +1427,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </span>
         <span class="mt-1 block font-sans text-xs text-amethyst-muted">${l.detail}</span>
       </div>
-    `).join(""),o=i.categories.map(l=>{const x=e.skillCategory===l.id;return`
+    `).join(""),o=r.categories.map(l=>{const x=e.skillCategory===l.id;return`
         <button
           type="button"
           data-skill-filter="${l.id}"
@@ -1491,7 +1488,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         <!-- Hikaye ve Öne Çıkanlar -->
         <div class="lg:col-span-8 space-y-6">
           <div class="gothic-card p-6 sm:p-8 space-y-4">
-            ${r}
+            ${i}
             <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-amethyst/15">
               ${a}
             </div>
@@ -1525,7 +1522,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </section>
-  `}function _(e){const{projects:t}=m,i=!e.projectCategory||e.projectCategory==="all"?t.items:t.items.filter(a=>a.category===e.projectCategory),s=(t.categories||[]).map(a=>{const n=e.projectCategory===a.id;return`
+  `}function _(e){const{projects:t}=m,r=!e.projectCategory||e.projectCategory==="all"?t.items:t.items.filter(a=>a.category===e.projectCategory),s=(t.categories||[]).map(a=>{const n=e.projectCategory===a.id;return`
         <button
           type="button"
           data-project-filter="${a.id}"
@@ -1533,7 +1530,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         >
           ${a.label}
         </button>
-      `}).join(""),r=i.map(a=>{if(a.isPlaceholder)return`
+      `}).join(""),i=r.map(a=>{if(a.isPlaceholder)return`
           <article class="gothic-card h-full p-7 sm:p-9 flex flex-col items-center justify-center text-center border-dashed border-amethyst/30 hover:translate-y-0 hover:shadow-none select-none">
             <!-- Arka Plan Romen Rakamı -->
             <span class="absolute top-4 right-6 font-gothic text-5xl text-amethyst/15 select-none">
@@ -1663,10 +1660,10 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
 
       <!-- Proje Kartları Grid (2 Kart Ortalı & Simetrik Düzen) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch max-w-5xl mx-auto">
-        ${r}
+        ${i}
       </div>
     </section>
-  `}function W(){const{writing:e,journey:t}=m,i=e.featuredCard.topics.map(a=>`
+  `}function W(){const{writing:e,journey:t}=m,r=e.featuredCard.topics.map(a=>`
       <span class="px-3 py-1 text-xs font-display tracking-wider border border-amethyst/30 bg-obsidian/60 text-amethyst-light">
         ◆ ${a}
       </span>
@@ -1696,7 +1693,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
           </div>
         </div>
       </div>
-    `).join(""),r=t.education.map(a=>`
+    `).join(""),i=t.education.map(a=>`
       <div class="relative pl-8 pb-4">
         <span class="absolute left-0 top-6 w-3.5 h-3.5 rotate-45 bg-obsidian border-2 border-amethyst-light shadow-glow"></span>
         <div class="gothic-card p-6 sm:p-7">
@@ -1763,7 +1760,7 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
             </p>
 
             <div class="pt-2 flex flex-wrap gap-2">
-              ${i}
+              ${r}
             </div>
           </div>
 
@@ -1822,12 +1819,12 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
             </h3>
           </div>
           <div class="relative before:content-[''] before:absolute before:left-[6px] before:top-6 before:bottom-4 before:w-[1px] before:bg-gradient-to-b before:from-amethyst-light before:to-transparent">
-            ${r}
+            ${i}
           </div>
         </div>
       </div>
     </section>
-  `}function Z(e){switch(e){case"mail":return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';case"github":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>';case"linkedin":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>';default:return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'}}function X(e){const{contact:t}=m,i=t.channels.map(s=>`
+  `}function Z(e){switch(e){case"mail":return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>';case"github":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>';case"linkedin":return'<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>';default:return'<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'}}function X(e){const{contact:t}=m,r=t.channels.map(s=>`
       <a
         href="${s.href}"
         ${s.href.startsWith("http")?'target="_blank" rel="noopener noreferrer"':""}
@@ -1886,11 +1883,11 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          ${i}
+          ${r}
         </div>
       </div>
     </section>
-  `}function J(e){const t=e.selectedProject,i=t?`
+  `}function J(e){const t=e.selectedProject,r=t?`
     <div
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md"
       data-action="backdrop-close"
@@ -2015,15 +2012,15 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
         </div>
       </div>
     </div>
-  `:"",r=e.toast?`
+  `:"",i=e.toast?`
     <div class="fixed bottom-6 right-6 z-50 gothic-card px-5 py-3.5 border-amethyst shadow-glow-lg flex items-center gap-3 max-w-sm">
       <span class="text-amethyst-light text-lg">✦</span>
       <p class="font-sans text-xs sm:text-sm text-amethyst-bright">${e.toast.message}</p>
     </div>
   `:"";return`
-    ${i}
-    ${s}
     ${r}
+    ${s}
+    ${i}
 
     <footer class="relative z-10 border-t border-amethyst/20 bg-obsidian/90 py-12 px-5 sm:px-8 text-center">
       <div class="max-w-6xl mx-auto flex flex-col items-center gap-4">
@@ -2054,8 +2051,8 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
   `}function Q(e){return`
     ${V(e)}
     <main class="relative z-10" data-viewport="mobile">
-      ${U()}
-      ${R(e)}
+      ${R()}
+      ${U(e)}
       ${_(e)}
       ${W()}
       ${X()}
@@ -2262,17 +2259,17 @@ ${e.message}`;return window.location.href=`mailto:iremnaytar5115@gmail.com?subje
       }
       .portrait-filigree-bl { bottom: 2px; left: 2px; width: 58px; height: 58px; }
       .portrait-filigree-br { bottom: 2px; right: 2px; width: 58px; height: 58px; transform: scaleX(-1); }
-    `,document.head.appendChild(t)}async init(){this.injectTransitionStyles();const t=document.getElementById("fog"),i=document.getElementById("bats");$.init(t,i,c.getState().atmosphereEnabled),window.addEventListener("resize",()=>{const r=window.innerWidth<768;r!==this.isMobileViewport&&(this.isMobileViewport=r,this.render(c.getState()))},{passive:!0}),c.subscribe(r=>{$.setEnabled(r.atmosphereEnabled),this.render(r)}),this.render(c.getState()),this.bindEvents(),this.bindScrollTelemetry();const s=await E.checkHealth();c.setState({serverStatus:s})}getRenderSignature(t){var i,s;return JSON.stringify({viewport:this.isMobileViewport?"mobile":"desktop",activeSection:t.activeSection,projectCategory:t.projectCategory,skillCategory:t.skillCategory,selectedProject:((i=t.selectedProject)==null?void 0:i.id)||null,architectureModalOpen:t.architectureModalOpen,mobileMenuOpen:t.mobileMenuOpen,atmosphereEnabled:t.atmosphereEnabled,serverOnline:t.serverStatus.online,serverLabel:t.serverStatus.label,contactForm:t.contactForm,toastId:((s=t.toast)==null?void 0:s.id)||null})}renderActiveDesktopView(t){switch(t.activeSection){case"about":return I();case"skills":return H(t);case"projects":return T(t);case"writing":return Y();case"journey":return G();case"contact":return N();case"home":default:return K()}}render(t){const i=document.getElementById("scroll-progress-bar");i&&(i.style.width=`${t.scrollProgress}%`);const s=this.getRenderSignature(t);if(s===this.lastRenderSignature)return;if(this.lastRenderSignature=s,this.isMobileViewport){this.mountEl.innerHTML=Q(t);return}const r=this.lastRenderedView!==t.activeSection;this.lastRenderedView=t.activeSection,this.mountEl.innerHTML=`
+    `,document.head.appendChild(t)}async init(){this.injectTransitionStyles();const t=document.getElementById("fog"),r=document.getElementById("bats");$.init(t,r,c.getState().atmosphereEnabled),window.addEventListener("resize",()=>{const i=window.innerWidth<768;i!==this.isMobileViewport&&(this.isMobileViewport=i,this.render(c.getState()))},{passive:!0}),c.subscribe(i=>{$.setEnabled(i.atmosphereEnabled),this.render(i)}),this.render(c.getState()),this.bindEvents(),this.bindScrollTelemetry();const s=await E.checkHealth();c.setState({serverStatus:s})}getRenderSignature(t){var r,s;return JSON.stringify({viewport:this.isMobileViewport?"mobile":"desktop",activeSection:t.activeSection,projectCategory:t.projectCategory,skillCategory:t.skillCategory,selectedProject:((r=t.selectedProject)==null?void 0:r.id)||null,architectureModalOpen:t.architectureModalOpen,mobileMenuOpen:t.mobileMenuOpen,atmosphereEnabled:t.atmosphereEnabled,serverOnline:t.serverStatus.online,serverLabel:t.serverStatus.label,contactForm:t.contactForm,toastId:((s=t.toast)==null?void 0:s.id)||null})}renderActiveDesktopView(t){switch(t.activeSection){case"about":return H();case"skills":return I(t);case"projects":return T(t);case"writing":return Y();case"journey":return G();case"contact":return F();case"home":default:return K()}}render(t){const r=document.getElementById("scroll-progress-bar");r&&(r.style.width=`${t.scrollProgress}%`);const s=this.getRenderSignature(t);if(s===this.lastRenderSignature)return;if(this.lastRenderSignature=s,this.isMobileViewport){this.mountEl.innerHTML=Q(t);return}const i=this.lastRenderedView!==t.activeSection;this.lastRenderedView=t.activeSection,this.mountEl.innerHTML=`
       ${L(t)}
       <main class="relative z-10 min-h-[calc(100vh-80px)]" data-viewport="desktop">
         <div
           id="desktop-view-stage"
           data-active-view="${t.activeSection}"
-          class="${r?"view-fade-enter":""}"
-          style="${r?"animation: simurgViewFadeIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;":""}"
+          class="${i?"view-fade-enter":""}"
+          style="${i?"animation: simurgViewFadeIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;":""}"
         >
           ${this.renderActiveDesktopView(t)}
         </div>
       </main>
       ${O(t)}
-    `}switchView(t){const s=new Set(h.navigation.map(r=>r.id)).has(t)?t:"home";this.lastRenderedView="",this.lastRenderSignature="",c.setState({activeSection:s,mobileMenuOpen:!1,scrollProgress:0}),window.scrollTo({top:0,behavior:"instant"})}bindEvents(){this.mountEl.addEventListener("click",async t=>{const i=t.target.closest("[data-nav-link]");if(i&&!this.isMobileViewport){t.preventDefault();const l=i.dataset.navLink;this.switchView(l);return}const s=t.target.closest("[data-mobile-nav]");if(s){if(this.isMobileViewport)c.setState({mobileMenuOpen:!1});else{t.preventDefault();const l=s.dataset.mobileNav;this.switchView(l)}return}const r=t.target.closest("[data-skill-filter]");if(r){c.setState({skillCategory:r.dataset.skillFilter});return}const a=t.target.closest("[data-project-filter]");if(a){c.setState({projectCategory:a.dataset.projectFilter});return}const n=t.target.closest("[data-open-project]");if(n){const l=n.dataset.openProject,x=m.projects.items.find(u=>u.id===l);x&&!x.isPlaceholder&&c.setState({selectedProject:x});return}const o=t.target.closest("[data-action]");if(!o)return;const d=o.dataset.action;if(d==="toggle-atmosphere"){const l=!c.getState().atmosphereEnabled;c.setState({atmosphereEnabled:l}),c.showToast(l?"Gotik atmosfer efektleri (sis ve yarasalar) etkinleştirildi.":"Sakin okuma modu: Atmosfer animasyonları duraklatıldı.")}else if(d==="toggle-mobile-menu")c.setState(l=>({mobileMenuOpen:!l.mobileMenuOpen}));else if(d==="open-architecture")c.setState({architectureModalOpen:!0,mobileMenuOpen:!1});else if(d==="close-modal"||d==="backdrop-close")c.setState({selectedProject:null,architectureModalOpen:!1});else if(d==="copy-email")try{await navigator.clipboard.writeText(m.contact.email),c.showToast(`E-posta kopyalandı: ${m.contact.email}`)}catch{c.showToast(`E-posta: ${m.contact.email}`)}}),window.addEventListener("keydown",t=>{if(t.key==="Escape"){const{selectedProject:i,architectureModalOpen:s,mobileMenuOpen:r}=c.getState();(i||s||r)&&c.setState({selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1})}})}bindScrollTelemetry(){const t=h.navigation.map(s=>s.id),i=()=>{const s=document.documentElement,r=Math.max(1,s.scrollHeight-window.innerHeight),a=Math.min(100,Math.max(0,window.scrollY/r*100)),n=document.getElementById("moon");n&&(n.style.transform=`translateY(${window.scrollY*h.atmosphere.parallaxFactor}px)`);const o=document.getElementById("scroll-progress-bar");if(o&&(o.style.width=`${a}%`),!this.isMobileViewport){c.state.scrollProgress=a;return}let d=c.getState().activeSection;const l=window.innerHeight*.38;for(const x of t){const u=document.getElementById(x);if(!u)continue;const b=u.getBoundingClientRect();if(b.top<=l&&b.bottom>=l){d=x;break}}d!==c.getState().activeSection?c.setState({activeSection:d,scrollProgress:a}):c.state.scrollProgress=a};window.addEventListener("scroll",i,{passive:!0})}}document.addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("app");e&&new q(e).init()});
+    `}switchView(t){const s=new Set(h.navigation.map(i=>i.id)).has(t)?t:"home";this.lastRenderedView="",this.lastRenderSignature="",c.setState({activeSection:s,mobileMenuOpen:!1,scrollProgress:0}),window.scrollTo({top:0,behavior:"instant"})}bindEvents(){this.mountEl.addEventListener("click",async t=>{const r=t.target.closest("[data-nav-link]");if(r&&!this.isMobileViewport){t.preventDefault();const l=r.dataset.navLink;this.switchView(l);return}const s=t.target.closest("[data-mobile-nav]");if(s){if(this.isMobileViewport)c.setState({mobileMenuOpen:!1});else{t.preventDefault();const l=s.dataset.mobileNav;this.switchView(l)}return}const i=t.target.closest("[data-skill-filter]");if(i){c.setState({skillCategory:i.dataset.skillFilter});return}const a=t.target.closest("[data-project-filter]");if(a){c.setState({projectCategory:a.dataset.projectFilter});return}const n=t.target.closest("[data-open-project]");if(n){const l=n.dataset.openProject,x=m.projects.items.find(u=>u.id===l);x&&!x.isPlaceholder&&c.setState({selectedProject:x});return}const o=t.target.closest("[data-action]");if(!o)return;const d=o.dataset.action;if(d==="toggle-atmosphere"){const l=!c.getState().atmosphereEnabled;c.setState({atmosphereEnabled:l}),c.showToast(l?"Gotik atmosfer efektleri (sis ve yarasalar) etkinleştirildi.":"Sakin okuma modu: Atmosfer animasyonları duraklatıldı.")}else if(d==="toggle-mobile-menu")c.setState(l=>({mobileMenuOpen:!l.mobileMenuOpen}));else if(d==="open-architecture")c.setState({architectureModalOpen:!0,mobileMenuOpen:!1});else if(d==="close-modal"||d==="backdrop-close")c.setState({selectedProject:null,architectureModalOpen:!1});else if(d==="copy-email")try{await navigator.clipboard.writeText(m.contact.email),c.showToast(`E-posta kopyalandı: ${m.contact.email}`)}catch{c.showToast(`E-posta: ${m.contact.email}`)}}),window.addEventListener("keydown",t=>{if(t.key==="Escape"){const{selectedProject:r,architectureModalOpen:s,mobileMenuOpen:i}=c.getState();(r||s||i)&&c.setState({selectedProject:null,architectureModalOpen:!1,mobileMenuOpen:!1})}})}bindScrollTelemetry(){const t=h.navigation.map(s=>s.id),r=()=>{const s=document.documentElement,i=Math.max(1,s.scrollHeight-window.innerHeight),a=Math.min(100,Math.max(0,window.scrollY/i*100)),n=document.getElementById("moon");n&&(n.style.transform=`translateY(${window.scrollY*h.atmosphere.parallaxFactor}px)`);const o=document.getElementById("scroll-progress-bar");if(o&&(o.style.width=`${a}%`),!this.isMobileViewport){c.state.scrollProgress=a;return}let d=c.getState().activeSection;const l=window.innerHeight*.38;for(const x of t){const u=document.getElementById(x);if(!u)continue;const b=u.getBoundingClientRect();if(b.top<=l&&b.bottom>=l){d=x;break}}d!==c.getState().activeSection?c.setState({activeSection:d,scrollProgress:a}):c.state.scrollProgress=a};window.addEventListener("scroll",r,{passive:!0})}}document.addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("app");e&&new q(e).init()});

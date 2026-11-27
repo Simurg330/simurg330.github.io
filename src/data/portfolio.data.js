@@ -23,7 +23,9 @@ export const PORTFOLIO_DATA = {
     ],
     highlights: [],
     stats: [
-      { value: '6+', label: 'Yetenekler' }
+      { value: '01+', label: 'Ödüllü Proje', detail: 'National Quality Label' },
+      { value: '6+', label: 'Yetkinlikler', detail: 'Analitik & Teknik Odak' },
+      { value: '2026', label: 'Topluluk Rolü', detail: 'HSD Core Team & Mühendislik' }
     ]
   },
 
