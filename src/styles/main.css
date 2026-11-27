@@ -200,80 +200,84 @@
   will-change: opacity, transform;
 }
 
-/* Tek Seferlik Soldan Sağa Doğal Kavisli Yarasa Uçuşu ve Akıcı Kanat Çırpma Animasyonları */
+/* Tek Seferlik Soldan Sağa Kesintisiz (Linear + Sinüs Dalgası) Yarasa Uçuşu ve Akıcı Kanat Çırpma Animasyonları */
 @keyframes batFlyAcross {
   0% {
-    transform: translate3d(-220px, 0px, 0) rotate(var(--bat-rot-0, -6deg));
+    transform: translate3d(-240px, 0px, 0);
+  }
+  100% {
+    transform: translate3d(calc(114vw + 260px), var(--bat-end-y, -20px), 0);
+  }
+}
+
+@keyframes batOpacityEnvelope {
+  0% {
     opacity: 0;
   }
-  10% {
+  7% {
     opacity: var(--bat-opacity, 0.72);
   }
-  25% {
-    transform: translate3d(26vw, var(--bat-y-25, -34px), 0) rotate(var(--bat-rot-25, -8deg));
-    opacity: var(--bat-opacity, 0.72);
-  }
-  50% {
-    transform: translate3d(56vw, var(--bat-y-50, 18px), 0) rotate(var(--bat-rot-50, 5deg));
-    opacity: var(--bat-opacity, 0.72);
-  }
-  75% {
-    transform: translate3d(86vw, var(--bat-y-75, -28px), 0) rotate(var(--bat-rot-75, -7deg));
-    opacity: var(--bat-opacity, 0.72);
-  }
-  92% {
+  93% {
     opacity: var(--bat-opacity, 0.72);
   }
   100% {
-    transform: translate3d(calc(114vw + 240px), var(--bat-y-100, -12px), 0) rotate(var(--bat-rot-100, -2deg));
     opacity: 0;
+  }
+}
+
+@keyframes batGlideWave {
+  0% {
+    transform: translate3d(0, var(--bat-wave-up, -28px), 0) rotate(var(--bat-rot-up, -7deg));
+  }
+  100% {
+    transform: translate3d(0, var(--bat-wave-down, 22px), 0) rotate(var(--bat-rot-down, 5deg));
   }
 }
 
 @keyframes batWingFlapLeft {
   0% {
-    transform: rotate(24deg) scaleY(0.74) skewY(-7deg);
-  }
-  50% {
-    transform: rotate(-2deg) scaleY(1.05) skewY(1deg);
+    transform: rotate(24deg) scaleY(0.75) skewY(-6deg);
   }
   100% {
-    transform: rotate(-26deg) scaleY(0.8) skewY(8deg);
+    transform: rotate(-25deg) scaleY(0.84) skewY(7deg);
   }
 }
 
 @keyframes batWingFlapRight {
   0% {
-    transform: rotate(-24deg) scaleY(0.74) skewY(7deg);
-  }
-  50% {
-    transform: rotate(2deg) scaleY(1.05) skewY(-1deg);
+    transform: rotate(-24deg) scaleY(0.75) skewY(6deg);
   }
   100% {
-    transform: rotate(26deg) scaleY(0.8) skewY(-8deg);
+    transform: rotate(25deg) scaleY(0.84) skewY(-7deg);
   }
 }
 
 @keyframes batBodyBob {
   0% {
-    transform: translateY(3.5px);
+    transform: translateY(3px);
   }
   100% {
-    transform: translateY(-4.5px);
+    transform: translateY(-4px);
   }
 }
 
 .bat-flyer {
   position: absolute;
   left: -12%;
+  opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
-  animation-name: batFlyAcross;
-  animation-duration: var(--bat-duration, 7.2s);
-  animation-delay: var(--bat-delay, 0s);
-  animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
-  animation-iteration-count: 1;
-  animation-fill-mode: forwards;
+  animation-name: batFlyAcross, batOpacityEnvelope;
+  animation-duration: var(--bat-duration, 11s), var(--bat-duration, 11s);
+  animation-delay: var(--bat-delay, 0s), var(--bat-delay, 0s);
+  animation-timing-function: linear, linear;
+  animation-iteration-count: 1, 1;
+  animation-fill-mode: forwards, forwards;
+}
+
+.bat-glide-arc {
+  will-change: transform;
+  animation: batGlideWave var(--bat-wave-duration, 3.5s) ease-in-out var(--bat-delay, 0s) infinite alternate;
 }
 
 .bat-svg {
@@ -282,15 +286,15 @@
   height: auto;
   overflow: visible;
   filter: drop-shadow(0 0 12px rgba(157, 134, 194, 0.26));
-  animation: batBodyBob var(--bat-flap, 0.45s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
+  animation: batBodyBob var(--bat-flap, 0.5s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
 }
 
 .bat-wing-left {
   transform-origin: 56px 28px;
-  animation: batWingFlapLeft var(--bat-flap, 0.45s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
+  animation: batWingFlapLeft var(--bat-flap, 0.5s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
 }
 
 .bat-wing-right {
   transform-origin: 64px 28px;
-  animation: batWingFlapRight var(--bat-flap, 0.45s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
+  animation: batWingFlapRight var(--bat-flap, 0.5s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
 }
