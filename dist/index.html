@@ -22,6 +22,13 @@
       overflow-x: hidden;
       max-width: 100vw;
     }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
     @keyframes simurgViewFadeIn {
       0% {
         opacity: 0;
@@ -52,7 +59,9 @@
     }
     @media (max-width: 768px) {
       .side-view-nav {
-        display: none !important;
+        right: 7px;
+        gap: 10px;
+        transform: translateY(-50%) scale(0.84);
       }
     }
     .side-nav-crescent {
@@ -132,16 +141,11 @@
     }
     @media (max-width: 768px) {
       .hero-gothic-frame {
-        width: 92vw;
-        padding: 36px 22px;
+        width: min(88vw, 1000px);
+        padding: 34px 20px;
       }
       .hero-gothic-frame::before {
         inset: 7px;
-      }
-      [data-view-panel] {
-        display: block !important;
-        opacity: 1 !important;
-        transform: none !important;
       }
     }
     .hero-corner-ornament {
@@ -380,8 +384,8 @@
       animation: batWingFlapRight var(--bat-flap, 0.5s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-BbMwXgHi.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CqV9gUd2.css">
+  <script type="module" crossorigin src="./assets/index-DIw9hlPP.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D4VAwX06.css">
 </head>
 <body class="bg-obsidian text-parchment min-h-screen relative selection:bg-amethyst/30 selection:text-amethyst-bright">
   <!-- Sabit Atmosferik Arka Plan Katmanları -->
@@ -403,13 +407,13 @@
       ></div>
     </div>
 
-    <!-- Üst Navigasyon -->
+    <!-- Üst Navigasyon (Masaüstü ve Mobilde Birebir Aynı Sekmeli Görünüm Menüsü) -->
     <header class="fixed top-0 inset-x-0 z-40 bg-obsidian/85 backdrop-blur-md border-b border-amethyst/20">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
         <!-- Marka -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5 shrink-0">
           <a href="#home" data-nav-link="home" class="group flex items-center gap-2.5 focus:outline-none">
-            <span class="font-gothic text-3xl text-amethyst-light group-hover:text-amethyst-bright transition-colors">
+            <span class="font-gothic text-2xl sm:text-3xl text-amethyst-light group-hover:text-amethyst-bright transition-colors">
               Simurg
             </span>
             <span class="hidden sm:inline-block text-[11px] font-display tracking-[0.18em] uppercase text-amethyst-muted border-l border-amethyst/25 pl-2.5">
@@ -418,13 +422,13 @@
           </a>
         </div>
 
-        <!-- Masaüstü Menü -->
+        <!-- Masaüstü Tam Menü -->
         <nav class="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Ana Navigasyon">
           
         <a
           href="#home"
           data-nav-link="home"
-          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-amethyst-bright"
+          class="relative py-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors duration-300 text-amethyst-bright"
         >
           <span class="text-amethyst/70 mr-1 text-[10px]">0.</span>Başlangıç
           <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-full opacity-100"></span>
@@ -433,7 +437,7 @@
         <a
           href="#about"
           data-nav-link="about"
-          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+          class="relative py-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
         >
           <span class="text-amethyst/70 mr-1 text-[10px]">I.</span>Hakkımda
           <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
@@ -442,7 +446,7 @@
         <a
           href="#skills"
           data-nav-link="skills"
-          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+          class="relative py-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
         >
           <span class="text-amethyst/70 mr-1 text-[10px]">II.</span>Yetkinlikler
           <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
@@ -451,7 +455,7 @@
         <a
           href="#projects"
           data-nav-link="projects"
-          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+          class="relative py-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
         >
           <span class="text-amethyst/70 mr-1 text-[10px]">III.</span>Projeler
           <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
@@ -460,7 +464,7 @@
         <a
           href="#writing"
           data-nav-link="writing"
-          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+          class="relative py-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
         >
           <span class="text-amethyst/70 mr-1 text-[10px]">IV.</span>Yazılar
           <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
@@ -469,7 +473,7 @@
         <a
           href="#journey"
           data-nav-link="journey"
-          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+          class="relative py-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
         >
           <span class="text-amethyst/70 mr-1 text-[10px]">V.</span>Deneyim & Eğitim
           <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
@@ -478,7 +482,7 @@
         <a
           href="#contact"
           data-nav-link="contact"
-          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+          class="relative py-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
         >
           <span class="text-amethyst/70 mr-1 text-[10px]">VI.</span>İletişim
           <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
@@ -486,18 +490,89 @@
       
         </nav>
 
-        <!-- Mobil Menü Butonu (Sadece Dar Ekranlarda Görünür) -->
+        <!-- Mobil Menü Butonu (Dar Ekranlarda Açılır Çekmece Tetikleyicisi) -->
         <div class="lg:hidden flex items-center">
           <button
             type="button"
             data-action="toggle-mobile-menu"
             aria-label="Menüyü Aç/Kapat"
-            class="inline-flex items-center justify-center w-9 h-9 rounded border border-amethyst/30 bg-nocturne text-amethyst-light hover:border-amethyst"
+            class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded border border-amethyst/35 bg-nocturne text-amethyst-light hover:border-amethyst"
           >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
         </div>
       </div>
+
+      <!-- Mobil & Tablet Kompakt Yatay Sekme Çubuğu (Masaüstü Üst Menüsünün Orantılı Kopyası) -->
+      <nav
+        class="lg:hidden flex items-center justify-start sm:justify-center gap-4 overflow-x-auto px-4 py-2 bg-obsidian/90 border-t border-amethyst/15 no-scrollbar"
+        aria-label="Mobil Sekme Navigasyonu"
+      >
+        
+        <a
+          href="#home"
+          data-nav-link="home"
+          class="relative py-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors duration-300 text-amethyst-bright"
+        >
+          <span class="text-amethyst/70 mr-1 text-[10px]">0.</span>Başlangıç
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-full opacity-100"></span>
+        </a>
+      
+        <a
+          href="#about"
+          data-nav-link="about"
+          class="relative py-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+        >
+          <span class="text-amethyst/70 mr-1 text-[10px]">I.</span>Hakkımda
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
+        </a>
+      
+        <a
+          href="#skills"
+          data-nav-link="skills"
+          class="relative py-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+        >
+          <span class="text-amethyst/70 mr-1 text-[10px]">II.</span>Yetkinlikler
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
+        </a>
+      
+        <a
+          href="#projects"
+          data-nav-link="projects"
+          class="relative py-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+        >
+          <span class="text-amethyst/70 mr-1 text-[10px]">III.</span>Projeler
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
+        </a>
+      
+        <a
+          href="#writing"
+          data-nav-link="writing"
+          class="relative py-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+        >
+          <span class="text-amethyst/70 mr-1 text-[10px]">IV.</span>Yazılar
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
+        </a>
+      
+        <a
+          href="#journey"
+          data-nav-link="journey"
+          class="relative py-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+        >
+          <span class="text-amethyst/70 mr-1 text-[10px]">V.</span>Deneyim & Eğitim
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
+        </a>
+      
+        <a
+          href="#contact"
+          data-nav-link="contact"
+          class="relative py-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors duration-300 text-parchment/75 hover:text-amethyst-light"
+        >
+          <span class="text-amethyst/70 mr-1 text-[10px]">VI.</span>İletişim
+          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 w-0 opacity-0"></span>
+        </a>
+      
+      </nav>
 
       <!-- Mobil Çekmece Menü -->
       
@@ -1915,13 +1990,6 @@
         }
 
         function switchFileView(targetView) {
-          if (window.innerWidth <= 768) {
-            var targetEl = document.getElementById(targetView);
-            if (targetEl) {
-              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-            return;
-          }
           var panels = document.querySelectorAll('[data-view-panel]');
           var matched = false;
           panels.forEach(function (panel) {

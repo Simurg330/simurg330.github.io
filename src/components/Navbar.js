@@ -91,7 +91,7 @@ export function renderNavbar(state) {
         <a
           href="#${item.id}"
           data-nav-link="${item.id}"
-          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 ${
+          class="relative py-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.2em] uppercase whitespace-nowrap shrink-0 transition-colors duration-300 ${
             isActive ? 'text-amethyst-bright' : 'text-parchment/75 hover:text-amethyst-light'
           }"
         >
@@ -134,13 +134,13 @@ export function renderNavbar(state) {
       ></div>
     </div>
 
-    <!-- Üst Navigasyon -->
+    <!-- Üst Navigasyon (Masaüstü ve Mobilde Birebir Aynı Sekmeli Görünüm Menüsü) -->
     <header class="fixed top-0 inset-x-0 z-40 bg-obsidian/85 backdrop-blur-md border-b border-amethyst/20">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
         <!-- Marka -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5 shrink-0">
           <a href="#home" data-nav-link="home" class="group flex items-center gap-2.5 focus:outline-none">
-            <span class="font-gothic text-3xl text-amethyst-light group-hover:text-amethyst-bright transition-colors">
+            <span class="font-gothic text-2xl sm:text-3xl text-amethyst-light group-hover:text-amethyst-bright transition-colors">
               ${THEME_CONFIG.brand.name}
             </span>
             <span class="hidden sm:inline-block text-[11px] font-display tracking-[0.18em] uppercase text-amethyst-muted border-l border-amethyst/25 pl-2.5">
@@ -149,27 +149,35 @@ export function renderNavbar(state) {
           </a>
         </div>
 
-        <!-- Masaüstü Menü -->
+        <!-- Masaüstü Tam Menü -->
         <nav class="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Ana Navigasyon">
           ${navLinks}
         </nav>
 
-        <!-- Mobil Menü Butonu (Sadece Dar Ekranlarda Görünür) -->
+        <!-- Mobil Menü Butonu (Dar Ekranlarda Açılır Çekmece Tetikleyicisi) -->
         <div class="lg:hidden flex items-center">
           <button
             type="button"
             data-action="toggle-mobile-menu"
             aria-label="Menüyü Aç/Kapat"
-            class="inline-flex items-center justify-center w-9 h-9 rounded border border-amethyst/30 bg-nocturne text-amethyst-light hover:border-amethyst"
+            class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded border border-amethyst/35 bg-nocturne text-amethyst-light hover:border-amethyst"
           >
             ${
               state.mobileMenuOpen
-                ? `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>`
-                : `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/></svg>`
+                ? `<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>`
+                : `<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/></svg>`
             }
           </button>
         </div>
       </div>
+
+      <!-- Mobil & Tablet Kompakt Yatay Sekme Çubuğu (Masaüstü Üst Menüsünün Orantılı Kopyası) -->
+      <nav
+        class="lg:hidden flex items-center justify-start sm:justify-center gap-4 overflow-x-auto px-4 py-2 bg-obsidian/90 border-t border-amethyst/15 no-scrollbar"
+        aria-label="Mobil Sekme Navigasyonu"
+      >
+        ${navLinks}
+      </nav>
 
       <!-- Mobil Çekmece Menü -->
       ${

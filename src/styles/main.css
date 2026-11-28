@@ -188,19 +188,21 @@
 
 @media (max-width: 768px) {
   .hero-gothic-frame {
-    width: 92vw;
-    padding: 36px 22px;
+    width: min(88vw, 1000px);
+    padding: 34px 20px;
   }
 
   .hero-gothic-frame::before {
     inset: 7px;
   }
+}
 
-  [data-view-panel] {
-    display: block !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .hero-corner-ornament {
@@ -523,7 +525,7 @@
   animation: batWingFlapRight var(--bat-flap, 0.5s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
 }
 
-/* Sağ Kenar Göksel (Hilal & Yıldız) Görünüm Navigasyonu (Kutusuz & Çerçevesiz - Desktop Only) */
+/* Sağ Kenar Göksel (Hilal & Yıldız) Görünüm Navigasyonu (Kutusuz & Çerçevesiz - Tüm Ekranlarda Aktif) */
 .side-view-nav {
   position: fixed;
   right: 24px;
@@ -541,7 +543,9 @@
 
 @media (max-width: 768px) {
   .side-view-nav {
-    display: none !important;
+    right: 7px;
+    gap: 10px;
+    transform: translateY(-50%) scale(0.84);
   }
 }
 
