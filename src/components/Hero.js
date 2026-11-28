@@ -103,13 +103,14 @@ export function renderHero() {
   return `
     <section
       id="home"
-      class="relative min-h-screen flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-24 pb-16 overflow-hidden"
+      style="min-height: 100svh;"
+      class="relative min-h-screen flex flex-col items-center justify-center text-center px-3 sm:px-6 pt-20 pb-12 sm:pt-24 sm:pb-16 overflow-hidden"
     >
       <!-- Paralaks Ay ve Genişletilmiş Arka Plan Gotik Kemer -->
       <div id="moon" class="gothic-moon absolute top-[11vh] pointer-events-none"></div>
       <div class="gothic-arch absolute bottom-0 pointer-events-none"></div>
 
-      <!-- Genişletilmiş Gotik Filigran İşlemeli Ana Çerçeve -->
+      <!-- Genişletilmiş Gotik Filigran İşlemeli Ana Çerçeve (Masaüstü ve Mobilde Birebir Aynı Gotik İşlemeli Yapı) -->
       <div class="hero-gothic-frame relative z-10 flex flex-col items-center">
         <!-- 4 Köşe Gotik Filigran Kıvrımları (Pointer-Events None) -->
         ${renderCornerFiligreeSvg('hero-corner-tl')}
@@ -122,52 +123,69 @@ export function renderHero() {
         ${renderEdgeCrestSvg('hero-crest-bottom')}
 
         <!-- Üst Başlık -->
-        <p class="font-display text-xs sm:text-sm text-amethyst-light tracking-[0.45em] uppercase mb-2">
+        <p
+          class="font-display text-amethyst-light uppercase mb-1.5 sm:mb-2"
+          style="font-size: clamp(10px, 2.4vw, 14px); letter-spacing: clamp(0.28em, 1vw, 0.45em);"
+        >
           ${hero.subtitle}
         </p>
 
         <!-- Ana Gotik Başlık -->
         <h1
-          class="font-gothic text-7xl sm:text-8xl md:text-9xl text-amethyst-bright leading-none my-2 select-none"
-          style="text-shadow: 0 3px 0 #4a255f, 0 0 45px rgba(120, 63, 151, 0.45);"
+          class="font-gothic text-amethyst-bright leading-none my-1.5 sm:my-2 select-none"
+          style="font-size: clamp(3.75rem, 13.5vw, 8.5rem); text-shadow: 0 3px 0 #4a255f, 0 0 45px rgba(120, 63, 151, 0.45);"
         >
           ${hero.title}
         </h1>
 
         <!-- Gotik Süsleme -->
-        <div class="flex items-center justify-center gap-4 text-amethyst my-5" aria-hidden="true">
-          <span class="w-20 sm:w-28 h-[1px] bg-gradient-to-r from-transparent to-amethyst"></span>
-          <span class="text-sm tracking-[0.4em] text-amethyst-light">✦ ❖ ✦</span>
-          <span class="w-20 sm:w-28 h-[1px] bg-gradient-to-l from-transparent to-amethyst"></span>
+        <div class="flex items-center justify-center gap-3 sm:gap-4 text-amethyst my-3.5 sm:my-5" aria-hidden="true">
+          <span class="w-14 sm:w-28 h-[1px] bg-gradient-to-r from-transparent to-amethyst"></span>
+          <span class="text-xs sm:text-sm tracking-[0.35em] sm:tracking-[0.4em] text-amethyst-light">✦ ❖ ✦</span>
+          <span class="w-14 sm:w-28 h-[1px] bg-gradient-to-l from-transparent to-amethyst"></span>
         </div>
 
         <!-- Slogan -->
-        <p class="font-serif italic text-xl sm:text-2xl text-parchment/95 max-w-2xl leading-relaxed">
+        <p
+          class="font-serif italic text-parchment/95 max-w-2xl leading-relaxed px-1"
+          style="font-size: clamp(1.05rem, 3.6vw, 1.5rem);"
+        >
           “${hero.tagline}”
         </p>
 
-        <!-- Aksiyon Butonları -->
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <a href="${hero.primaryCta.href}" data-nav-link="projects" class="gothic-btn-primary">
+        <!-- Aksiyon Butonları (Mobilde ve Masaüstünde Yan Yana Orantılı Simetri) -->
+        <div class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
+          <a
+            href="${hero.primaryCta.href}"
+            data-nav-link="projects"
+            class="gothic-btn-primary !px-4 !py-2.5 sm:!px-7 sm:!py-3.5 !text-[10px] sm:!text-xs !tracking-[0.16em] sm:!tracking-[0.22em]"
+          >
             <span>${hero.primaryCta.label}</span>
             <span aria-hidden="true">→</span>
           </a>
-          <a href="${hero.secondaryCta.href}" data-nav-link="contact" class="gothic-btn-secondary">
+          <a
+            href="${hero.secondaryCta.href}"
+            data-nav-link="contact"
+            class="gothic-btn-secondary !px-4 !py-2.5 sm:!px-6 sm:!py-3.5 !text-[10px] sm:!text-xs !tracking-[0.16em] sm:!tracking-[0.2em]"
+          >
             <span>${hero.secondaryCta.label}</span>
           </a>
         </div>
 
-        <!-- Kutusuz, Zarif Akademik & Topluluk Alt Başlığı (Geniş Çerçeve İçinde Tek/Dengeli Satır) -->
-        <p class="mt-9 pt-6 w-full max-w-3xl border-t border-amethyst/25 font-display text-xs sm:text-[13px] tracking-[0.18em] uppercase text-amethyst-light/95 leading-relaxed">
+        <!-- Kutusuz, Zarif Akademik & Topluluk Alt Başlığı -->
+        <p
+          class="mt-7 sm:mt-9 pt-5 sm:pt-6 w-full max-w-3xl border-t border-amethyst/25 font-display uppercase text-amethyst-light/95 leading-relaxed"
+          style="font-size: clamp(9.5px, 2.3vw, 13px); letter-spacing: clamp(0.11em, 0.45vw, 0.18em);"
+        >
           ${hero.badge}
         </p>
 
         <!-- Yükseltilmiş Gotik "Keşfet" CTA Butonu (Hakkımda Görünümüne Doğrudan Geçiş) -->
-        <div class="mt-7">
+        <div class="mt-5 sm:mt-7">
           <a
             href="#about"
             data-nav-link="about"
-            class="group inline-flex items-center justify-center gap-3.5 px-10 py-4 rounded-sm bg-gradient-to-r from-sanctum/95 via-amethyst/25 to-sanctum/95 hover:from-amethyst/25 hover:via-amethyst/40 hover:to-amethyst/25 border border-amethyst hover:border-amethyst-bright text-amethyst-bright font-display text-sm sm:text-base tracking-[0.28em] uppercase shadow-glow hover:shadow-glow-lg transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.99]"
+            class="group inline-flex items-center justify-center gap-3 px-8 py-3.5 sm:px-10 sm:py-4 rounded-sm bg-gradient-to-r from-sanctum/95 via-amethyst/25 to-sanctum/95 hover:from-amethyst/25 hover:via-amethyst/40 hover:to-amethyst/25 border border-amethyst hover:border-amethyst-bright text-amethyst-bright font-display text-xs sm:text-base tracking-[0.25em] sm:tracking-[0.28em] uppercase shadow-glow hover:shadow-glow-lg transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.99]"
           >
             <span class="text-amethyst-light group-hover:rotate-45 transition-transform duration-300">✦</span>
             <span>Keşfet</span>

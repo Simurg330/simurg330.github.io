@@ -120,12 +120,12 @@ export function renderAboutSection() {
   const statsHtml = about.stats
     .map(
       (st) => `
-      <div class="gothic-card p-5 text-center">
-        <b class="block font-display text-2xl sm:text-3xl text-amethyst-light">${st.value}</b>
-        <span class="mt-1 block font-display text-[11px] tracking-[0.16em] uppercase text-amethyst-bright">
+      <div class="gothic-card p-3.5 sm:p-5 text-center flex flex-col justify-center">
+        <b class="block font-display text-xl sm:text-3xl text-amethyst-light">${st.value}</b>
+        <span class="mt-1 block font-display text-[10px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.16em] uppercase text-amethyst-bright">
           ${st.label}
         </span>
-        <span class="mt-1 block font-sans text-xs text-amethyst-muted">${st.detail}</span>
+        <span class="mt-1 block font-sans text-[10px] sm:text-xs text-amethyst-muted leading-tight">${st.detail}</span>
       </div>
     `
     )
@@ -180,8 +180,8 @@ export function renderAboutSection() {
             ${paragraphsHtml}
           </div>
 
-          <!-- İstatistik Kartları (3 Sütunlu Simetrik Grid) -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- İstatistik Kartları (Masaüstü ve Mobilde 3 Sütunlu Simetrik Grid) -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
             ${statsHtml}
           </div>
         </div>

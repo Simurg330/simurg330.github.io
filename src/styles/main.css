@@ -15,10 +15,13 @@
   html {
     scroll-behavior: smooth;
     color-scheme: dark;
+    overflow-x: hidden;
+    max-width: 100vw;
   }
 
   body {
     @apply bg-obsidian text-parchment font-sans antialiased selection:bg-amethyst/30 selection:text-amethyst-bright overflow-x-hidden;
+    max-width: 100vw;
   }
 
   ::-webkit-scrollbar {
@@ -186,7 +189,11 @@
 @media (max-width: 768px) {
   .hero-gothic-frame {
     width: 92vw;
-    padding: 28px 20px;
+    padding: 36px 22px;
+  }
+
+  .hero-gothic-frame::before {
+    inset: 7px;
   }
 
   [data-view-panel] {
@@ -207,8 +214,8 @@
 
 @media (max-width: 640px) {
   .hero-corner-ornament {
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
   }
 }
 
@@ -243,6 +250,13 @@
   pointer-events: none;
   z-index: 2;
   filter: drop-shadow(0 0 6px rgba(120, 63, 151, 0.5));
+}
+
+@media (max-width: 640px) {
+  .hero-edge-crest {
+    width: 144px;
+    height: 19px;
+  }
 }
 
 .hero-crest-top {

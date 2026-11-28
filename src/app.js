@@ -142,7 +142,10 @@ export class SimurgApp {
       @media (max-width: 768px) {
         .hero-gothic-frame {
           width: 92vw;
-          padding: 28px 20px;
+          padding: 36px 22px;
+        }
+        .hero-gothic-frame::before {
+          inset: 7px;
         }
         [data-view-panel] {
           display: block !important;
@@ -160,8 +163,8 @@ export class SimurgApp {
       }
       @media (max-width: 640px) {
         .hero-corner-ornament {
-          width: 46px;
-          height: 46px;
+          width: 48px;
+          height: 48px;
         }
       }
       .hero-corner-tl { top: -3px; left: -3px; }
@@ -176,6 +179,12 @@ export class SimurgApp {
         pointer-events: none;
         z-index: 2;
         filter: drop-shadow(0 0 6px rgba(120, 63, 151, 0.5));
+      }
+      @media (max-width: 640px) {
+        .hero-edge-crest {
+          width: 144px;
+          height: 19px;
+        }
       }
       .hero-crest-top { top: -12px; transform: translateX(-50%); }
       .hero-crest-bottom { bottom: -12px; transform: translateX(-50%) scaleY(-1); }
