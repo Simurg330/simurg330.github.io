@@ -129,8 +129,13 @@
     }
     @media (max-width: 768px) {
       .hero-gothic-frame {
-        width: min(94vw, 680px);
-        padding: 34px 22px;
+        width: 92vw;
+        padding: 28px 20px;
+      }
+      [data-view-panel] {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
     .hero-corner-ornament {
@@ -1878,6 +1883,13 @@
         }
 
         function switchFileView(targetView) {
+          if (window.innerWidth <= 768) {
+            var targetEl = document.getElementById(targetView);
+            if (targetEl) {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            return;
+          }
           var panels = document.querySelectorAll('[data-view-panel]');
           var matched = false;
           panels.forEach(function (panel) {

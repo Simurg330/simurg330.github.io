@@ -128,8 +128,13 @@
     }
     @media (max-width: 768px) {
       .hero-gothic-frame {
-        width: min(94vw, 680px);
-        padding: 34px 22px;
+        width: 92vw;
+        padding: 28px 20px;
+      }
+      [data-view-panel] {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
     .hero-corner-ornament {
@@ -362,8 +367,8 @@
       animation: batWingFlapRight var(--bat-flap, 0.5s) ease-in-out var(--bat-flap-delay, 0s) infinite alternate;
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-T4_LSVuZ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BD34pZV9.css">
+  <script type="module" crossorigin src="./assets/index-D34fqRcs.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C3r62Nka.css">
 </head>
 <body class="bg-obsidian text-parchment min-h-screen relative selection:bg-amethyst/30 selection:text-amethyst-bright">
   <!-- Sabit Atmosferik Arka Plan Katmanları -->
@@ -1879,6 +1884,13 @@
         }
 
         function switchFileView(targetView) {
+          if (window.innerWidth <= 768) {
+            var targetEl = document.getElementById(targetView);
+            if (targetEl) {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            return;
+          }
           var panels = document.querySelectorAll('[data-view-panel]');
           var matched = false;
           panels.forEach(function (panel) {

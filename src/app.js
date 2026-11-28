@@ -22,7 +22,7 @@ export class SimurgApp {
     this.mountEl = mountEl;
     this.lastRenderSignature = '';
     this.lastRenderedView = '';
-    this.isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 768;
+    this.isMobileViewport = typeof window !== 'undefined' && window.innerWidth <= 768;
   }
 
   injectTransitionStyles() {
@@ -141,8 +141,13 @@ export class SimurgApp {
       }
       @media (max-width: 768px) {
         .hero-gothic-frame {
-          width: min(94vw, 680px);
-          padding: 34px 22px;
+          width: 92vw;
+          padding: 28px 20px;
+        }
+        [data-view-panel] {
+          display: block !important;
+          opacity: 1 !important;
+          transform: none !important;
         }
       }
       .hero-corner-ornament {
@@ -247,9 +252,10 @@ export class SimurgApp {
     window.addEventListener(
       'resize',
       () => {
-        const nextMobile = window.innerWidth < 768;
+        const nextMobile = window.innerWidth <= 768;
         if (nextMobile !== this.isMobileViewport) {
           this.isMobileViewport = nextMobile;
+          this.lastRenderSignature = '';
           this.render(appStore.getState());
         }
       },
@@ -361,25 +367,59 @@ export class SimurgApp {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
+  scrollToMobileSection(targetId) {
+    const validIds = new Set(THEME_CONFIG.navigation.map((n) => n.id));
+    const resolvedId = validIds.has(targetId) ? targetId : 'home';
+
+    if (appStore.getState().mobileMenuOpen) {
+      appStore.setState({ mobileMenuOpen: false, activeSection: resolvedId });
+    } else {
+      appStore.state.activeSection = resolvedId;
+      this.updateMobileNavActiveDOM(resolvedId);
+    }
+
+    requestAnimationFrame(() => {
+      const targetEl = document.getElementById(resolvedId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  updateMobileNavActiveDOM(activeId) {
+    this.mountEl.querySelectorAll('[data-mobile-nav]').forEach((link) => {
+      const isCurrent = link.dataset.mobileNav === activeId;
+      link.className = `flex items-center justify-between px-4 py-3 rounded border transition-all ${
+        isCurrent
+          ? 'bg-amethyst/20 border-amethyst/60 text-amethyst-bright'
+          : 'bg-nocturne/60 border-amethyst/15 text-parchment/80 hover:border-amethyst/40'
+      }`;
+    });
+  }
+
   bindEvents() {
     this.mountEl.addEventListener('click', async (e) => {
-      // Masaüstü ve Çekmece Görünüm Sekmesi Geçişleri (SPA Tab Switching)
+      // Masaüstünde Sekmeli Görünüm (SPA Tab Switching), Mobilde (<= 768px) Yumuşak Dikey Kaydırma
       const navLink = e.target.closest('[data-nav-link]');
-      if (navLink && !this.isMobileViewport) {
+      if (navLink) {
         e.preventDefault();
         const targetView = navLink.dataset.navLink;
-        this.switchView(targetView);
+        if (this.isMobileViewport) {
+          this.scrollToMobileSection(targetView);
+        } else {
+          this.switchView(targetView);
+        }
         return;
       }
 
       const mobileNavLink = e.target.closest('[data-mobile-nav]');
       if (mobileNavLink) {
-        if (!this.isMobileViewport) {
-          e.preventDefault();
-          const targetView = mobileNavLink.dataset.mobileNav;
-          this.switchView(targetView);
+        e.preventDefault();
+        const targetView = mobileNavLink.dataset.mobileNav;
+        if (this.isMobileViewport) {
+          this.scrollToMobileSection(targetView);
         } else {
-          appStore.setState({ mobileMenuOpen: false });
+          this.switchView(targetView);
         }
         return;
       }
@@ -477,7 +517,9 @@ export class SimurgApp {
       }
 
       if (currentSection !== appStore.getState().activeSection) {
-        appStore.setState({ activeSection: currentSection, scrollProgress: progress });
+        appStore.state.activeSection = currentSection;
+        appStore.state.scrollProgress = progress;
+        this.updateMobileNavActiveDOM(currentSection);
       } else {
         appStore.state.scrollProgress = progress;
       }

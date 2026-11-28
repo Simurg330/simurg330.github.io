@@ -1,29 +1,10 @@
 import { THEME_CONFIG } from '../../config/theme.config.js';
 
 /**
- * @layer Presentation Layer - Navbar (Üst Navigasyon ve UX Kontrol Katmanı)
+ * @layer Mobile Presentation Layer - Navbar (Mobil Üst Navigasyon Katmanı)
+ * Atmosfer ve Mimari butonları olmadan, dikey kaydırma (scrollIntoView) uyumlu mobil menü.
  */
 export function renderNavbar(state) {
-  const navLinks = THEME_CONFIG.navigation
-    .map((item) => {
-      const isActive = state.activeSection === item.id;
-      return `
-        <a
-          href="#${item.id}"
-          data-nav-link="${item.id}"
-          class="relative py-1.5 font-display text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 ${
-            isActive ? 'text-amethyst-bright' : 'text-parchment/75 hover:text-amethyst-light'
-          }"
-        >
-          <span class="text-amethyst/70 mr-1 text-[10px]">${item.numeral}.</span>${item.label}
-          <span class="absolute left-0 -bottom-0.5 h-[1.5px] bg-amethyst transition-all duration-300 ${
-            isActive ? 'w-full opacity-100' : 'w-0 opacity-0'
-          }"></span>
-        </a>
-      `;
-    })
-    .join('');
-
   const mobileLinks = THEME_CONFIG.navigation
     .map((item) => {
       const isActive = state.activeSection === item.id;
@@ -56,62 +37,26 @@ export function renderNavbar(state) {
 
     <!-- Üst Navigasyon -->
     <header class="fixed top-0 inset-x-0 z-40 bg-obsidian/85 backdrop-blur-md border-b border-amethyst/20">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-        <!-- Marka & Katman Durumu -->
+      <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+        <!-- Marka -->
         <div class="flex items-center gap-3">
-          <a href="#home" class="group flex items-center gap-2.5 focus:outline-none">
+          <a href="#home" data-nav-link="home" class="group flex items-center gap-2.5 focus:outline-none">
             <span class="font-gothic text-3xl text-amethyst-light group-hover:text-amethyst-bright transition-colors">
               ${THEME_CONFIG.brand.name}
             </span>
-            <span class="hidden sm:inline-block text-[11px] font-display tracking-[0.18em] uppercase text-amethyst-muted border-l border-amethyst/25 pl-2.5">
+            <span class="inline-block text-[10px] font-display tracking-[0.16em] uppercase text-amethyst-muted border-l border-amethyst/25 pl-2.5">
               İrem Naz Aytar
             </span>
           </a>
-
-          <!-- Katmanlı Mimari & Node.js Durum Rozeti -->
-          <button
-            type="button"
-            data-action="open-architecture"
-            title="Katmanlı Mimari ve Node.js Sistem Durumunu İncele"
-            class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sanctum/90 border border-amethyst/25 hover:border-amethyst/60 text-[11px] text-parchment/85 transition-all"
-          >
-            <span class="w-2 h-2 rounded-full ${
-              state.serverStatus.online ? 'bg-emerald-400 animate-pulse' : 'bg-amethyst'
-            }"></span>
-            <span class="font-sans text-[11px] font-medium">Mimari & Node.js</span>
-          </button>
         </div>
 
-        <!-- Masaüstü Menü -->
-        <nav class="hidden lg:flex items-center gap-7" aria-label="Ana Navigasyon">
-          ${navLinks}
-        </nav>
-
-        <!-- UX Kontrolleri (Atmosfer Aç/Kapat & Mobil Menü) -->
-        <div class="flex items-center gap-2.5">
-          <button
-            type="button"
-            data-action="toggle-atmosphere"
-            aria-pressed="${state.atmosphereEnabled}"
-            title="Sis ve Yarasa Atmosfer Efektlerini Aç/Kapat (Odak Modu)"
-            class="inline-flex items-center gap-2 px-3 py-1.5 rounded border text-xs transition-all duration-300 ${
-              state.atmosphereEnabled
-                ? 'bg-amethyst/15 border-amethyst/50 text-amethyst-bright'
-                : 'bg-nocturne border-amethyst/20 text-amethyst-muted hover:text-parchment'
-            }"
-          >
-            <span class="text-sm">${state.atmosphereEnabled ? '✦' : '◇'}</span>
-            <span class="hidden sm:inline font-display text-[10px] tracking-[0.16em] uppercase">
-              Atmosfer: ${state.atmosphereEnabled ? 'Açık' : 'Sakin'}
-            </span>
-          </button>
-
-          <!-- Mobil Menü Butonu -->
+        <!-- Mobil Menü Butonu -->
+        <div class="flex items-center">
           <button
             type="button"
             data-action="toggle-mobile-menu"
             aria-label="Menüyü Aç/Kapat"
-            class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-amethyst/30 bg-nocturne text-amethyst-light hover:border-amethyst"
+            class="inline-flex items-center justify-center w-9 h-9 rounded border border-amethyst/30 bg-nocturne text-amethyst-light hover:border-amethyst"
           >
             ${
               state.mobileMenuOpen
@@ -126,19 +71,9 @@ export function renderNavbar(state) {
       ${
         state.mobileMenuOpen
           ? `
-        <div class="lg:hidden bg-obsidian/95 backdrop-blur-xl border-b border-amethyst/30 px-5 pt-3 pb-6 space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="bg-obsidian/95 backdrop-blur-xl border-b border-amethyst/30 px-5 pt-3 pb-6 space-y-3">
+          <div class="grid grid-cols-1 gap-2.5">
             ${mobileLinks}
-          </div>
-          <div class="pt-2 flex items-center justify-between border-t border-amethyst/15 text-xs text-amethyst-muted">
-            <span>${state.serverStatus.label}</span>
-            <button
-              type="button"
-              data-action="open-architecture"
-              class="text-amethyst-light underline font-display text-[11px] tracking-wider uppercase"
-            >
-              Katmanlı Mimariyi Gör →
-            </button>
           </div>
         </div>
       `
